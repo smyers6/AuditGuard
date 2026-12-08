@@ -1,7 +1,9 @@
 # Publish on GitHub (only after approval)
 
-1. Extract the repository ZIP. Review the source, examples, `docs/limitations.md` and `LICENSE-PROPOSAL.md`. Confirm your right to publish and choose a license; add the actual `LICENSE` after approval. Review your school's course materials policies; this repo does not include the assignment PDF or original class ZIP.
-2. At https://github.com/new create an empty repository named `auditguard-ai`. Choose private visibility for initial review; you can make it public later. Do not initialize a README, license or `.gitignore` if pushing the included repository content.
+1. Extract the repository ZIP. Review the source, examples, `docs/limitations.md` and `LICENSE`. Confirm your right to publish under the included MIT terms and verify the copyright attribution before making the repository public. Review your school's course materials policies; this repo does not include the assignment PDF or original class ZIP.
+2. At https://github.com/new create an empty repository named `auditguard-ai`. Choose private visibility for initial review; you can make it public later. Do not initialize a README, license or `.gitignore`; these are included.
+
+For a browser-only upload, choose **uploading an existing file**, select the contents of the extracted repository root, and commit. Confirm that `.agents/skills/auditguard/SKILL.md`, `.github/workflows/tests.yml`, `LICENSE`, and `README.md` appear in the repository. If the browser omits dot-directories, use the Git method below.
 3. Install Git if needed (https://git-scm.com/downloads). In PowerShell in the extracted root, run:
 
 ```powershell

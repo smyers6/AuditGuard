@@ -100,4 +100,4 @@ The default sample uses a December 2026 fictional USD period. The `config/contro
 
 ## License and publication
 
-This is a repository candidate intended for open-source publication. The MIT license is proposed, not granted; review [LICENSE-PROPOSAL.md](LICENSE-PROPOSAL.md) before publication. See [GitHub publication instructions](docs/publish.md). The original academic prototype was preserved separately and is not included in this publication package. No real financial information or personal details are required.
+The project uses the [MIT License](LICENSE). Third-party dependencies retain their own licenses. See [GitHub publication instructions](docs/publish.md). The original academic prototype was preserved separately and is not included in this publication package. No real financial information or personal details are required.
