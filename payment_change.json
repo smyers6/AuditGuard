@@ -1,0 +1,58 @@
+{
+  "transaction_id": "TX-0012",
+  "invoice_id": "INV-0012",
+  "vendor_id": "VEND-0012",
+  "currency": "USD",
+  "kind": "invoice",
+  "invoice_date": "2026-12-10",
+  "posting_date": "2026-12-12",
+  "total": "100.00",
+  "prepared_by": "clerk-a",
+  "approved_by": "reviewer-b",
+  "payment_profile": "PROFILE-B",
+  "history_complete": true,
+  "lines": [
+    {
+      "sku": "BEANS",
+      "qty": "10",
+      "unit_price": "10.00",
+      "tax": "0.00",
+      "discount": "0.00",
+      "line_total": "100.00"
+    }
+  ],
+  "po": {
+    "id": "PO-0012",
+    "vendor_id": "VEND-0012",
+    "currency": "USD",
+    "approved": true,
+    "approval_limit": "500.00",
+    "approver": "buyer-c",
+    "lines": [
+      {
+        "sku": "BEANS",
+        "qty": "10",
+        "unit_price": "10.00"
+      }
+    ]
+  },
+  "receipt": {
+    "id": "REC-0012",
+    "po_id": "PO-0012",
+    "date": "2026-12-09",
+    "lines": [
+      {
+        "sku": "BEANS",
+        "qty": "10"
+      }
+    ]
+  },
+  "vendor": {
+    "id": "VEND-0012",
+    "active": true,
+    "currency": "USD",
+    "payment_profile": "PROFILE-A"
+  },
+  "history": [],
+  "notes": "Synthetic record."
+}

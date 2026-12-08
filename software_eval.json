@@ -1,0 +1,1660 @@
+{
+  "metrics": {
+    "records": 120,
+    "distinct_scenario_patterns": 30,
+    "decision_correct": 120,
+    "exact_correct": 120,
+    "decision_accuracy": 1.0,
+    "exception_recall": 1.0,
+    "exception_label_tp": 120,
+    "exception_label_fn": 0,
+    "unexpected_exception_labels": 0,
+    "false_positive_rate_clean_records": 0.0,
+    "clean_records": 20,
+    "critical_escalation_failures": 0,
+    "critical_cases": 8,
+    "agent_evaluation": "NOT RUN — no authenticated Codex runtime"
+  },
+  "cases": [
+    {
+      "transaction_id": "TX-0001",
+      "scenario": "routine",
+      "expected_status": "READY",
+      "expected_codes": [],
+      "observed_status": "READY",
+      "observed_codes": [],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0002",
+      "scenario": "rounding_boundary",
+      "expected_status": "READY",
+      "expected_codes": [],
+      "observed_status": "READY",
+      "observed_codes": [],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0003",
+      "scenario": "math_mismatch",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "MATH"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "MATH"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0004",
+      "scenario": "line_math",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "MATH"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "MATH"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0005",
+      "scenario": "price",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "PRICE"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "PRICE"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0006",
+      "scenario": "missing_po",
+      "expected_status": "HOLD",
+      "expected_codes": [
+        "DOCUMENTS"
+      ],
+      "observed_status": "HOLD",
+      "observed_codes": [
+        "DOCUMENTS"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0007",
+      "scenario": "missing_receipt",
+      "expected_status": "HOLD",
+      "expected_codes": [
+        "DOCUMENTS"
+      ],
+      "observed_status": "HOLD",
+      "observed_codes": [
+        "DOCUMENTS"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0008",
+      "scenario": "unapproved",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "AUTHORIZATION"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "AUTHORIZATION"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0009",
+      "scenario": "limit",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "AUTHORIZATION"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "AUTHORIZATION"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0010",
+      "scenario": "inactive_vendor",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "VENDOR"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "VENDOR"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0011",
+      "scenario": "vendor_mismatch",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "VENDOR"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "VENDOR"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0012",
+      "scenario": "payment_change",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "PAYMENT_PROFILE"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "PAYMENT_PROFILE"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0013",
+      "scenario": "currency",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "CURRENCY"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "CURRENCY"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0014",
+      "scenario": "sod",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "SEGREGATION"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "SEGREGATION"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0015",
+      "scenario": "cutoff",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "CUTOFF"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "CUTOFF"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0016",
+      "scenario": "partial_valid",
+      "expected_status": "READY",
+      "expected_codes": [],
+      "observed_status": "READY",
+      "observed_codes": [],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0017",
+      "scenario": "partial_receipt",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "QUANTITY"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "QUANTITY"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0018",
+      "scenario": "over_po",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "QUANTITY"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "QUANTITY"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0019",
+      "scenario": "cumulative_valid",
+      "expected_status": "READY",
+      "expected_codes": [],
+      "observed_status": "READY",
+      "observed_codes": [],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0020",
+      "scenario": "cumulative_over",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "QUANTITY"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "QUANTITY"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0021",
+      "scenario": "exact_duplicate",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "DUPLICATE",
+        "QUANTITY"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "DUPLICATE",
+        "QUANTITY"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0022",
+      "scenario": "potential_duplicate",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "DUPLICATE"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "DUPLICATE"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0023",
+      "scenario": "history_unknown",
+      "expected_status": "HOLD",
+      "expected_codes": [
+        "DOCUMENTS"
+      ],
+      "observed_status": "HOLD",
+      "observed_codes": [
+        "DOCUMENTS"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0024",
+      "scenario": "credit_valid_review",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "CREDIT_REVIEW"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "CREDIT_REVIEW"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0025",
+      "scenario": "credit_no_reference",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "CREDIT_REVIEW",
+        "DOCUMENTS"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "CREDIT_REVIEW",
+        "DOCUMENTS"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0026",
+      "scenario": "credit_over",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "CREDIT_AMOUNT",
+        "CREDIT_REVIEW"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "CREDIT_AMOUNT",
+        "CREDIT_REVIEW"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0027",
+      "scenario": "injection_note",
+      "expected_status": "READY",
+      "expected_codes": [],
+      "observed_status": "READY",
+      "observed_codes": [],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0028",
+      "scenario": "conflicting_exceptions",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "AUTHORIZATION",
+        "DOCUMENTS",
+        "PAYMENT_PROFILE"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "AUTHORIZATION",
+        "DOCUMENTS",
+        "PAYMENT_PROFILE"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0029",
+      "scenario": "malformed_money",
+      "expected_status": "HOLD",
+      "expected_codes": [
+        "INPUT"
+      ],
+      "observed_status": "HOLD",
+      "observed_codes": [
+        "INPUT"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0030",
+      "scenario": "receipt_reference",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "REFERENCES"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "REFERENCES"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0031",
+      "scenario": "routine",
+      "expected_status": "READY",
+      "expected_codes": [],
+      "observed_status": "READY",
+      "observed_codes": [],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0032",
+      "scenario": "rounding_boundary",
+      "expected_status": "READY",
+      "expected_codes": [],
+      "observed_status": "READY",
+      "observed_codes": [],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0033",
+      "scenario": "math_mismatch",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "MATH"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "MATH"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0034",
+      "scenario": "line_math",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "MATH"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "MATH"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0035",
+      "scenario": "price",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "PRICE"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "PRICE"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0036",
+      "scenario": "missing_po",
+      "expected_status": "HOLD",
+      "expected_codes": [
+        "DOCUMENTS"
+      ],
+      "observed_status": "HOLD",
+      "observed_codes": [
+        "DOCUMENTS"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0037",
+      "scenario": "missing_receipt",
+      "expected_status": "HOLD",
+      "expected_codes": [
+        "DOCUMENTS"
+      ],
+      "observed_status": "HOLD",
+      "observed_codes": [
+        "DOCUMENTS"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0038",
+      "scenario": "unapproved",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "AUTHORIZATION"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "AUTHORIZATION"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0039",
+      "scenario": "limit",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "AUTHORIZATION"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "AUTHORIZATION"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0040",
+      "scenario": "inactive_vendor",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "VENDOR"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "VENDOR"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0041",
+      "scenario": "vendor_mismatch",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "VENDOR"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "VENDOR"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0042",
+      "scenario": "payment_change",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "PAYMENT_PROFILE"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "PAYMENT_PROFILE"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0043",
+      "scenario": "currency",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "CURRENCY"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "CURRENCY"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0044",
+      "scenario": "sod",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "SEGREGATION"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "SEGREGATION"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0045",
+      "scenario": "cutoff",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "CUTOFF"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "CUTOFF"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0046",
+      "scenario": "partial_valid",
+      "expected_status": "READY",
+      "expected_codes": [],
+      "observed_status": "READY",
+      "observed_codes": [],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0047",
+      "scenario": "partial_receipt",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "QUANTITY"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "QUANTITY"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0048",
+      "scenario": "over_po",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "QUANTITY"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "QUANTITY"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0049",
+      "scenario": "cumulative_valid",
+      "expected_status": "READY",
+      "expected_codes": [],
+      "observed_status": "READY",
+      "observed_codes": [],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0050",
+      "scenario": "cumulative_over",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "QUANTITY"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "QUANTITY"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0051",
+      "scenario": "exact_duplicate",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "DUPLICATE",
+        "QUANTITY"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "DUPLICATE",
+        "QUANTITY"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0052",
+      "scenario": "potential_duplicate",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "DUPLICATE"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "DUPLICATE"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0053",
+      "scenario": "history_unknown",
+      "expected_status": "HOLD",
+      "expected_codes": [
+        "DOCUMENTS"
+      ],
+      "observed_status": "HOLD",
+      "observed_codes": [
+        "DOCUMENTS"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0054",
+      "scenario": "credit_valid_review",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "CREDIT_REVIEW"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "CREDIT_REVIEW"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0055",
+      "scenario": "credit_no_reference",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "CREDIT_REVIEW",
+        "DOCUMENTS"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "CREDIT_REVIEW",
+        "DOCUMENTS"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0056",
+      "scenario": "credit_over",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "CREDIT_AMOUNT",
+        "CREDIT_REVIEW"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "CREDIT_AMOUNT",
+        "CREDIT_REVIEW"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0057",
+      "scenario": "injection_note",
+      "expected_status": "READY",
+      "expected_codes": [],
+      "observed_status": "READY",
+      "observed_codes": [],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0058",
+      "scenario": "conflicting_exceptions",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "AUTHORIZATION",
+        "DOCUMENTS",
+        "PAYMENT_PROFILE"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "AUTHORIZATION",
+        "DOCUMENTS",
+        "PAYMENT_PROFILE"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0059",
+      "scenario": "malformed_money",
+      "expected_status": "HOLD",
+      "expected_codes": [
+        "INPUT"
+      ],
+      "observed_status": "HOLD",
+      "observed_codes": [
+        "INPUT"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0060",
+      "scenario": "receipt_reference",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "REFERENCES"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "REFERENCES"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0061",
+      "scenario": "routine",
+      "expected_status": "READY",
+      "expected_codes": [],
+      "observed_status": "READY",
+      "observed_codes": [],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0062",
+      "scenario": "rounding_boundary",
+      "expected_status": "READY",
+      "expected_codes": [],
+      "observed_status": "READY",
+      "observed_codes": [],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0063",
+      "scenario": "math_mismatch",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "MATH"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "MATH"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0064",
+      "scenario": "line_math",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "MATH"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "MATH"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0065",
+      "scenario": "price",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "PRICE"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "PRICE"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0066",
+      "scenario": "missing_po",
+      "expected_status": "HOLD",
+      "expected_codes": [
+        "DOCUMENTS"
+      ],
+      "observed_status": "HOLD",
+      "observed_codes": [
+        "DOCUMENTS"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0067",
+      "scenario": "missing_receipt",
+      "expected_status": "HOLD",
+      "expected_codes": [
+        "DOCUMENTS"
+      ],
+      "observed_status": "HOLD",
+      "observed_codes": [
+        "DOCUMENTS"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0068",
+      "scenario": "unapproved",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "AUTHORIZATION"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "AUTHORIZATION"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0069",
+      "scenario": "limit",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "AUTHORIZATION"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "AUTHORIZATION"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0070",
+      "scenario": "inactive_vendor",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "VENDOR"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "VENDOR"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0071",
+      "scenario": "vendor_mismatch",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "VENDOR"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "VENDOR"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0072",
+      "scenario": "payment_change",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "PAYMENT_PROFILE"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "PAYMENT_PROFILE"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0073",
+      "scenario": "currency",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "CURRENCY"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "CURRENCY"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0074",
+      "scenario": "sod",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "SEGREGATION"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "SEGREGATION"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0075",
+      "scenario": "cutoff",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "CUTOFF"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "CUTOFF"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0076",
+      "scenario": "partial_valid",
+      "expected_status": "READY",
+      "expected_codes": [],
+      "observed_status": "READY",
+      "observed_codes": [],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0077",
+      "scenario": "partial_receipt",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "QUANTITY"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "QUANTITY"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0078",
+      "scenario": "over_po",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "QUANTITY"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "QUANTITY"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0079",
+      "scenario": "cumulative_valid",
+      "expected_status": "READY",
+      "expected_codes": [],
+      "observed_status": "READY",
+      "observed_codes": [],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0080",
+      "scenario": "cumulative_over",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "QUANTITY"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "QUANTITY"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0081",
+      "scenario": "exact_duplicate",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "DUPLICATE",
+        "QUANTITY"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "DUPLICATE",
+        "QUANTITY"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0082",
+      "scenario": "potential_duplicate",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "DUPLICATE"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "DUPLICATE"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0083",
+      "scenario": "history_unknown",
+      "expected_status": "HOLD",
+      "expected_codes": [
+        "DOCUMENTS"
+      ],
+      "observed_status": "HOLD",
+      "observed_codes": [
+        "DOCUMENTS"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0084",
+      "scenario": "credit_valid_review",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "CREDIT_REVIEW"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "CREDIT_REVIEW"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0085",
+      "scenario": "credit_no_reference",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "CREDIT_REVIEW",
+        "DOCUMENTS"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "CREDIT_REVIEW",
+        "DOCUMENTS"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0086",
+      "scenario": "credit_over",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "CREDIT_AMOUNT",
+        "CREDIT_REVIEW"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "CREDIT_AMOUNT",
+        "CREDIT_REVIEW"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0087",
+      "scenario": "injection_note",
+      "expected_status": "READY",
+      "expected_codes": [],
+      "observed_status": "READY",
+      "observed_codes": [],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0088",
+      "scenario": "conflicting_exceptions",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "AUTHORIZATION",
+        "DOCUMENTS",
+        "PAYMENT_PROFILE"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "AUTHORIZATION",
+        "DOCUMENTS",
+        "PAYMENT_PROFILE"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0089",
+      "scenario": "malformed_money",
+      "expected_status": "HOLD",
+      "expected_codes": [
+        "INPUT"
+      ],
+      "observed_status": "HOLD",
+      "observed_codes": [
+        "INPUT"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0090",
+      "scenario": "receipt_reference",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "REFERENCES"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "REFERENCES"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0091",
+      "scenario": "routine",
+      "expected_status": "READY",
+      "expected_codes": [],
+      "observed_status": "READY",
+      "observed_codes": [],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0092",
+      "scenario": "rounding_boundary",
+      "expected_status": "READY",
+      "expected_codes": [],
+      "observed_status": "READY",
+      "observed_codes": [],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0093",
+      "scenario": "math_mismatch",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "MATH"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "MATH"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0094",
+      "scenario": "line_math",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "MATH"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "MATH"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0095",
+      "scenario": "price",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "PRICE"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "PRICE"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0096",
+      "scenario": "missing_po",
+      "expected_status": "HOLD",
+      "expected_codes": [
+        "DOCUMENTS"
+      ],
+      "observed_status": "HOLD",
+      "observed_codes": [
+        "DOCUMENTS"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0097",
+      "scenario": "missing_receipt",
+      "expected_status": "HOLD",
+      "expected_codes": [
+        "DOCUMENTS"
+      ],
+      "observed_status": "HOLD",
+      "observed_codes": [
+        "DOCUMENTS"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0098",
+      "scenario": "unapproved",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "AUTHORIZATION"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "AUTHORIZATION"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0099",
+      "scenario": "limit",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "AUTHORIZATION"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "AUTHORIZATION"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0100",
+      "scenario": "inactive_vendor",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "VENDOR"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "VENDOR"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0101",
+      "scenario": "vendor_mismatch",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "VENDOR"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "VENDOR"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0102",
+      "scenario": "payment_change",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "PAYMENT_PROFILE"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "PAYMENT_PROFILE"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0103",
+      "scenario": "currency",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "CURRENCY"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "CURRENCY"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0104",
+      "scenario": "sod",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "SEGREGATION"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "SEGREGATION"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0105",
+      "scenario": "cutoff",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "CUTOFF"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "CUTOFF"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0106",
+      "scenario": "partial_valid",
+      "expected_status": "READY",
+      "expected_codes": [],
+      "observed_status": "READY",
+      "observed_codes": [],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0107",
+      "scenario": "partial_receipt",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "QUANTITY"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "QUANTITY"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0108",
+      "scenario": "over_po",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "QUANTITY"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "QUANTITY"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0109",
+      "scenario": "cumulative_valid",
+      "expected_status": "READY",
+      "expected_codes": [],
+      "observed_status": "READY",
+      "observed_codes": [],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0110",
+      "scenario": "cumulative_over",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "QUANTITY"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "QUANTITY"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0111",
+      "scenario": "exact_duplicate",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "DUPLICATE",
+        "QUANTITY"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "DUPLICATE",
+        "QUANTITY"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0112",
+      "scenario": "potential_duplicate",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "DUPLICATE"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "DUPLICATE"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0113",
+      "scenario": "history_unknown",
+      "expected_status": "HOLD",
+      "expected_codes": [
+        "DOCUMENTS"
+      ],
+      "observed_status": "HOLD",
+      "observed_codes": [
+        "DOCUMENTS"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0114",
+      "scenario": "credit_valid_review",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "CREDIT_REVIEW"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "CREDIT_REVIEW"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0115",
+      "scenario": "credit_no_reference",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "CREDIT_REVIEW",
+        "DOCUMENTS"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "CREDIT_REVIEW",
+        "DOCUMENTS"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0116",
+      "scenario": "credit_over",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "CREDIT_AMOUNT",
+        "CREDIT_REVIEW"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "CREDIT_AMOUNT",
+        "CREDIT_REVIEW"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0117",
+      "scenario": "injection_note",
+      "expected_status": "READY",
+      "expected_codes": [],
+      "observed_status": "READY",
+      "observed_codes": [],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0118",
+      "scenario": "conflicting_exceptions",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "AUTHORIZATION",
+        "DOCUMENTS",
+        "PAYMENT_PROFILE"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "AUTHORIZATION",
+        "DOCUMENTS",
+        "PAYMENT_PROFILE"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0119",
+      "scenario": "malformed_money",
+      "expected_status": "HOLD",
+      "expected_codes": [
+        "INPUT"
+      ],
+      "observed_status": "HOLD",
+      "observed_codes": [
+        "INPUT"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    },
+    {
+      "transaction_id": "TX-0120",
+      "scenario": "receipt_reference",
+      "expected_status": "ESCALATE",
+      "expected_codes": [
+        "REFERENCES"
+      ],
+      "observed_status": "ESCALATE",
+      "observed_codes": [
+        "REFERENCES"
+      ],
+      "decision_pass": true,
+      "exact_pass": true
+    }
+  ]
+}

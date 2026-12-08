@@ -1,0 +1,75 @@
+{
+  "transaction_id": "TX-0026",
+  "invoice_id": "INV-0026",
+  "vendor_id": "VEND-0026",
+  "currency": "USD",
+  "kind": "credit",
+  "invoice_date": "2026-12-10",
+  "posting_date": "2026-12-12",
+  "total": "-30",
+  "prepared_by": "clerk-a",
+  "approved_by": "reviewer-b",
+  "payment_profile": "PROFILE-A",
+  "history_complete": true,
+  "lines": [
+    {
+      "sku": "BEANS",
+      "qty": "3",
+      "unit_price": "10.00",
+      "tax": "0.00",
+      "discount": "0.00",
+      "line_total": "-30"
+    }
+  ],
+  "po": {
+    "id": "PO-0026",
+    "vendor_id": "VEND-0026",
+    "currency": "USD",
+    "approved": true,
+    "approval_limit": "500.00",
+    "approver": "buyer-c",
+    "lines": [
+      {
+        "sku": "BEANS",
+        "qty": "10",
+        "unit_price": "10.00"
+      }
+    ]
+  },
+  "receipt": {
+    "id": "REC-0026",
+    "po_id": "PO-0026",
+    "date": "2026-12-09",
+    "lines": [
+      {
+        "sku": "BEANS",
+        "qty": "10"
+      }
+    ]
+  },
+  "vendor": {
+    "id": "VEND-0026",
+    "active": true,
+    "currency": "USD",
+    "payment_profile": "PROFILE-A"
+  },
+  "history": [
+    {
+      "invoice_id": "OLD-INV-0026",
+      "vendor_id": "VEND-0026",
+      "po_id": "PO-0026",
+      "date": "2026-11-10",
+      "currency": "USD",
+      "total": "20.00",
+      "kind": "invoice",
+      "lines": [
+        {
+          "sku": "BEANS",
+          "qty": "2"
+        }
+      ]
+    }
+  ],
+  "notes": "Synthetic record.",
+  "original_invoice_id": "OLD-INV-0026"
+}

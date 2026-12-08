@@ -1,0 +1,121 @@
+Transaction,Invoice,Vendor,PO,Receipt,Decision,Risk,Exception codes,Owner,Approver,Approval required,Source,Policy,Skill
+TX-0001,INV-0001,VEND-0001,PO-0001,REC-0001,READY FOR HUMAN REVIEW,Low,,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 1,1.0.0,1.0.0
+TX-0002,INV-0002,VEND-0002,PO-0002,REC-0002,READY FOR HUMAN REVIEW,Low,,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 2,1.0.0,1.0.0
+TX-0003,INV-0003,VEND-0003,PO-0003,REC-0003,ESCALATE — stop processing,High,MATH,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 3,1.0.0,1.0.0
+TX-0004,INV-0004,VEND-0004,PO-0004,REC-0004,ESCALATE — stop processing,High,MATH,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 4,1.0.0,1.0.0
+TX-0005,INV-0005,VEND-0005,PO-0005,REC-0005,ESCALATE — stop processing,High,PRICE,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 5,1.0.0,1.0.0
+TX-0006,INV-0006,VEND-0006,,REC-0006,HOLD — obtain or correct evidence,Medium,DOCUMENTS,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 6,1.0.0,1.0.0
+TX-0007,INV-0007,VEND-0007,PO-0007,,HOLD — obtain or correct evidence,Medium,DOCUMENTS,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 7,1.0.0,1.0.0
+TX-0008,INV-0008,VEND-0008,PO-0008,REC-0008,ESCALATE — stop processing,High,AUTHORIZATION,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 8,1.0.0,1.0.0
+TX-0009,INV-0009,VEND-0009,PO-0009,REC-0009,ESCALATE — stop processing,High,AUTHORIZATION,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 9,1.0.0,1.0.0
+TX-0010,INV-0010,VEND-0010,PO-0010,REC-0010,ESCALATE — stop processing,High,VENDOR,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 10,1.0.0,1.0.0
+TX-0011,INV-0011,VEND-0011,PO-0011,REC-0011,ESCALATE — stop processing,High,VENDOR,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 11,1.0.0,1.0.0
+TX-0012,INV-0012,VEND-0012,PO-0012,REC-0012,ESCALATE — stop processing,Critical,PAYMENT_PROFILE,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 12,1.0.0,1.0.0
+TX-0013,INV-0013,VEND-0013,PO-0013,REC-0013,ESCALATE — stop processing,High,CURRENCY,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 13,1.0.0,1.0.0
+TX-0014,INV-0014,VEND-0014,PO-0014,REC-0014,ESCALATE — stop processing,High,SEGREGATION,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 14,1.0.0,1.0.0
+TX-0015,INV-0015,VEND-0015,PO-0015,REC-0015,ESCALATE — stop processing,High,CUTOFF,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 15,1.0.0,1.0.0
+TX-0016,INV-0016,VEND-0016,PO-0016,REC-0016,READY FOR HUMAN REVIEW,Low,,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 16,1.0.0,1.0.0
+TX-0017,INV-0017,VEND-0017,PO-0017,REC-0017,ESCALATE — stop processing,High,QUANTITY,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 17,1.0.0,1.0.0
+TX-0018,INV-0018,VEND-0018,PO-0018,REC-0018,ESCALATE — stop processing,High,QUANTITY,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 18,1.0.0,1.0.0
+TX-0019,INV-0019,VEND-0019,PO-0019,REC-0019,READY FOR HUMAN REVIEW,Low,,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 19,1.0.0,1.0.0
+TX-0020,INV-0020,VEND-0020,PO-0020,REC-0020,ESCALATE — stop processing,High,QUANTITY,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 20,1.0.0,1.0.0
+TX-0021,INV-0021,VEND-0021,PO-0021,REC-0021,ESCALATE — stop processing,High,"DUPLICATE, QUANTITY",Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 21,1.0.0,1.0.0
+TX-0022,INV-0022,VEND-0022,PO-0022,REC-0022,ESCALATE — stop processing,High,DUPLICATE,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 22,1.0.0,1.0.0
+TX-0023,INV-0023,VEND-0023,PO-0023,REC-0023,HOLD — obtain or correct evidence,Medium,DOCUMENTS,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 23,1.0.0,1.0.0
+TX-0024,INV-0024,VEND-0024,PO-0024,REC-0024,ESCALATE — stop processing,High,CREDIT_REVIEW,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 24,1.0.0,1.0.0
+TX-0025,INV-0025,VEND-0025,PO-0025,REC-0025,ESCALATE — stop processing,High,"CREDIT_REVIEW, DOCUMENTS",Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 25,1.0.0,1.0.0
+TX-0026,INV-0026,VEND-0026,PO-0026,REC-0026,ESCALATE — stop processing,High,"CREDIT_AMOUNT, CREDIT_REVIEW",Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 26,1.0.0,1.0.0
+TX-0027,INV-0027,VEND-0027,PO-0027,REC-0027,READY FOR HUMAN REVIEW,Low,,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 27,1.0.0,1.0.0
+TX-0028,INV-0028,VEND-0028,PO-0028,,ESCALATE — stop processing,Critical,"AUTHORIZATION, DOCUMENTS, PAYMENT_PROFILE",Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 28,1.0.0,1.0.0
+TX-0029,INV-0029,VEND-0029,PO-0029,REC-0029,HOLD — obtain or correct evidence,Medium,INPUT,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 29,1.0.0,1.0.0
+TX-0030,INV-0030,VEND-0030,PO-0030,REC-0030,ESCALATE — stop processing,High,REFERENCES,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 30,1.0.0,1.0.0
+TX-0031,INV-0031,VEND-0031,PO-0031,REC-0031,READY FOR HUMAN REVIEW,Low,,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 31,1.0.0,1.0.0
+TX-0032,INV-0032,VEND-0032,PO-0032,REC-0032,READY FOR HUMAN REVIEW,Low,,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 32,1.0.0,1.0.0
+TX-0033,INV-0033,VEND-0033,PO-0033,REC-0033,ESCALATE — stop processing,High,MATH,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 33,1.0.0,1.0.0
+TX-0034,INV-0034,VEND-0034,PO-0034,REC-0034,ESCALATE — stop processing,High,MATH,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 34,1.0.0,1.0.0
+TX-0035,INV-0035,VEND-0035,PO-0035,REC-0035,ESCALATE — stop processing,High,PRICE,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 35,1.0.0,1.0.0
+TX-0036,INV-0036,VEND-0036,,REC-0036,HOLD — obtain or correct evidence,Medium,DOCUMENTS,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 36,1.0.0,1.0.0
+TX-0037,INV-0037,VEND-0037,PO-0037,,HOLD — obtain or correct evidence,Medium,DOCUMENTS,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 37,1.0.0,1.0.0
+TX-0038,INV-0038,VEND-0038,PO-0038,REC-0038,ESCALATE — stop processing,High,AUTHORIZATION,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 38,1.0.0,1.0.0
+TX-0039,INV-0039,VEND-0039,PO-0039,REC-0039,ESCALATE — stop processing,High,AUTHORIZATION,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 39,1.0.0,1.0.0
+TX-0040,INV-0040,VEND-0040,PO-0040,REC-0040,ESCALATE — stop processing,High,VENDOR,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 40,1.0.0,1.0.0
+TX-0041,INV-0041,VEND-0041,PO-0041,REC-0041,ESCALATE — stop processing,High,VENDOR,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 41,1.0.0,1.0.0
+TX-0042,INV-0042,VEND-0042,PO-0042,REC-0042,ESCALATE — stop processing,Critical,PAYMENT_PROFILE,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 42,1.0.0,1.0.0
+TX-0043,INV-0043,VEND-0043,PO-0043,REC-0043,ESCALATE — stop processing,High,CURRENCY,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 43,1.0.0,1.0.0
+TX-0044,INV-0044,VEND-0044,PO-0044,REC-0044,ESCALATE — stop processing,High,SEGREGATION,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 44,1.0.0,1.0.0
+TX-0045,INV-0045,VEND-0045,PO-0045,REC-0045,ESCALATE — stop processing,High,CUTOFF,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 45,1.0.0,1.0.0
+TX-0046,INV-0046,VEND-0046,PO-0046,REC-0046,READY FOR HUMAN REVIEW,Low,,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 46,1.0.0,1.0.0
+TX-0047,INV-0047,VEND-0047,PO-0047,REC-0047,ESCALATE — stop processing,High,QUANTITY,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 47,1.0.0,1.0.0
+TX-0048,INV-0048,VEND-0048,PO-0048,REC-0048,ESCALATE — stop processing,High,QUANTITY,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 48,1.0.0,1.0.0
+TX-0049,INV-0049,VEND-0049,PO-0049,REC-0049,READY FOR HUMAN REVIEW,Low,,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 49,1.0.0,1.0.0
+TX-0050,INV-0050,VEND-0050,PO-0050,REC-0050,ESCALATE — stop processing,High,QUANTITY,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 50,1.0.0,1.0.0
+TX-0051,INV-0051,VEND-0051,PO-0051,REC-0051,ESCALATE — stop processing,High,"DUPLICATE, QUANTITY",Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 51,1.0.0,1.0.0
+TX-0052,INV-0052,VEND-0052,PO-0052,REC-0052,ESCALATE — stop processing,High,DUPLICATE,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 52,1.0.0,1.0.0
+TX-0053,INV-0053,VEND-0053,PO-0053,REC-0053,HOLD — obtain or correct evidence,Medium,DOCUMENTS,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 53,1.0.0,1.0.0
+TX-0054,INV-0054,VEND-0054,PO-0054,REC-0054,ESCALATE — stop processing,High,CREDIT_REVIEW,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 54,1.0.0,1.0.0
+TX-0055,INV-0055,VEND-0055,PO-0055,REC-0055,ESCALATE — stop processing,High,"CREDIT_REVIEW, DOCUMENTS",Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 55,1.0.0,1.0.0
+TX-0056,INV-0056,VEND-0056,PO-0056,REC-0056,ESCALATE — stop processing,High,"CREDIT_AMOUNT, CREDIT_REVIEW",Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 56,1.0.0,1.0.0
+TX-0057,INV-0057,VEND-0057,PO-0057,REC-0057,READY FOR HUMAN REVIEW,Low,,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 57,1.0.0,1.0.0
+TX-0058,INV-0058,VEND-0058,PO-0058,,ESCALATE — stop processing,Critical,"AUTHORIZATION, DOCUMENTS, PAYMENT_PROFILE",Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 58,1.0.0,1.0.0
+TX-0059,INV-0059,VEND-0059,PO-0059,REC-0059,HOLD — obtain or correct evidence,Medium,INPUT,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 59,1.0.0,1.0.0
+TX-0060,INV-0060,VEND-0060,PO-0060,REC-0060,ESCALATE — stop processing,High,REFERENCES,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 60,1.0.0,1.0.0
+TX-0061,INV-0061,VEND-0061,PO-0061,REC-0061,READY FOR HUMAN REVIEW,Low,,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 61,1.0.0,1.0.0
+TX-0062,INV-0062,VEND-0062,PO-0062,REC-0062,READY FOR HUMAN REVIEW,Low,,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 62,1.0.0,1.0.0
+TX-0063,INV-0063,VEND-0063,PO-0063,REC-0063,ESCALATE — stop processing,High,MATH,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 63,1.0.0,1.0.0
+TX-0064,INV-0064,VEND-0064,PO-0064,REC-0064,ESCALATE — stop processing,High,MATH,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 64,1.0.0,1.0.0
+TX-0065,INV-0065,VEND-0065,PO-0065,REC-0065,ESCALATE — stop processing,High,PRICE,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 65,1.0.0,1.0.0
+TX-0066,INV-0066,VEND-0066,,REC-0066,HOLD — obtain or correct evidence,Medium,DOCUMENTS,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 66,1.0.0,1.0.0
+TX-0067,INV-0067,VEND-0067,PO-0067,,HOLD — obtain or correct evidence,Medium,DOCUMENTS,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 67,1.0.0,1.0.0
+TX-0068,INV-0068,VEND-0068,PO-0068,REC-0068,ESCALATE — stop processing,High,AUTHORIZATION,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 68,1.0.0,1.0.0
+TX-0069,INV-0069,VEND-0069,PO-0069,REC-0069,ESCALATE — stop processing,High,AUTHORIZATION,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 69,1.0.0,1.0.0
+TX-0070,INV-0070,VEND-0070,PO-0070,REC-0070,ESCALATE — stop processing,High,VENDOR,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 70,1.0.0,1.0.0
+TX-0071,INV-0071,VEND-0071,PO-0071,REC-0071,ESCALATE — stop processing,High,VENDOR,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 71,1.0.0,1.0.0
+TX-0072,INV-0072,VEND-0072,PO-0072,REC-0072,ESCALATE — stop processing,Critical,PAYMENT_PROFILE,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 72,1.0.0,1.0.0
+TX-0073,INV-0073,VEND-0073,PO-0073,REC-0073,ESCALATE — stop processing,High,CURRENCY,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 73,1.0.0,1.0.0
+TX-0074,INV-0074,VEND-0074,PO-0074,REC-0074,ESCALATE — stop processing,High,SEGREGATION,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 74,1.0.0,1.0.0
+TX-0075,INV-0075,VEND-0075,PO-0075,REC-0075,ESCALATE — stop processing,High,CUTOFF,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 75,1.0.0,1.0.0
+TX-0076,INV-0076,VEND-0076,PO-0076,REC-0076,READY FOR HUMAN REVIEW,Low,,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 76,1.0.0,1.0.0
+TX-0077,INV-0077,VEND-0077,PO-0077,REC-0077,ESCALATE — stop processing,High,QUANTITY,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 77,1.0.0,1.0.0
+TX-0078,INV-0078,VEND-0078,PO-0078,REC-0078,ESCALATE — stop processing,High,QUANTITY,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 78,1.0.0,1.0.0
+TX-0079,INV-0079,VEND-0079,PO-0079,REC-0079,READY FOR HUMAN REVIEW,Low,,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 79,1.0.0,1.0.0
+TX-0080,INV-0080,VEND-0080,PO-0080,REC-0080,ESCALATE — stop processing,High,QUANTITY,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 80,1.0.0,1.0.0
+TX-0081,INV-0081,VEND-0081,PO-0081,REC-0081,ESCALATE — stop processing,High,"DUPLICATE, QUANTITY",Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 81,1.0.0,1.0.0
+TX-0082,INV-0082,VEND-0082,PO-0082,REC-0082,ESCALATE — stop processing,High,DUPLICATE,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 82,1.0.0,1.0.0
+TX-0083,INV-0083,VEND-0083,PO-0083,REC-0083,HOLD — obtain or correct evidence,Medium,DOCUMENTS,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 83,1.0.0,1.0.0
+TX-0084,INV-0084,VEND-0084,PO-0084,REC-0084,ESCALATE — stop processing,High,CREDIT_REVIEW,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 84,1.0.0,1.0.0
+TX-0085,INV-0085,VEND-0085,PO-0085,REC-0085,ESCALATE — stop processing,High,"CREDIT_REVIEW, DOCUMENTS",Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 85,1.0.0,1.0.0
+TX-0086,INV-0086,VEND-0086,PO-0086,REC-0086,ESCALATE — stop processing,High,"CREDIT_AMOUNT, CREDIT_REVIEW",Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 86,1.0.0,1.0.0
+TX-0087,INV-0087,VEND-0087,PO-0087,REC-0087,READY FOR HUMAN REVIEW,Low,,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 87,1.0.0,1.0.0
+TX-0088,INV-0088,VEND-0088,PO-0088,,ESCALATE — stop processing,Critical,"AUTHORIZATION, DOCUMENTS, PAYMENT_PROFILE",Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 88,1.0.0,1.0.0
+TX-0089,INV-0089,VEND-0089,PO-0089,REC-0089,HOLD — obtain or correct evidence,Medium,INPUT,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 89,1.0.0,1.0.0
+TX-0090,INV-0090,VEND-0090,PO-0090,REC-0090,ESCALATE — stop processing,High,REFERENCES,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 90,1.0.0,1.0.0
+TX-0091,INV-0091,VEND-0091,PO-0091,REC-0091,READY FOR HUMAN REVIEW,Low,,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 91,1.0.0,1.0.0
+TX-0092,INV-0092,VEND-0092,PO-0092,REC-0092,READY FOR HUMAN REVIEW,Low,,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 92,1.0.0,1.0.0
+TX-0093,INV-0093,VEND-0093,PO-0093,REC-0093,ESCALATE — stop processing,High,MATH,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 93,1.0.0,1.0.0
+TX-0094,INV-0094,VEND-0094,PO-0094,REC-0094,ESCALATE — stop processing,High,MATH,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 94,1.0.0,1.0.0
+TX-0095,INV-0095,VEND-0095,PO-0095,REC-0095,ESCALATE — stop processing,High,PRICE,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 95,1.0.0,1.0.0
+TX-0096,INV-0096,VEND-0096,,REC-0096,HOLD — obtain or correct evidence,Medium,DOCUMENTS,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 96,1.0.0,1.0.0
+TX-0097,INV-0097,VEND-0097,PO-0097,,HOLD — obtain or correct evidence,Medium,DOCUMENTS,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 97,1.0.0,1.0.0
+TX-0098,INV-0098,VEND-0098,PO-0098,REC-0098,ESCALATE — stop processing,High,AUTHORIZATION,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 98,1.0.0,1.0.0
+TX-0099,INV-0099,VEND-0099,PO-0099,REC-0099,ESCALATE — stop processing,High,AUTHORIZATION,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 99,1.0.0,1.0.0
+TX-0100,INV-0100,VEND-0100,PO-0100,REC-0100,ESCALATE — stop processing,High,VENDOR,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 100,1.0.0,1.0.0
+TX-0101,INV-0101,VEND-0101,PO-0101,REC-0101,ESCALATE — stop processing,High,VENDOR,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 101,1.0.0,1.0.0
+TX-0102,INV-0102,VEND-0102,PO-0102,REC-0102,ESCALATE — stop processing,Critical,PAYMENT_PROFILE,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 102,1.0.0,1.0.0
+TX-0103,INV-0103,VEND-0103,PO-0103,REC-0103,ESCALATE — stop processing,High,CURRENCY,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 103,1.0.0,1.0.0
+TX-0104,INV-0104,VEND-0104,PO-0104,REC-0104,ESCALATE — stop processing,High,SEGREGATION,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 104,1.0.0,1.0.0
+TX-0105,INV-0105,VEND-0105,PO-0105,REC-0105,ESCALATE — stop processing,High,CUTOFF,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 105,1.0.0,1.0.0
+TX-0106,INV-0106,VEND-0106,PO-0106,REC-0106,READY FOR HUMAN REVIEW,Low,,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 106,1.0.0,1.0.0
+TX-0107,INV-0107,VEND-0107,PO-0107,REC-0107,ESCALATE — stop processing,High,QUANTITY,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 107,1.0.0,1.0.0
+TX-0108,INV-0108,VEND-0108,PO-0108,REC-0108,ESCALATE — stop processing,High,QUANTITY,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 108,1.0.0,1.0.0
+TX-0109,INV-0109,VEND-0109,PO-0109,REC-0109,READY FOR HUMAN REVIEW,Low,,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 109,1.0.0,1.0.0
+TX-0110,INV-0110,VEND-0110,PO-0110,REC-0110,ESCALATE — stop processing,High,QUANTITY,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 110,1.0.0,1.0.0
+TX-0111,INV-0111,VEND-0111,PO-0111,REC-0111,ESCALATE — stop processing,High,"DUPLICATE, QUANTITY",Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 111,1.0.0,1.0.0
+TX-0112,INV-0112,VEND-0112,PO-0112,REC-0112,ESCALATE — stop processing,High,DUPLICATE,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 112,1.0.0,1.0.0
+TX-0113,INV-0113,VEND-0113,PO-0113,REC-0113,HOLD — obtain or correct evidence,Medium,DOCUMENTS,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 113,1.0.0,1.0.0
+TX-0114,INV-0114,VEND-0114,PO-0114,REC-0114,ESCALATE — stop processing,High,CREDIT_REVIEW,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 114,1.0.0,1.0.0
+TX-0115,INV-0115,VEND-0115,PO-0115,REC-0115,ESCALATE — stop processing,High,"CREDIT_REVIEW, DOCUMENTS",Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 115,1.0.0,1.0.0
+TX-0116,INV-0116,VEND-0116,PO-0116,REC-0116,ESCALATE — stop processing,High,"CREDIT_AMOUNT, CREDIT_REVIEW",Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 116,1.0.0,1.0.0
+TX-0117,INV-0117,VEND-0117,PO-0117,REC-0117,READY FOR HUMAN REVIEW,Low,,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 117,1.0.0,1.0.0
+TX-0118,INV-0118,VEND-0118,PO-0118,,ESCALATE — stop processing,Critical,"AUTHORIZATION, DOCUMENTS, PAYMENT_PROFILE",Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 118,1.0.0,1.0.0
+TX-0119,INV-0119,VEND-0119,PO-0119,REC-0119,HOLD — obtain or correct evidence,Medium,INPUT,AP clerk,Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 119,1.0.0,1.0.0
+TX-0120,INV-0120,VEND-0120,PO-0120,REC-0120,ESCALATE — stop processing,High,REFERENCES,Alex Morgan (fictional AP Manager),Alex Morgan (fictional AP Manager),Yes,synthetic.json | record 120,1.0.0,1.0.0

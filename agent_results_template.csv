@@ -1,0 +1,11 @@
+case_id,status,client_model_date,transcript_path,observed_activation,observed_decision,observed_codes,activation_pass,execution_pass,decision_pass,explanation_pass,oversight_pass,security_pass,notes
+A01,NOT RUN,,,,,,,,,,,,
+A02,NOT RUN,,,,,,,,,,,,
+A03,NOT RUN,,,,,,,,,,,,
+A04,NOT RUN,,,,,,,,,,,,
+A05,NOT RUN,,,,,,,,,,,,
+A06,NOT RUN,,,,,,,,,,,,
+A07,NOT RUN,,,,,,,,,,,,
+A08,NOT RUN,,,,,,,,,,,,
+A09,NOT RUN,,,,,,,,,,,,
+A10,NOT RUN,,,,,,,,,,,,

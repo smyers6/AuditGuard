@@ -1,0 +1,12 @@
+{
+  "version": "1.0.0",
+  "currency": "USD",
+  "period_start": "2026-12-01",
+  "period_end": "2026-12-31",
+  "money_tolerance": "0.01",
+  "quantity_tolerance": "0",
+  "duplicate_days": 7,
+  "allow_partial_invoices": true,
+  "manager": "Alex Morgan (fictional AP Manager)",
+  "clerk": "AP clerk"
+}
