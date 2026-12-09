@@ -1,0 +1,3 @@
+# Contributing
+
+Keep the original AP interface compatible. Add a minimal synthetic fixture with independently calculated expected entries and explicit evidence gates for new accounting rules. Document source verification, applicable reporting periods, limitations and unsupported cases; use conditional calculations rather than assuming complex recognition. Run `python -m unittest discover -v`, `python -m evals.software_eval` and `python -m evals.financial_eval` before proposing a change. Never submit private client data or fabricated audit results. Use original summaries rather than copying proprietary standards. All actual adjustments remain human proposals.

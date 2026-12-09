@@ -32,8 +32,194 @@ test_csv_invalid_nested (tests.test_controls.Formats.test_csv_invalid_nested) ..
 test_json_duplicate_keys_and_nan (tests.test_controls.Formats.test_json_duplicate_keys_and_nan) ... ok
 test_report_and_formula_injection (tests.test_controls.Formats.test_report_and_formula_injection) ... ok
 test_xlsx_formula_rejected (tests.test_controls.Formats.test_xlsx_formula_rejected) ... ok
+test_company_01 (tests.test_financial.CompanyLedgers.test_company_01) ... ok
+test_company_02 (tests.test_financial.CompanyLedgers.test_company_02) ... ok
+test_company_03 (tests.test_financial.CompanyLedgers.test_company_03) ... ok
+test_company_04 (tests.test_financial.CompanyLedgers.test_company_04) ... ok
+test_company_05 (tests.test_financial.CompanyLedgers.test_company_05) ... ok
+test_company_06 (tests.test_financial.CompanyLedgers.test_company_06) ... ok
+test_company_07 (tests.test_financial.CompanyLedgers.test_company_07) ... ok
+test_company_08 (tests.test_financial.CompanyLedgers.test_company_08) ... ok
+test_company_09 (tests.test_financial.CompanyLedgers.test_company_09) ... ok
+test_company_10 (tests.test_financial.CompanyLedgers.test_company_10) ... ok
+test_accrued_payment_correct (tests.test_financial.FinancialPatterns.test_accrued_payment_correct) ... ok
+test_accrued_payment_omitted (tests.test_financial.FinancialPatterns.test_accrued_payment_omitted) ... ok
+test_accrued_payroll_correct (tests.test_financial.FinancialPatterns.test_accrued_payroll_correct) ... ok
+test_accrued_payroll_omitted (tests.test_financial.FinancialPatterns.test_accrued_payroll_omitted) ... ok
+test_accrued_utilities_correct (tests.test_financial.FinancialPatterns.test_accrued_utilities_correct) ... ok
+test_accrued_utilities_omitted (tests.test_financial.FinancialPatterns.test_accrued_utilities_omitted) ... ok
+test_allowance_decrease (tests.test_financial.FinancialPatterns.test_allowance_decrease) ... ok
+test_allowance_increase (tests.test_financial.FinancialPatterns.test_allowance_increase) ... ok
+test_amortization (tests.test_financial.FinancialPatterns.test_amortization) ... ok
+test_average_cost (tests.test_financial.FinancialPatterns.test_average_cost) ... ok
+test_bank_fee_correct (tests.test_financial.FinancialPatterns.test_bank_fee_correct) ... ok
+test_bank_fee_omitted (tests.test_financial.FinancialPatterns.test_bank_fee_omitted) ... ok
+test_bank_interest_correct (tests.test_financial.FinancialPatterns.test_bank_interest_correct) ... ok
+test_bank_interest_omitted (tests.test_financial.FinancialPatterns.test_bank_interest_omitted) ... ok
+test_bank_timing_check (tests.test_financial.FinancialPatterns.test_bank_timing_check) ... ok
+test_bank_timing_deposit (tests.test_financial.FinancialPatterns.test_bank_timing_deposit) ... ok
+test_borrow_correct (tests.test_financial.FinancialPatterns.test_borrow_correct) ... ok
+test_borrow_omitted (tests.test_financial.FinancialPatterns.test_borrow_omitted) ... ok
+test_cash_interest_expense_correct (tests.test_financial.FinancialPatterns.test_cash_interest_expense_correct) ... ok
+test_cash_interest_expense_omitted (tests.test_financial.FinancialPatterns.test_cash_interest_expense_omitted) ... ok
+test_cash_operating_expense_correct (tests.test_financial.FinancialPatterns.test_cash_operating_expense_correct) ... ok
+test_cash_operating_expense_omitted (tests.test_financial.FinancialPatterns.test_cash_operating_expense_omitted) ... ok
+test_cash_refund_correct (tests.test_financial.FinancialPatterns.test_cash_refund_correct) ... ok
+test_cash_refund_omitted (tests.test_financial.FinancialPatterns.test_cash_refund_omitted) ... ok
+test_cash_sale_correct (tests.test_financial.FinancialPatterns.test_cash_sale_correct) ... ok
+test_cash_sale_omitted (tests.test_financial.FinancialPatterns.test_cash_sale_omitted) ... ok
+test_cogs_correct (tests.test_financial.FinancialPatterns.test_cogs_correct) ... ok
+test_cogs_omitted (tests.test_financial.FinancialPatterns.test_cogs_omitted) ... ok
+test_collection_correct (tests.test_financial.FinancialPatterns.test_collection_correct) ... ok
+test_collection_omitted (tests.test_financial.FinancialPatterns.test_collection_omitted) ... ok
+test_credit_sale_correct (tests.test_financial.FinancialPatterns.test_credit_sale_correct) ... ok
+test_credit_sale_omitted (tests.test_financial.FinancialPatterns.test_credit_sale_omitted) ... ok
+test_current_debt_payment_correct (tests.test_financial.FinancialPatterns.test_current_debt_payment_correct) ... ok
+test_current_debt_payment_omitted (tests.test_financial.FinancialPatterns.test_current_debt_payment_omitted) ... ok
+test_customer_deposit_correct (tests.test_financial.FinancialPatterns.test_customer_deposit_correct) ... ok
+test_customer_deposit_omitted (tests.test_financial.FinancialPatterns.test_customer_deposit_omitted) ... ok
+test_debt_reclassification_correct (tests.test_financial.FinancialPatterns.test_debt_reclassification_correct) ... ok
+test_debt_reclassification_omitted (tests.test_financial.FinancialPatterns.test_debt_reclassification_omitted) ... ok
+test_depreciation_cap (tests.test_financial.FinancialPatterns.test_depreciation_cap) ... ok
+test_depreciation_short (tests.test_financial.FinancialPatterns.test_depreciation_short) ... ok
+test_disposal_gain (tests.test_financial.FinancialPatterns.test_disposal_gain) ... ok
+test_disposal_loss (tests.test_financial.FinancialPatterns.test_disposal_loss) ... ok
+test_dividend_declaration_correct (tests.test_financial.FinancialPatterns.test_dividend_declaration_correct) ... ok
+test_dividend_declaration_omitted (tests.test_financial.FinancialPatterns.test_dividend_declaration_omitted) ... ok
+test_dividend_payment_correct (tests.test_financial.FinancialPatterns.test_dividend_payment_correct) ... ok
+test_dividend_payment_omitted (tests.test_financial.FinancialPatterns.test_dividend_payment_omitted) ... ok
+test_earned_deposit_correct (tests.test_financial.FinancialPatterns.test_earned_deposit_correct) ... ok
+test_earned_deposit_omitted (tests.test_financial.FinancialPatterns.test_earned_deposit_omitted) ... ok
+test_elapsed_exceeds_term (tests.test_financial.FinancialPatterns.test_elapsed_exceeds_term) ... ok
+test_equipment_credit_correct (tests.test_financial.FinancialPatterns.test_equipment_credit_correct) ... ok
+test_equipment_credit_omitted (tests.test_financial.FinancialPatterns.test_equipment_credit_omitted) ... ok
+test_equipment_purchase_correct (tests.test_financial.FinancialPatterns.test_equipment_purchase_correct) ... ok
+test_equipment_purchase_omitted (tests.test_financial.FinancialPatterns.test_equipment_purchase_omitted) ... ok
+test_failed_revenue_gate (tests.test_financial.FinancialPatterns.test_failed_revenue_gate) ... ok
+test_fifo_cost (tests.test_financial.FinancialPatterns.test_fifo_cost) ... ok
+test_freight_in_correct (tests.test_financial.FinancialPatterns.test_freight_in_correct) ... ok
+test_freight_in_omitted (tests.test_financial.FinancialPatterns.test_freight_in_omitted) ... ok
+test_fully_depreciated (tests.test_financial.FinancialPatterns.test_fully_depreciated) ... ok
+test_intangible_purchase_correct (tests.test_financial.FinancialPatterns.test_intangible_purchase_correct) ... ok
+test_intangible_purchase_omitted (tests.test_financial.FinancialPatterns.test_intangible_purchase_omitted) ... ok
+test_interest_accrual_correct (tests.test_financial.FinancialPatterns.test_interest_accrual_correct) ... ok
+test_interest_accrual_omitted (tests.test_financial.FinancialPatterns.test_interest_accrual_omitted) ... ok
+test_interest_payment_correct (tests.test_financial.FinancialPatterns.test_interest_payment_correct) ... ok
+test_interest_payment_omitted (tests.test_financial.FinancialPatterns.test_interest_payment_omitted) ... ok
+test_invalid_life (tests.test_financial.FinancialPatterns.test_invalid_life) ... ok
+test_inventory_cash_correct (tests.test_financial.FinancialPatterns.test_inventory_cash_correct) ... ok
+test_inventory_cash_omitted (tests.test_financial.FinancialPatterns.test_inventory_cash_omitted) ... ok
+test_inventory_credit_correct (tests.test_financial.FinancialPatterns.test_inventory_credit_correct) ... ok
+test_inventory_credit_omitted (tests.test_financial.FinancialPatterns.test_inventory_credit_omitted) ... ok
+test_inventory_sale_cogs (tests.test_financial.FinancialPatterns.test_inventory_sale_cogs) ... ok
+test_lifo_nrv (tests.test_financial.FinancialPatterns.test_lifo_nrv) ... ok
+test_missing_revenue_gate (tests.test_financial.FinancialPatterns.test_missing_revenue_gate) ... ok
+test_missing_source_amount (tests.test_financial.FinancialPatterns.test_missing_source_amount) ... ok
+test_negative_amount (tests.test_financial.FinancialPatterns.test_negative_amount) ... ok
+test_nonfinite (tests.test_financial.FinancialPatterns.test_nonfinite) ... ok
+test_nrv_loss (tests.test_financial.FinancialPatterns.test_nrv_loss) ... ok
+test_nrv_no_writeup (tests.test_financial.FinancialPatterns.test_nrv_no_writeup) ... ok
+test_payroll_payment_correct (tests.test_financial.FinancialPatterns.test_payroll_payment_correct) ... ok
+test_payroll_payment_omitted (tests.test_financial.FinancialPatterns.test_payroll_payment_omitted) ... ok
+test_prepaid_insurance (tests.test_financial.FinancialPatterns.test_prepaid_insurance) ... ok
+test_prepaid_rent (tests.test_financial.FinancialPatterns.test_prepaid_rent) ... ok
+test_principal_repayment_correct (tests.test_financial.FinancialPatterns.test_principal_repayment_correct) ... ok
+test_principal_repayment_omitted (tests.test_financial.FinancialPatterns.test_principal_repayment_omitted) ... ok
+test_purchase_discount_correct (tests.test_financial.FinancialPatterns.test_purchase_discount_correct) ... ok
+test_purchase_discount_omitted (tests.test_financial.FinancialPatterns.test_purchase_discount_omitted) ... ok
+test_purchase_return_correct (tests.test_financial.FinancialPatterns.test_purchase_return_correct) ... ok
+test_purchase_return_omitted (tests.test_financial.FinancialPatterns.test_purchase_return_omitted) ... ok
+test_recovered_receivable (tests.test_financial.FinancialPatterns.test_recovered_receivable) ... ok
+test_repair_correct (tests.test_financial.FinancialPatterns.test_repair_correct) ... ok
+test_repair_omitted (tests.test_financial.FinancialPatterns.test_repair_omitted) ... ok
+test_research_bond_amortization (tests.test_financial.FinancialPatterns.test_research_bond_amortization) ... ok
+test_research_business_combination (tests.test_financial.FinancialPatterns.test_research_business_combination) ... ok
+test_research_contingency (tests.test_financial.FinancialPatterns.test_research_contingency) ... ok
+test_research_debt_covenant (tests.test_financial.FinancialPatterns.test_research_debt_covenant) ... ok
+test_research_deferred_tax (tests.test_financial.FinancialPatterns.test_research_deferred_tax) ... ok
+test_research_fair_value (tests.test_financial.FinancialPatterns.test_research_fair_value) ... ok
+test_research_foreign_currency (tests.test_financial.FinancialPatterns.test_research_foreign_currency) ... ok
+test_research_impairment (tests.test_financial.FinancialPatterns.test_research_impairment) ... ok
+test_research_lease (tests.test_financial.FinancialPatterns.test_research_lease) ... ok
+test_research_lifo (tests.test_financial.FinancialPatterns.test_research_lifo) ... ok
+test_research_multi_obligation (tests.test_financial.FinancialPatterns.test_research_multi_obligation) ... ok
+test_research_principal_agent (tests.test_financial.FinancialPatterns.test_research_principal_agent) ... ok
+test_research_prior_period_error (tests.test_financial.FinancialPatterns.test_research_prior_period_error) ... ok
+test_research_stock_compensation (tests.test_financial.FinancialPatterns.test_research_stock_compensation) ... ok
+test_research_subsequent_event (tests.test_financial.FinancialPatterns.test_research_subsequent_event) ... ok
+test_reverse_accrual (tests.test_financial.FinancialPatterns.test_reverse_accrual) ... ok
+test_sales_allowance_correct (tests.test_financial.FinancialPatterns.test_sales_allowance_correct) ... ok
+test_sales_allowance_omitted (tests.test_financial.FinancialPatterns.test_sales_allowance_omitted) ... ok
+test_service_not_started (tests.test_financial.FinancialPatterns.test_service_not_started) ... ok
+test_service_partly_earned (tests.test_financial.FinancialPatterns.test_service_partly_earned) ... ok
+test_shrinkage_correct (tests.test_financial.FinancialPatterns.test_shrinkage_correct) ... ok
+test_shrinkage_omitted (tests.test_financial.FinancialPatterns.test_shrinkage_omitted) ... ok
+test_simple_interest (tests.test_financial.FinancialPatterns.test_simple_interest) ... ok
+test_stock_premium (tests.test_financial.FinancialPatterns.test_stock_premium) ... ok
+test_supplier_payment_correct (tests.test_financial.FinancialPatterns.test_supplier_payment_correct) ... ok
+test_supplier_payment_omitted (tests.test_financial.FinancialPatterns.test_supplier_payment_omitted) ... ok
+test_treasury_purchase_correct (tests.test_financial.FinancialPatterns.test_treasury_purchase_correct) ... ok
+test_treasury_purchase_omitted (tests.test_financial.FinancialPatterns.test_treasury_purchase_omitted) ... ok
+test_warranty_accrual_correct (tests.test_financial.FinancialPatterns.test_warranty_accrual_correct) ... ok
+test_warranty_accrual_omitted (tests.test_financial.FinancialPatterns.test_warranty_accrual_omitted) ... ok
+test_warranty_payment_correct (tests.test_financial.FinancialPatterns.test_warranty_payment_correct) ... ok
+test_warranty_payment_omitted (tests.test_financial.FinancialPatterns.test_warranty_payment_omitted) ... ok
+test_writeoff_correct (tests.test_financial.FinancialPatterns.test_writeoff_correct) ... ok
+test_writeoff_omitted (tests.test_financial.FinancialPatterns.test_writeoff_omitted) ... ok
+test_both_debit_and_credit (tests.test_financial.FinancialValidation.test_both_debit_and_credit) ... ok
+test_cannot_override_builtin_account_classification (tests.test_financial.FinancialValidation.test_cannot_override_builtin_account_classification) ... ok
+test_cli_company_no_overwrite (tests.test_financial.FinancialValidation.test_cli_company_no_overwrite) ... Financial review failed: Output directory must be new or empty
+ok
+test_cli_generation_not_correction (tests.test_financial.FinancialValidation.test_cli_generation_not_correction) ... ok
+test_company_duplicate_evidence_blocks_correction (tests.test_financial.FinancialValidation.test_company_duplicate_evidence_blocks_correction) ... ok
+test_company_duplicate_ids (tests.test_financial.FinancialValidation.test_company_duplicate_ids) ... ok
+test_company_opening_temp_accounts (tests.test_financial.FinancialValidation.test_company_opening_temp_accounts) ... ok
+test_company_unbalanced_opening (tests.test_financial.FinancialValidation.test_company_unbalanced_opening) ... ok
+test_csv_header_rejected (tests.test_financial.FinancialValidation.test_csv_header_rejected) ... ok
+test_csv_xlsx_json_parity (tests.test_financial.FinancialValidation.test_csv_xlsx_json_parity) ... ok
+test_custom_account_mapping (tests.test_financial.FinancialValidation.test_custom_account_mapping) ... ok
+test_duplicate_json_keys_rejected (tests.test_financial.FinancialValidation.test_duplicate_json_keys_rejected) ... ok
+test_fixture_files_match_authored_inputs (tests.test_financial.FinancialValidation.test_fixture_files_match_authored_inputs) ... ok
+test_fractional_inventory_units_and_cost (tests.test_financial.FinancialValidation.test_fractional_inventory_units_and_cost) ... ok
+test_half_up_rounding (tests.test_financial.FinancialValidation.test_half_up_rounding) ... ok
+test_input_note_is_not_instruction (tests.test_financial.FinancialValidation.test_input_note_is_not_instruction) ... ok
+test_invalid_date (tests.test_financial.FinancialValidation.test_invalid_date) ... ok
+test_invalid_unbalanced_recorded (tests.test_financial.FinancialValidation.test_invalid_unbalanced_recorded) ... ok
+test_iso_week_date_rejected (tests.test_financial.FinancialValidation.test_iso_week_date_rejected) ... ok
+test_journal_risk_indicators (tests.test_financial.FinancialValidation.test_journal_risk_indicators) ... ok
+test_manual_retained_earnings_indicator (tests.test_financial.FinancialValidation.test_manual_retained_earnings_indicator) ... ok
+test_materiality_invalid_benchmark (tests.test_financial.FinancialValidation.test_materiality_invalid_benchmark) ... ok
+test_materiality_invalid_rate (tests.test_financial.FinancialValidation.test_materiality_invalid_rate) ... ok
+test_materiality_percentages (tests.test_financial.FinancialValidation.test_materiality_percentages) ... ok
+test_missing_company_synthetic_flag (tests.test_financial.FinancialValidation.test_missing_company_synthetic_flag) ... ok
+test_missing_evidence (tests.test_financial.FinancialValidation.test_missing_evidence) ... ok
+test_negative_subcent (tests.test_financial.FinancialValidation.test_negative_subcent) ... ok
+test_no_recorded_entry_not_assumed_missing (tests.test_financial.FinancialValidation.test_no_recorded_entry_not_assumed_missing) ... ok
+test_non_usd (tests.test_financial.FinancialValidation.test_non_usd) ... ok
+test_outside_reporting_period (tests.test_financial.FinancialValidation.test_outside_reporting_period) ... ok
+test_prior_period (tests.test_financial.FinancialValidation.test_prior_period) ... ok
+test_round_nonterminating_decimal (tests.test_financial.FinancialValidation.test_round_nonterminating_decimal) ... ok
+test_timing_with_recorded_entry_escalates (tests.test_financial.FinancialValidation.test_timing_with_recorded_entry_escalates) ... ok
+test_unknown_account (tests.test_financial.FinancialValidation.test_unknown_account) ... ok
+test_unknown_kind_escales (tests.test_financial.FinancialValidation.test_unknown_kind_escales) ... ok
+test_unsupported_transactions_never_generate_adjustment (tests.test_financial.FinancialValidation.test_unsupported_transactions_never_generate_adjustment) ... ok
+test_workpaper_ties_and_literal_input (tests.test_financial.FinancialValidation.test_workpaper_ties_and_literal_input) ... ok
+test_xlsx_formula_rejected (tests.test_financial.FinancialValidation.test_xlsx_formula_rejected) ... ok
+test_zero_net_circular_entry (tests.test_financial.FinancialValidation.test_zero_net_circular_entry) ... ok
 
 ----------------------------------------------------------------------
-Ran 33 tests in 0.168s
+Ran 206 tests in 0.509s
 
 OK
+{
+  "records": 5,
+  "proposed_adjustments": 3,
+  "unresolved": 0,
+  "output": "result"
+}
+{
+  "records": 1,
+  "proposed_adjustments": 0,
+  "unresolved": 0,
+  "output": "out"
+}

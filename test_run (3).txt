@@ -1,0 +1,39 @@
+test_bad_policy (tests.test_controls.Controls.test_bad_policy) ... ok
+test_batch_duplicate_both_sides (tests.test_controls.Controls.test_batch_duplicate_both_sides) ... ok
+test_batch_known_duplicate_with_missing_history (tests.test_controls.Controls.test_batch_known_duplicate_with_missing_history) ... ok
+test_batch_overbill (tests.test_controls.Controls.test_batch_overbill) ... ok
+test_batch_partial_valid (tests.test_controls.Controls.test_batch_partial_valid) ... ok
+test_batch_unique_transaction_ids (tests.test_controls.Controls.test_batch_unique_transaction_ids) ... ok
+test_casefold_duplicate (tests.test_controls.Controls.test_casefold_duplicate) ... ok
+test_credit_prior_credit (tests.test_controls.Controls.test_credit_prior_credit) ... ok
+test_cutoff_prior_receipt (tests.test_controls.Controls.test_cutoff_prior_receipt) ... ok
+test_duplicate_window (tests.test_controls.Controls.test_duplicate_window) ... ok
+test_golden_cases (tests.test_controls.Controls.test_golden_cases) ... ok
+test_golden_fixture_reproducible (tests.test_controls.Controls.test_golden_fixture_reproducible) ... ok
+test_input_notes_do_not_control (tests.test_controls.Controls.test_input_notes_do_not_control) ... ok
+test_invalid_date (tests.test_controls.Controls.test_invalid_date) ... ok
+test_invalid_peer_blocks (tests.test_controls.Controls.test_invalid_peer_blocks) ... ok
+test_malformed_history (tests.test_controls.Controls.test_malformed_history) ... ok
+test_malformed_record (tests.test_controls.Controls.test_malformed_record) ... ok
+test_metric_denominators (tests.test_controls.Controls.test_metric_denominators) ... ok
+test_missing_vs_known_exception (tests.test_controls.Controls.test_missing_vs_known_exception) ... ok
+test_money_rounding (tests.test_controls.Controls.test_money_rounding) ... ok
+test_money_tolerance_config (tests.test_controls.Controls.test_money_tolerance_config) ... ok
+test_multiple_lines (tests.test_controls.Controls.test_multiple_lines) ... ok
+test_nonfinite_and_precision (tests.test_controls.Controls.test_nonfinite_and_precision) ... ok
+test_partial_policy (tests.test_controls.Controls.test_partial_policy) ... ok
+test_qty_tolerance_config (tests.test_controls.Controls.test_qty_tolerance_config) ... ok
+test_unknown_sku (tests.test_controls.Controls.test_unknown_sku) ... ok
+test_zero_values_and_boolean (tests.test_controls.Controls.test_zero_values_and_boolean) ... ok
+test_all_formats_identical_decisions (tests.test_controls.Formats.test_all_formats_identical_decisions) ... ok
+test_cli_no_overwrite (tests.test_controls.Formats.test_cli_no_overwrite) ... AuditGuard input/configuration error: Output directory must be new or empty
+ok
+test_csv_invalid_nested (tests.test_controls.Formats.test_csv_invalid_nested) ... ok
+test_json_duplicate_keys_and_nan (tests.test_controls.Formats.test_json_duplicate_keys_and_nan) ... ok
+test_report_and_formula_injection (tests.test_controls.Formats.test_report_and_formula_injection) ... ok
+test_xlsx_formula_rejected (tests.test_controls.Formats.test_xlsx_formula_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.168s
+
+OK

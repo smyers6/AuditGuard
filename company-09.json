@@ -1,0 +1,135 @@
+{
+  "company": "Fictional Company 09 — Technology equipment supplier",
+  "synthetic": true,
+  "currency": "USD",
+  "period_start": "2026-01-01",
+  "period_end": "2026-12-31",
+  "opening_balances": {
+    "Cash": 50000,
+    "Receivables": 25000,
+    "Allowance": -2000,
+    "Equipment": 30000,
+    "Accumulated depreciation": -20000,
+    "Common stock": -60000,
+    "Retained earnings": -23000
+  },
+  "transactions": [
+    {
+      "id": "C09-01",
+      "kind": "equipment_disposal",
+      "date": "2026-12-31",
+      "currency": "USD",
+      "source": "FICT-DOC-C09-01",
+      "evidence_confirmed": true,
+      "facts": {
+        "cost": 10000,
+        "accumulated": 8000,
+        "proceeds": 3000,
+        "disposal_confirmed": true
+      },
+      "recorded": [
+        {
+          "account": "Cash",
+          "debit": "3000",
+          "credit": "0"
+        },
+        {
+          "account": "Revenue",
+          "debit": "0",
+          "credit": "3000"
+        }
+      ],
+      "description": "Synthetic documented event",
+      "prepared_by": "Clerk role",
+      "approved_by": "Controller role",
+      "manual": false
+    },
+    {
+      "id": "C09-02",
+      "kind": "writeoff",
+      "date": "2026-12-31",
+      "currency": "USD",
+      "source": "FICT-DOC-C09-02",
+      "evidence_confirmed": true,
+      "facts": {
+        "amount": 500,
+        "approved_writeoff": true
+      },
+      "recorded": [
+        {
+          "account": "Allowance",
+          "debit": "500",
+          "credit": "0"
+        },
+        {
+          "account": "Receivables",
+          "debit": "0",
+          "credit": "500"
+        }
+      ],
+      "description": "Synthetic documented event",
+      "prepared_by": "Clerk role",
+      "approved_by": "Controller role",
+      "manual": false
+    },
+    {
+      "id": "C09-03",
+      "kind": "allowance_update",
+      "date": "2026-12-31",
+      "currency": "USD",
+      "source": "FICT-DOC-C09-03",
+      "evidence_confirmed": true,
+      "facts": {
+        "target_allowance": 2500,
+        "existing_allowance": 1500,
+        "estimate_supported": true
+      },
+      "recorded": [
+        {
+          "account": "Bad debt expense",
+          "debit": "800",
+          "credit": "0"
+        },
+        {
+          "account": "Allowance",
+          "debit": "0",
+          "credit": "800"
+        }
+      ],
+      "description": "Synthetic documented event",
+      "prepared_by": "Clerk role",
+      "approved_by": "Controller role",
+      "manual": false
+    },
+    {
+      "id": "C09-04",
+      "kind": "cash_sale",
+      "date": "2026-12-31",
+      "currency": "USD",
+      "source": "FICT-DOC-C09-04",
+      "evidence_confirmed": true,
+      "facts": {
+        "amount": 12000,
+        "earned": true
+      },
+      "recorded": [
+        {
+          "account": "Cash",
+          "debit": "12000",
+          "credit": "0"
+        },
+        {
+          "account": "Revenue",
+          "debit": "0",
+          "credit": "12000"
+        }
+      ],
+      "description": "Synthetic documented event",
+      "prepared_by": "Clerk role",
+      "approved_by": "Controller role",
+      "manual": false
+    }
+  ],
+  "materiality_benchmark": 100000,
+  "materiality_rate": ".05"
+}

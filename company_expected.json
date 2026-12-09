@@ -1,0 +1,82 @@
+{
+  "company-01": {
+    "pretax_before": -10000,
+    "pretax_after": -3000,
+    "assets": 210000,
+    "cash": 88000,
+    "adjustments": 3,
+    "cfo": 0
+  },
+  "company-02": {
+    "pretax_before": 20000,
+    "pretax_after": 6000,
+    "assets": 110000,
+    "cash": 74000,
+    "adjustments": 2,
+    "cfo": 14000
+  },
+  "company-03": {
+    "pretax_before": 20000,
+    "pretax_after": 7000,
+    "assets": 75000,
+    "cash": 70000,
+    "adjustments": 2,
+    "cfo": 20000
+  },
+  "company-04": {
+    "pretax_before": 3000,
+    "pretax_after": 10500,
+    "assets": 108500,
+    "cash": 80000,
+    "adjustments": 2,
+    "cfo": 0
+  },
+  "company-05": {
+    "pretax_before": 13000,
+    "pretax_after": 12800,
+    "assets": 59800,
+    "cash": 44000,
+    "adjustments": 2,
+    "cfo": 14000
+  },
+  "company-06": {
+    "pretax_before": 10000,
+    "pretax_after": 10000,
+    "assets": 165000,
+    "cash": 80000,
+    "adjustments": 1,
+    "cfo": -10000
+  },
+  "company-07": {
+    "pretax_before": 16500,
+    "pretax_after": 16200,
+    "assets": 138000,
+    "cash": 98000,
+    "adjustments": 2,
+    "cfo": null
+  },
+  "company-08": {
+    "pretax_before": 6000,
+    "pretax_after": 5900,
+    "assets": 80900,
+    "cash": 59900,
+    "adjustments": 2,
+    "cfo": 14900
+  },
+  "company-09": {
+    "pretax_before": 14200,
+    "pretax_after": 12000,
+    "assets": 95000,
+    "cash": 65000,
+    "adjustments": 2,
+    "cfo": null
+  },
+  "company-10": {
+    "pretax_before": 15000,
+    "pretax_after": 15000,
+    "assets": 163000,
+    "cash": 115000,
+    "adjustments": 0,
+    "cfo": 27000
+  }
+}

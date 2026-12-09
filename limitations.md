@@ -1,4 +1,6 @@
-# Scope and limitations
+# Original AP scope and limitations
+
+For the separate v2 financial engine, see [financial limitations](financial-limitations.md).
 
 - Synthetic data only. The rules are illustrative policy choices; no assurance, compliance opinion, fraud determination, or guarantee of control effectiveness.
 - The engine screens structured records; it cannot authenticate invoices, receipts, vendor masters, history completeness, approvals, or verify people and bank details. An invoice and its associated evidence must be supplied by a trusted human in a real workflow; real data is out of scope for this repository.

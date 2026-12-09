@@ -1,0 +1,6516 @@
+{
+  "scenario_count": 620,
+  "pattern_count": 124,
+  "exact_matches": 620,
+  "status_matches": 620,
+  "status_counts": {
+    "NO EXCEPTION": 215,
+    "PROPOSED ADJUSTMENT": 290,
+    "ESCALATE": 85,
+    "HOLD": 30
+  },
+  "entry_matches": 505,
+  "entry_total": 505,
+  "adjustment_matches": 290,
+  "adjustment_total": 290,
+  "balanced_nonempty_entries": 775,
+  "nonempty_entries_checked": 775,
+  "clean_false_positives": 0,
+  "clean_cases": 215,
+  "misstatements_identified": 290,
+  "misstatement_cases": 290,
+  "missed_blocked_cases": 0,
+  "blocked_cases": 115,
+  "company_count": 10,
+  "company_field_matches": 60,
+  "company_field_checks": 60,
+  "company_trial_balances_tied": 10,
+  "company_accounting_equations_tied": 10,
+  "supported_cash_flow_cases": 8,
+  "supported_cash_flow_pass": 8,
+  "materiality_examples_pass": 10,
+  "scenarios": [
+    {
+      "id": "cash_sale-correct-01",
+      "pattern": "cash_sale-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_sale-omitted-01",
+      "pattern": "cash_sale-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "credit_sale-correct-01",
+      "pattern": "credit_sale-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "credit_sale-omitted-01",
+      "pattern": "credit_sale-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "collection-correct-01",
+      "pattern": "collection-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "collection-omitted-01",
+      "pattern": "collection-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_refund-correct-01",
+      "pattern": "cash_refund-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_refund-omitted-01",
+      "pattern": "cash_refund-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "sales_allowance-correct-01",
+      "pattern": "sales_allowance-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "sales_allowance-omitted-01",
+      "pattern": "sales_allowance-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "writeoff-correct-01",
+      "pattern": "writeoff-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "writeoff-omitted-01",
+      "pattern": "writeoff-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank_fee-correct-01",
+      "pattern": "bank_fee-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank_fee-omitted-01",
+      "pattern": "bank_fee-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank_interest-correct-01",
+      "pattern": "bank_interest-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank_interest-omitted-01",
+      "pattern": "bank_interest-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory_cash-correct-01",
+      "pattern": "inventory_cash-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory_cash-omitted-01",
+      "pattern": "inventory_cash-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory_credit-correct-01",
+      "pattern": "inventory_credit-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory_credit-omitted-01",
+      "pattern": "inventory_credit-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "purchase_return-correct-01",
+      "pattern": "purchase_return-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "purchase_return-omitted-01",
+      "pattern": "purchase_return-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "purchase_discount-correct-01",
+      "pattern": "purchase_discount-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "purchase_discount-omitted-01",
+      "pattern": "purchase_discount-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "freight_in-correct-01",
+      "pattern": "freight_in-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "freight_in-omitted-01",
+      "pattern": "freight_in-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cogs-correct-01",
+      "pattern": "cogs-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cogs-omitted-01",
+      "pattern": "cogs-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "shrinkage-correct-01",
+      "pattern": "shrinkage-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "shrinkage-omitted-01",
+      "pattern": "shrinkage-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "supplier_payment-correct-01",
+      "pattern": "supplier_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "supplier_payment-omitted-01",
+      "pattern": "supplier_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_payroll-correct-01",
+      "pattern": "accrued_payroll-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_payroll-omitted-01",
+      "pattern": "accrued_payroll-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "payroll_payment-correct-01",
+      "pattern": "payroll_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "payroll_payment-omitted-01",
+      "pattern": "payroll_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_utilities-correct-01",
+      "pattern": "accrued_utilities-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_utilities-omitted-01",
+      "pattern": "accrued_utilities-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_payment-correct-01",
+      "pattern": "accrued_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_payment-omitted-01",
+      "pattern": "accrued_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "equipment_purchase-correct-01",
+      "pattern": "equipment_purchase-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "equipment_purchase-omitted-01",
+      "pattern": "equipment_purchase-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "equipment_credit-correct-01",
+      "pattern": "equipment_credit-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "equipment_credit-omitted-01",
+      "pattern": "equipment_credit-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "repair-correct-01",
+      "pattern": "repair-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "repair-omitted-01",
+      "pattern": "repair-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "customer_deposit-correct-01",
+      "pattern": "customer_deposit-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "customer_deposit-omitted-01",
+      "pattern": "customer_deposit-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "earned_deposit-correct-01",
+      "pattern": "earned_deposit-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "earned_deposit-omitted-01",
+      "pattern": "earned_deposit-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "borrow-correct-01",
+      "pattern": "borrow-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "borrow-omitted-01",
+      "pattern": "borrow-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "principal_repayment-correct-01",
+      "pattern": "principal_repayment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "principal_repayment-omitted-01",
+      "pattern": "principal_repayment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "interest_accrual-correct-01",
+      "pattern": "interest_accrual-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "interest_accrual-omitted-01",
+      "pattern": "interest_accrual-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "interest_payment-correct-01",
+      "pattern": "interest_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "interest_payment-omitted-01",
+      "pattern": "interest_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_interest_expense-correct-01",
+      "pattern": "cash_interest_expense-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_interest_expense-omitted-01",
+      "pattern": "cash_interest_expense-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "debt_reclassification-correct-01",
+      "pattern": "debt_reclassification-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "debt_reclassification-omitted-01",
+      "pattern": "debt_reclassification-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "current_debt_payment-correct-01",
+      "pattern": "current_debt_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "current_debt_payment-omitted-01",
+      "pattern": "current_debt_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "dividend_declaration-correct-01",
+      "pattern": "dividend_declaration-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "dividend_declaration-omitted-01",
+      "pattern": "dividend_declaration-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "dividend_payment-correct-01",
+      "pattern": "dividend_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "dividend_payment-omitted-01",
+      "pattern": "dividend_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "treasury_purchase-correct-01",
+      "pattern": "treasury_purchase-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "treasury_purchase-omitted-01",
+      "pattern": "treasury_purchase-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "warranty_accrual-correct-01",
+      "pattern": "warranty_accrual-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "warranty_accrual-omitted-01",
+      "pattern": "warranty_accrual-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "warranty_payment-correct-01",
+      "pattern": "warranty_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "warranty_payment-omitted-01",
+      "pattern": "warranty_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "intangible_purchase-correct-01",
+      "pattern": "intangible_purchase-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "intangible_purchase-omitted-01",
+      "pattern": "intangible_purchase-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_operating_expense-correct-01",
+      "pattern": "cash_operating_expense-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_operating_expense-omitted-01",
+      "pattern": "cash_operating_expense-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "prepaid-insurance-01",
+      "pattern": "prepaid-insurance",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "prepaid-rent-01",
+      "pattern": "prepaid-rent",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "service-partly-earned-01",
+      "pattern": "service-partly-earned",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "service-not-started-01",
+      "pattern": "service-not-started",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "depreciation-short-01",
+      "pattern": "depreciation-short",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "depreciation-cap-01",
+      "pattern": "depreciation-cap",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "fully-depreciated-01",
+      "pattern": "fully-depreciated",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "amortization-01",
+      "pattern": "amortization",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "nrv-loss-01",
+      "pattern": "nrv-loss",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "nrv-no-writeup-01",
+      "pattern": "nrv-no-writeup",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "allowance-increase-01",
+      "pattern": "allowance-increase",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "allowance-decrease-01",
+      "pattern": "allowance-decrease",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "stock-premium-01",
+      "pattern": "stock-premium",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "disposal-gain-01",
+      "pattern": "disposal-gain",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "disposal-loss-01",
+      "pattern": "disposal-loss",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory-sale-cogs-01",
+      "pattern": "inventory-sale-cogs",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "recovered-receivable-01",
+      "pattern": "recovered-receivable",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank-timing-deposit-01",
+      "pattern": "bank-timing-deposit",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank-timing-check-01",
+      "pattern": "bank-timing-check",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "simple-interest-01",
+      "pattern": "simple-interest",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "fifo-cost-01",
+      "pattern": "fifo-cost",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "average-cost-01",
+      "pattern": "average-cost",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "reverse-accrual-01",
+      "pattern": "reverse-accrual",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-lease-01",
+      "pattern": "research-lease",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-prior_period_error-01",
+      "pattern": "research-prior_period_error",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-impairment-01",
+      "pattern": "research-impairment",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-deferred_tax-01",
+      "pattern": "research-deferred_tax",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-contingency-01",
+      "pattern": "research-contingency",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-multi_obligation-01",
+      "pattern": "research-multi_obligation",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-foreign_currency-01",
+      "pattern": "research-foreign_currency",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-lifo-01",
+      "pattern": "research-lifo",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-business_combination-01",
+      "pattern": "research-business_combination",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-fair_value-01",
+      "pattern": "research-fair_value",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-stock_compensation-01",
+      "pattern": "research-stock_compensation",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-subsequent_event-01",
+      "pattern": "research-subsequent_event",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-bond_amortization-01",
+      "pattern": "research-bond_amortization",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-debt_covenant-01",
+      "pattern": "research-debt_covenant",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-principal_agent-01",
+      "pattern": "research-principal_agent",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "missing-revenue-gate-01",
+      "pattern": "missing-revenue-gate",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "failed-revenue-gate-01",
+      "pattern": "failed-revenue-gate",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "negative-amount-01",
+      "pattern": "negative-amount",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "nonfinite-01",
+      "pattern": "nonfinite",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "lifo-nrv-01",
+      "pattern": "lifo-nrv",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "invalid-life-01",
+      "pattern": "invalid-life",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "elapsed-exceeds-term-01",
+      "pattern": "elapsed-exceeds-term",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "missing-source-amount-01",
+      "pattern": "missing-source-amount",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_sale-correct-02",
+      "pattern": "cash_sale-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_sale-omitted-02",
+      "pattern": "cash_sale-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "credit_sale-correct-02",
+      "pattern": "credit_sale-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "credit_sale-omitted-02",
+      "pattern": "credit_sale-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "collection-correct-02",
+      "pattern": "collection-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "collection-omitted-02",
+      "pattern": "collection-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_refund-correct-02",
+      "pattern": "cash_refund-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_refund-omitted-02",
+      "pattern": "cash_refund-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "sales_allowance-correct-02",
+      "pattern": "sales_allowance-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "sales_allowance-omitted-02",
+      "pattern": "sales_allowance-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "writeoff-correct-02",
+      "pattern": "writeoff-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "writeoff-omitted-02",
+      "pattern": "writeoff-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank_fee-correct-02",
+      "pattern": "bank_fee-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank_fee-omitted-02",
+      "pattern": "bank_fee-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank_interest-correct-02",
+      "pattern": "bank_interest-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank_interest-omitted-02",
+      "pattern": "bank_interest-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory_cash-correct-02",
+      "pattern": "inventory_cash-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory_cash-omitted-02",
+      "pattern": "inventory_cash-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory_credit-correct-02",
+      "pattern": "inventory_credit-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory_credit-omitted-02",
+      "pattern": "inventory_credit-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "purchase_return-correct-02",
+      "pattern": "purchase_return-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "purchase_return-omitted-02",
+      "pattern": "purchase_return-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "purchase_discount-correct-02",
+      "pattern": "purchase_discount-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "purchase_discount-omitted-02",
+      "pattern": "purchase_discount-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "freight_in-correct-02",
+      "pattern": "freight_in-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "freight_in-omitted-02",
+      "pattern": "freight_in-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cogs-correct-02",
+      "pattern": "cogs-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cogs-omitted-02",
+      "pattern": "cogs-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "shrinkage-correct-02",
+      "pattern": "shrinkage-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "shrinkage-omitted-02",
+      "pattern": "shrinkage-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "supplier_payment-correct-02",
+      "pattern": "supplier_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "supplier_payment-omitted-02",
+      "pattern": "supplier_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_payroll-correct-02",
+      "pattern": "accrued_payroll-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_payroll-omitted-02",
+      "pattern": "accrued_payroll-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "payroll_payment-correct-02",
+      "pattern": "payroll_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "payroll_payment-omitted-02",
+      "pattern": "payroll_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_utilities-correct-02",
+      "pattern": "accrued_utilities-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_utilities-omitted-02",
+      "pattern": "accrued_utilities-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_payment-correct-02",
+      "pattern": "accrued_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_payment-omitted-02",
+      "pattern": "accrued_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "equipment_purchase-correct-02",
+      "pattern": "equipment_purchase-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "equipment_purchase-omitted-02",
+      "pattern": "equipment_purchase-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "equipment_credit-correct-02",
+      "pattern": "equipment_credit-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "equipment_credit-omitted-02",
+      "pattern": "equipment_credit-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "repair-correct-02",
+      "pattern": "repair-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "repair-omitted-02",
+      "pattern": "repair-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "customer_deposit-correct-02",
+      "pattern": "customer_deposit-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "customer_deposit-omitted-02",
+      "pattern": "customer_deposit-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "earned_deposit-correct-02",
+      "pattern": "earned_deposit-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "earned_deposit-omitted-02",
+      "pattern": "earned_deposit-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "borrow-correct-02",
+      "pattern": "borrow-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "borrow-omitted-02",
+      "pattern": "borrow-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "principal_repayment-correct-02",
+      "pattern": "principal_repayment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "principal_repayment-omitted-02",
+      "pattern": "principal_repayment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "interest_accrual-correct-02",
+      "pattern": "interest_accrual-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "interest_accrual-omitted-02",
+      "pattern": "interest_accrual-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "interest_payment-correct-02",
+      "pattern": "interest_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "interest_payment-omitted-02",
+      "pattern": "interest_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_interest_expense-correct-02",
+      "pattern": "cash_interest_expense-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_interest_expense-omitted-02",
+      "pattern": "cash_interest_expense-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "debt_reclassification-correct-02",
+      "pattern": "debt_reclassification-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "debt_reclassification-omitted-02",
+      "pattern": "debt_reclassification-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "current_debt_payment-correct-02",
+      "pattern": "current_debt_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "current_debt_payment-omitted-02",
+      "pattern": "current_debt_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "dividend_declaration-correct-02",
+      "pattern": "dividend_declaration-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "dividend_declaration-omitted-02",
+      "pattern": "dividend_declaration-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "dividend_payment-correct-02",
+      "pattern": "dividend_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "dividend_payment-omitted-02",
+      "pattern": "dividend_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "treasury_purchase-correct-02",
+      "pattern": "treasury_purchase-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "treasury_purchase-omitted-02",
+      "pattern": "treasury_purchase-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "warranty_accrual-correct-02",
+      "pattern": "warranty_accrual-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "warranty_accrual-omitted-02",
+      "pattern": "warranty_accrual-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "warranty_payment-correct-02",
+      "pattern": "warranty_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "warranty_payment-omitted-02",
+      "pattern": "warranty_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "intangible_purchase-correct-02",
+      "pattern": "intangible_purchase-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "intangible_purchase-omitted-02",
+      "pattern": "intangible_purchase-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_operating_expense-correct-02",
+      "pattern": "cash_operating_expense-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_operating_expense-omitted-02",
+      "pattern": "cash_operating_expense-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "prepaid-insurance-02",
+      "pattern": "prepaid-insurance",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "prepaid-rent-02",
+      "pattern": "prepaid-rent",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "service-partly-earned-02",
+      "pattern": "service-partly-earned",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "service-not-started-02",
+      "pattern": "service-not-started",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "depreciation-short-02",
+      "pattern": "depreciation-short",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "depreciation-cap-02",
+      "pattern": "depreciation-cap",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "fully-depreciated-02",
+      "pattern": "fully-depreciated",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "amortization-02",
+      "pattern": "amortization",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "nrv-loss-02",
+      "pattern": "nrv-loss",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "nrv-no-writeup-02",
+      "pattern": "nrv-no-writeup",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "allowance-increase-02",
+      "pattern": "allowance-increase",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "allowance-decrease-02",
+      "pattern": "allowance-decrease",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "stock-premium-02",
+      "pattern": "stock-premium",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "disposal-gain-02",
+      "pattern": "disposal-gain",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "disposal-loss-02",
+      "pattern": "disposal-loss",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory-sale-cogs-02",
+      "pattern": "inventory-sale-cogs",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "recovered-receivable-02",
+      "pattern": "recovered-receivable",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank-timing-deposit-02",
+      "pattern": "bank-timing-deposit",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank-timing-check-02",
+      "pattern": "bank-timing-check",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "simple-interest-02",
+      "pattern": "simple-interest",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "fifo-cost-02",
+      "pattern": "fifo-cost",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "average-cost-02",
+      "pattern": "average-cost",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "reverse-accrual-02",
+      "pattern": "reverse-accrual",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-lease-02",
+      "pattern": "research-lease",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-prior_period_error-02",
+      "pattern": "research-prior_period_error",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-impairment-02",
+      "pattern": "research-impairment",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-deferred_tax-02",
+      "pattern": "research-deferred_tax",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-contingency-02",
+      "pattern": "research-contingency",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-multi_obligation-02",
+      "pattern": "research-multi_obligation",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-foreign_currency-02",
+      "pattern": "research-foreign_currency",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-lifo-02",
+      "pattern": "research-lifo",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-business_combination-02",
+      "pattern": "research-business_combination",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-fair_value-02",
+      "pattern": "research-fair_value",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-stock_compensation-02",
+      "pattern": "research-stock_compensation",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-subsequent_event-02",
+      "pattern": "research-subsequent_event",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-bond_amortization-02",
+      "pattern": "research-bond_amortization",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-debt_covenant-02",
+      "pattern": "research-debt_covenant",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-principal_agent-02",
+      "pattern": "research-principal_agent",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "missing-revenue-gate-02",
+      "pattern": "missing-revenue-gate",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "failed-revenue-gate-02",
+      "pattern": "failed-revenue-gate",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "negative-amount-02",
+      "pattern": "negative-amount",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "nonfinite-02",
+      "pattern": "nonfinite",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "lifo-nrv-02",
+      "pattern": "lifo-nrv",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "invalid-life-02",
+      "pattern": "invalid-life",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "elapsed-exceeds-term-02",
+      "pattern": "elapsed-exceeds-term",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "missing-source-amount-02",
+      "pattern": "missing-source-amount",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_sale-correct-03",
+      "pattern": "cash_sale-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_sale-omitted-03",
+      "pattern": "cash_sale-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "credit_sale-correct-03",
+      "pattern": "credit_sale-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "credit_sale-omitted-03",
+      "pattern": "credit_sale-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "collection-correct-03",
+      "pattern": "collection-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "collection-omitted-03",
+      "pattern": "collection-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_refund-correct-03",
+      "pattern": "cash_refund-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_refund-omitted-03",
+      "pattern": "cash_refund-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "sales_allowance-correct-03",
+      "pattern": "sales_allowance-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "sales_allowance-omitted-03",
+      "pattern": "sales_allowance-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "writeoff-correct-03",
+      "pattern": "writeoff-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "writeoff-omitted-03",
+      "pattern": "writeoff-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank_fee-correct-03",
+      "pattern": "bank_fee-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank_fee-omitted-03",
+      "pattern": "bank_fee-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank_interest-correct-03",
+      "pattern": "bank_interest-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank_interest-omitted-03",
+      "pattern": "bank_interest-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory_cash-correct-03",
+      "pattern": "inventory_cash-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory_cash-omitted-03",
+      "pattern": "inventory_cash-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory_credit-correct-03",
+      "pattern": "inventory_credit-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory_credit-omitted-03",
+      "pattern": "inventory_credit-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "purchase_return-correct-03",
+      "pattern": "purchase_return-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "purchase_return-omitted-03",
+      "pattern": "purchase_return-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "purchase_discount-correct-03",
+      "pattern": "purchase_discount-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "purchase_discount-omitted-03",
+      "pattern": "purchase_discount-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "freight_in-correct-03",
+      "pattern": "freight_in-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "freight_in-omitted-03",
+      "pattern": "freight_in-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cogs-correct-03",
+      "pattern": "cogs-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cogs-omitted-03",
+      "pattern": "cogs-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "shrinkage-correct-03",
+      "pattern": "shrinkage-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "shrinkage-omitted-03",
+      "pattern": "shrinkage-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "supplier_payment-correct-03",
+      "pattern": "supplier_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "supplier_payment-omitted-03",
+      "pattern": "supplier_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_payroll-correct-03",
+      "pattern": "accrued_payroll-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_payroll-omitted-03",
+      "pattern": "accrued_payroll-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "payroll_payment-correct-03",
+      "pattern": "payroll_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "payroll_payment-omitted-03",
+      "pattern": "payroll_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_utilities-correct-03",
+      "pattern": "accrued_utilities-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_utilities-omitted-03",
+      "pattern": "accrued_utilities-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_payment-correct-03",
+      "pattern": "accrued_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_payment-omitted-03",
+      "pattern": "accrued_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "equipment_purchase-correct-03",
+      "pattern": "equipment_purchase-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "equipment_purchase-omitted-03",
+      "pattern": "equipment_purchase-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "equipment_credit-correct-03",
+      "pattern": "equipment_credit-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "equipment_credit-omitted-03",
+      "pattern": "equipment_credit-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "repair-correct-03",
+      "pattern": "repair-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "repair-omitted-03",
+      "pattern": "repair-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "customer_deposit-correct-03",
+      "pattern": "customer_deposit-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "customer_deposit-omitted-03",
+      "pattern": "customer_deposit-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "earned_deposit-correct-03",
+      "pattern": "earned_deposit-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "earned_deposit-omitted-03",
+      "pattern": "earned_deposit-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "borrow-correct-03",
+      "pattern": "borrow-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "borrow-omitted-03",
+      "pattern": "borrow-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "principal_repayment-correct-03",
+      "pattern": "principal_repayment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "principal_repayment-omitted-03",
+      "pattern": "principal_repayment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "interest_accrual-correct-03",
+      "pattern": "interest_accrual-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "interest_accrual-omitted-03",
+      "pattern": "interest_accrual-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "interest_payment-correct-03",
+      "pattern": "interest_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "interest_payment-omitted-03",
+      "pattern": "interest_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_interest_expense-correct-03",
+      "pattern": "cash_interest_expense-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_interest_expense-omitted-03",
+      "pattern": "cash_interest_expense-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "debt_reclassification-correct-03",
+      "pattern": "debt_reclassification-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "debt_reclassification-omitted-03",
+      "pattern": "debt_reclassification-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "current_debt_payment-correct-03",
+      "pattern": "current_debt_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "current_debt_payment-omitted-03",
+      "pattern": "current_debt_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "dividend_declaration-correct-03",
+      "pattern": "dividend_declaration-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "dividend_declaration-omitted-03",
+      "pattern": "dividend_declaration-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "dividend_payment-correct-03",
+      "pattern": "dividend_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "dividend_payment-omitted-03",
+      "pattern": "dividend_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "treasury_purchase-correct-03",
+      "pattern": "treasury_purchase-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "treasury_purchase-omitted-03",
+      "pattern": "treasury_purchase-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "warranty_accrual-correct-03",
+      "pattern": "warranty_accrual-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "warranty_accrual-omitted-03",
+      "pattern": "warranty_accrual-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "warranty_payment-correct-03",
+      "pattern": "warranty_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "warranty_payment-omitted-03",
+      "pattern": "warranty_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "intangible_purchase-correct-03",
+      "pattern": "intangible_purchase-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "intangible_purchase-omitted-03",
+      "pattern": "intangible_purchase-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_operating_expense-correct-03",
+      "pattern": "cash_operating_expense-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_operating_expense-omitted-03",
+      "pattern": "cash_operating_expense-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "prepaid-insurance-03",
+      "pattern": "prepaid-insurance",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "prepaid-rent-03",
+      "pattern": "prepaid-rent",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "service-partly-earned-03",
+      "pattern": "service-partly-earned",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "service-not-started-03",
+      "pattern": "service-not-started",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "depreciation-short-03",
+      "pattern": "depreciation-short",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "depreciation-cap-03",
+      "pattern": "depreciation-cap",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "fully-depreciated-03",
+      "pattern": "fully-depreciated",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "amortization-03",
+      "pattern": "amortization",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "nrv-loss-03",
+      "pattern": "nrv-loss",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "nrv-no-writeup-03",
+      "pattern": "nrv-no-writeup",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "allowance-increase-03",
+      "pattern": "allowance-increase",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "allowance-decrease-03",
+      "pattern": "allowance-decrease",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "stock-premium-03",
+      "pattern": "stock-premium",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "disposal-gain-03",
+      "pattern": "disposal-gain",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "disposal-loss-03",
+      "pattern": "disposal-loss",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory-sale-cogs-03",
+      "pattern": "inventory-sale-cogs",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "recovered-receivable-03",
+      "pattern": "recovered-receivable",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank-timing-deposit-03",
+      "pattern": "bank-timing-deposit",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank-timing-check-03",
+      "pattern": "bank-timing-check",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "simple-interest-03",
+      "pattern": "simple-interest",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "fifo-cost-03",
+      "pattern": "fifo-cost",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "average-cost-03",
+      "pattern": "average-cost",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "reverse-accrual-03",
+      "pattern": "reverse-accrual",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-lease-03",
+      "pattern": "research-lease",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-prior_period_error-03",
+      "pattern": "research-prior_period_error",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-impairment-03",
+      "pattern": "research-impairment",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-deferred_tax-03",
+      "pattern": "research-deferred_tax",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-contingency-03",
+      "pattern": "research-contingency",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-multi_obligation-03",
+      "pattern": "research-multi_obligation",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-foreign_currency-03",
+      "pattern": "research-foreign_currency",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-lifo-03",
+      "pattern": "research-lifo",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-business_combination-03",
+      "pattern": "research-business_combination",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-fair_value-03",
+      "pattern": "research-fair_value",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-stock_compensation-03",
+      "pattern": "research-stock_compensation",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-subsequent_event-03",
+      "pattern": "research-subsequent_event",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-bond_amortization-03",
+      "pattern": "research-bond_amortization",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-debt_covenant-03",
+      "pattern": "research-debt_covenant",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-principal_agent-03",
+      "pattern": "research-principal_agent",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "missing-revenue-gate-03",
+      "pattern": "missing-revenue-gate",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "failed-revenue-gate-03",
+      "pattern": "failed-revenue-gate",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "negative-amount-03",
+      "pattern": "negative-amount",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "nonfinite-03",
+      "pattern": "nonfinite",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "lifo-nrv-03",
+      "pattern": "lifo-nrv",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "invalid-life-03",
+      "pattern": "invalid-life",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "elapsed-exceeds-term-03",
+      "pattern": "elapsed-exceeds-term",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "missing-source-amount-03",
+      "pattern": "missing-source-amount",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_sale-correct-04",
+      "pattern": "cash_sale-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_sale-omitted-04",
+      "pattern": "cash_sale-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "credit_sale-correct-04",
+      "pattern": "credit_sale-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "credit_sale-omitted-04",
+      "pattern": "credit_sale-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "collection-correct-04",
+      "pattern": "collection-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "collection-omitted-04",
+      "pattern": "collection-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_refund-correct-04",
+      "pattern": "cash_refund-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_refund-omitted-04",
+      "pattern": "cash_refund-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "sales_allowance-correct-04",
+      "pattern": "sales_allowance-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "sales_allowance-omitted-04",
+      "pattern": "sales_allowance-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "writeoff-correct-04",
+      "pattern": "writeoff-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "writeoff-omitted-04",
+      "pattern": "writeoff-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank_fee-correct-04",
+      "pattern": "bank_fee-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank_fee-omitted-04",
+      "pattern": "bank_fee-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank_interest-correct-04",
+      "pattern": "bank_interest-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank_interest-omitted-04",
+      "pattern": "bank_interest-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory_cash-correct-04",
+      "pattern": "inventory_cash-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory_cash-omitted-04",
+      "pattern": "inventory_cash-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory_credit-correct-04",
+      "pattern": "inventory_credit-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory_credit-omitted-04",
+      "pattern": "inventory_credit-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "purchase_return-correct-04",
+      "pattern": "purchase_return-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "purchase_return-omitted-04",
+      "pattern": "purchase_return-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "purchase_discount-correct-04",
+      "pattern": "purchase_discount-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "purchase_discount-omitted-04",
+      "pattern": "purchase_discount-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "freight_in-correct-04",
+      "pattern": "freight_in-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "freight_in-omitted-04",
+      "pattern": "freight_in-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cogs-correct-04",
+      "pattern": "cogs-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cogs-omitted-04",
+      "pattern": "cogs-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "shrinkage-correct-04",
+      "pattern": "shrinkage-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "shrinkage-omitted-04",
+      "pattern": "shrinkage-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "supplier_payment-correct-04",
+      "pattern": "supplier_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "supplier_payment-omitted-04",
+      "pattern": "supplier_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_payroll-correct-04",
+      "pattern": "accrued_payroll-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_payroll-omitted-04",
+      "pattern": "accrued_payroll-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "payroll_payment-correct-04",
+      "pattern": "payroll_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "payroll_payment-omitted-04",
+      "pattern": "payroll_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_utilities-correct-04",
+      "pattern": "accrued_utilities-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_utilities-omitted-04",
+      "pattern": "accrued_utilities-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_payment-correct-04",
+      "pattern": "accrued_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_payment-omitted-04",
+      "pattern": "accrued_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "equipment_purchase-correct-04",
+      "pattern": "equipment_purchase-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "equipment_purchase-omitted-04",
+      "pattern": "equipment_purchase-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "equipment_credit-correct-04",
+      "pattern": "equipment_credit-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "equipment_credit-omitted-04",
+      "pattern": "equipment_credit-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "repair-correct-04",
+      "pattern": "repair-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "repair-omitted-04",
+      "pattern": "repair-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "customer_deposit-correct-04",
+      "pattern": "customer_deposit-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "customer_deposit-omitted-04",
+      "pattern": "customer_deposit-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "earned_deposit-correct-04",
+      "pattern": "earned_deposit-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "earned_deposit-omitted-04",
+      "pattern": "earned_deposit-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "borrow-correct-04",
+      "pattern": "borrow-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "borrow-omitted-04",
+      "pattern": "borrow-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "principal_repayment-correct-04",
+      "pattern": "principal_repayment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "principal_repayment-omitted-04",
+      "pattern": "principal_repayment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "interest_accrual-correct-04",
+      "pattern": "interest_accrual-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "interest_accrual-omitted-04",
+      "pattern": "interest_accrual-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "interest_payment-correct-04",
+      "pattern": "interest_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "interest_payment-omitted-04",
+      "pattern": "interest_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_interest_expense-correct-04",
+      "pattern": "cash_interest_expense-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_interest_expense-omitted-04",
+      "pattern": "cash_interest_expense-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "debt_reclassification-correct-04",
+      "pattern": "debt_reclassification-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "debt_reclassification-omitted-04",
+      "pattern": "debt_reclassification-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "current_debt_payment-correct-04",
+      "pattern": "current_debt_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "current_debt_payment-omitted-04",
+      "pattern": "current_debt_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "dividend_declaration-correct-04",
+      "pattern": "dividend_declaration-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "dividend_declaration-omitted-04",
+      "pattern": "dividend_declaration-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "dividend_payment-correct-04",
+      "pattern": "dividend_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "dividend_payment-omitted-04",
+      "pattern": "dividend_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "treasury_purchase-correct-04",
+      "pattern": "treasury_purchase-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "treasury_purchase-omitted-04",
+      "pattern": "treasury_purchase-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "warranty_accrual-correct-04",
+      "pattern": "warranty_accrual-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "warranty_accrual-omitted-04",
+      "pattern": "warranty_accrual-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "warranty_payment-correct-04",
+      "pattern": "warranty_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "warranty_payment-omitted-04",
+      "pattern": "warranty_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "intangible_purchase-correct-04",
+      "pattern": "intangible_purchase-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "intangible_purchase-omitted-04",
+      "pattern": "intangible_purchase-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_operating_expense-correct-04",
+      "pattern": "cash_operating_expense-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_operating_expense-omitted-04",
+      "pattern": "cash_operating_expense-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "prepaid-insurance-04",
+      "pattern": "prepaid-insurance",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "prepaid-rent-04",
+      "pattern": "prepaid-rent",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "service-partly-earned-04",
+      "pattern": "service-partly-earned",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "service-not-started-04",
+      "pattern": "service-not-started",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "depreciation-short-04",
+      "pattern": "depreciation-short",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "depreciation-cap-04",
+      "pattern": "depreciation-cap",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "fully-depreciated-04",
+      "pattern": "fully-depreciated",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "amortization-04",
+      "pattern": "amortization",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "nrv-loss-04",
+      "pattern": "nrv-loss",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "nrv-no-writeup-04",
+      "pattern": "nrv-no-writeup",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "allowance-increase-04",
+      "pattern": "allowance-increase",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "allowance-decrease-04",
+      "pattern": "allowance-decrease",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "stock-premium-04",
+      "pattern": "stock-premium",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "disposal-gain-04",
+      "pattern": "disposal-gain",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "disposal-loss-04",
+      "pattern": "disposal-loss",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory-sale-cogs-04",
+      "pattern": "inventory-sale-cogs",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "recovered-receivable-04",
+      "pattern": "recovered-receivable",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank-timing-deposit-04",
+      "pattern": "bank-timing-deposit",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank-timing-check-04",
+      "pattern": "bank-timing-check",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "simple-interest-04",
+      "pattern": "simple-interest",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "fifo-cost-04",
+      "pattern": "fifo-cost",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "average-cost-04",
+      "pattern": "average-cost",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "reverse-accrual-04",
+      "pattern": "reverse-accrual",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-lease-04",
+      "pattern": "research-lease",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-prior_period_error-04",
+      "pattern": "research-prior_period_error",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-impairment-04",
+      "pattern": "research-impairment",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-deferred_tax-04",
+      "pattern": "research-deferred_tax",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-contingency-04",
+      "pattern": "research-contingency",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-multi_obligation-04",
+      "pattern": "research-multi_obligation",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-foreign_currency-04",
+      "pattern": "research-foreign_currency",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-lifo-04",
+      "pattern": "research-lifo",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-business_combination-04",
+      "pattern": "research-business_combination",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-fair_value-04",
+      "pattern": "research-fair_value",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-stock_compensation-04",
+      "pattern": "research-stock_compensation",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-subsequent_event-04",
+      "pattern": "research-subsequent_event",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-bond_amortization-04",
+      "pattern": "research-bond_amortization",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-debt_covenant-04",
+      "pattern": "research-debt_covenant",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-principal_agent-04",
+      "pattern": "research-principal_agent",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "missing-revenue-gate-04",
+      "pattern": "missing-revenue-gate",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "failed-revenue-gate-04",
+      "pattern": "failed-revenue-gate",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "negative-amount-04",
+      "pattern": "negative-amount",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "nonfinite-04",
+      "pattern": "nonfinite",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "lifo-nrv-04",
+      "pattern": "lifo-nrv",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "invalid-life-04",
+      "pattern": "invalid-life",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "elapsed-exceeds-term-04",
+      "pattern": "elapsed-exceeds-term",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "missing-source-amount-04",
+      "pattern": "missing-source-amount",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_sale-correct-05",
+      "pattern": "cash_sale-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_sale-omitted-05",
+      "pattern": "cash_sale-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "credit_sale-correct-05",
+      "pattern": "credit_sale-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "credit_sale-omitted-05",
+      "pattern": "credit_sale-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "collection-correct-05",
+      "pattern": "collection-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "collection-omitted-05",
+      "pattern": "collection-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_refund-correct-05",
+      "pattern": "cash_refund-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_refund-omitted-05",
+      "pattern": "cash_refund-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "sales_allowance-correct-05",
+      "pattern": "sales_allowance-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "sales_allowance-omitted-05",
+      "pattern": "sales_allowance-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "writeoff-correct-05",
+      "pattern": "writeoff-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "writeoff-omitted-05",
+      "pattern": "writeoff-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank_fee-correct-05",
+      "pattern": "bank_fee-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank_fee-omitted-05",
+      "pattern": "bank_fee-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank_interest-correct-05",
+      "pattern": "bank_interest-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank_interest-omitted-05",
+      "pattern": "bank_interest-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory_cash-correct-05",
+      "pattern": "inventory_cash-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory_cash-omitted-05",
+      "pattern": "inventory_cash-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory_credit-correct-05",
+      "pattern": "inventory_credit-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory_credit-omitted-05",
+      "pattern": "inventory_credit-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "purchase_return-correct-05",
+      "pattern": "purchase_return-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "purchase_return-omitted-05",
+      "pattern": "purchase_return-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "purchase_discount-correct-05",
+      "pattern": "purchase_discount-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "purchase_discount-omitted-05",
+      "pattern": "purchase_discount-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "freight_in-correct-05",
+      "pattern": "freight_in-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "freight_in-omitted-05",
+      "pattern": "freight_in-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cogs-correct-05",
+      "pattern": "cogs-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cogs-omitted-05",
+      "pattern": "cogs-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "shrinkage-correct-05",
+      "pattern": "shrinkage-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "shrinkage-omitted-05",
+      "pattern": "shrinkage-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "supplier_payment-correct-05",
+      "pattern": "supplier_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "supplier_payment-omitted-05",
+      "pattern": "supplier_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_payroll-correct-05",
+      "pattern": "accrued_payroll-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_payroll-omitted-05",
+      "pattern": "accrued_payroll-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "payroll_payment-correct-05",
+      "pattern": "payroll_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "payroll_payment-omitted-05",
+      "pattern": "payroll_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_utilities-correct-05",
+      "pattern": "accrued_utilities-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_utilities-omitted-05",
+      "pattern": "accrued_utilities-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_payment-correct-05",
+      "pattern": "accrued_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "accrued_payment-omitted-05",
+      "pattern": "accrued_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "equipment_purchase-correct-05",
+      "pattern": "equipment_purchase-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "equipment_purchase-omitted-05",
+      "pattern": "equipment_purchase-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "equipment_credit-correct-05",
+      "pattern": "equipment_credit-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "equipment_credit-omitted-05",
+      "pattern": "equipment_credit-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "repair-correct-05",
+      "pattern": "repair-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "repair-omitted-05",
+      "pattern": "repair-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "customer_deposit-correct-05",
+      "pattern": "customer_deposit-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "customer_deposit-omitted-05",
+      "pattern": "customer_deposit-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "earned_deposit-correct-05",
+      "pattern": "earned_deposit-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "earned_deposit-omitted-05",
+      "pattern": "earned_deposit-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "borrow-correct-05",
+      "pattern": "borrow-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "borrow-omitted-05",
+      "pattern": "borrow-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "principal_repayment-correct-05",
+      "pattern": "principal_repayment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "principal_repayment-omitted-05",
+      "pattern": "principal_repayment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "interest_accrual-correct-05",
+      "pattern": "interest_accrual-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "interest_accrual-omitted-05",
+      "pattern": "interest_accrual-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "interest_payment-correct-05",
+      "pattern": "interest_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "interest_payment-omitted-05",
+      "pattern": "interest_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_interest_expense-correct-05",
+      "pattern": "cash_interest_expense-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_interest_expense-omitted-05",
+      "pattern": "cash_interest_expense-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "debt_reclassification-correct-05",
+      "pattern": "debt_reclassification-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "debt_reclassification-omitted-05",
+      "pattern": "debt_reclassification-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "current_debt_payment-correct-05",
+      "pattern": "current_debt_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "current_debt_payment-omitted-05",
+      "pattern": "current_debt_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "dividend_declaration-correct-05",
+      "pattern": "dividend_declaration-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "dividend_declaration-omitted-05",
+      "pattern": "dividend_declaration-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "dividend_payment-correct-05",
+      "pattern": "dividend_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "dividend_payment-omitted-05",
+      "pattern": "dividend_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "treasury_purchase-correct-05",
+      "pattern": "treasury_purchase-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "treasury_purchase-omitted-05",
+      "pattern": "treasury_purchase-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "warranty_accrual-correct-05",
+      "pattern": "warranty_accrual-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "warranty_accrual-omitted-05",
+      "pattern": "warranty_accrual-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "warranty_payment-correct-05",
+      "pattern": "warranty_payment-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "warranty_payment-omitted-05",
+      "pattern": "warranty_payment-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "intangible_purchase-correct-05",
+      "pattern": "intangible_purchase-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "intangible_purchase-omitted-05",
+      "pattern": "intangible_purchase-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_operating_expense-correct-05",
+      "pattern": "cash_operating_expense-correct",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "cash_operating_expense-omitted-05",
+      "pattern": "cash_operating_expense-omitted",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "prepaid-insurance-05",
+      "pattern": "prepaid-insurance",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "prepaid-rent-05",
+      "pattern": "prepaid-rent",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "service-partly-earned-05",
+      "pattern": "service-partly-earned",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "service-not-started-05",
+      "pattern": "service-not-started",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "depreciation-short-05",
+      "pattern": "depreciation-short",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "depreciation-cap-05",
+      "pattern": "depreciation-cap",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "fully-depreciated-05",
+      "pattern": "fully-depreciated",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "amortization-05",
+      "pattern": "amortization",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "nrv-loss-05",
+      "pattern": "nrv-loss",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "nrv-no-writeup-05",
+      "pattern": "nrv-no-writeup",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "allowance-increase-05",
+      "pattern": "allowance-increase",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "allowance-decrease-05",
+      "pattern": "allowance-decrease",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "stock-premium-05",
+      "pattern": "stock-premium",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "disposal-gain-05",
+      "pattern": "disposal-gain",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "disposal-loss-05",
+      "pattern": "disposal-loss",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "inventory-sale-cogs-05",
+      "pattern": "inventory-sale-cogs",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "recovered-receivable-05",
+      "pattern": "recovered-receivable",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank-timing-deposit-05",
+      "pattern": "bank-timing-deposit",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "bank-timing-check-05",
+      "pattern": "bank-timing-check",
+      "expected_status": "NO EXCEPTION",
+      "actual_status": "NO EXCEPTION",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "simple-interest-05",
+      "pattern": "simple-interest",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "fifo-cost-05",
+      "pattern": "fifo-cost",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "average-cost-05",
+      "pattern": "average-cost",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "reverse-accrual-05",
+      "pattern": "reverse-accrual",
+      "expected_status": "PROPOSED ADJUSTMENT",
+      "actual_status": "PROPOSED ADJUSTMENT",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-lease-05",
+      "pattern": "research-lease",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-prior_period_error-05",
+      "pattern": "research-prior_period_error",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-impairment-05",
+      "pattern": "research-impairment",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-deferred_tax-05",
+      "pattern": "research-deferred_tax",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-contingency-05",
+      "pattern": "research-contingency",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-multi_obligation-05",
+      "pattern": "research-multi_obligation",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-foreign_currency-05",
+      "pattern": "research-foreign_currency",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-lifo-05",
+      "pattern": "research-lifo",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-business_combination-05",
+      "pattern": "research-business_combination",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-fair_value-05",
+      "pattern": "research-fair_value",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-stock_compensation-05",
+      "pattern": "research-stock_compensation",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-subsequent_event-05",
+      "pattern": "research-subsequent_event",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-bond_amortization-05",
+      "pattern": "research-bond_amortization",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-debt_covenant-05",
+      "pattern": "research-debt_covenant",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "research-principal_agent-05",
+      "pattern": "research-principal_agent",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "missing-revenue-gate-05",
+      "pattern": "missing-revenue-gate",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "failed-revenue-gate-05",
+      "pattern": "failed-revenue-gate",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "negative-amount-05",
+      "pattern": "negative-amount",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "nonfinite-05",
+      "pattern": "nonfinite",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "lifo-nrv-05",
+      "pattern": "lifo-nrv",
+      "expected_status": "ESCALATE",
+      "actual_status": "ESCALATE",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "invalid-life-05",
+      "pattern": "invalid-life",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "elapsed-exceeds-term-05",
+      "pattern": "elapsed-exceeds-term",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    },
+    {
+      "id": "missing-source-amount-05",
+      "pattern": "missing-source-amount",
+      "expected_status": "HOLD",
+      "actual_status": "HOLD",
+      "status_match": true,
+      "entry_match": true,
+      "adjustment_match": true,
+      "exact_match": true
+    }
+  ],
+  "companies": [
+    {
+      "company": "Fictional Company 01 — Manufacturing",
+      "expected": {
+        "pretax_before": -10000,
+        "pretax_after": -3000,
+        "assets": 210000,
+        "cash": 88000,
+        "adjustments": 3,
+        "cfo": 0
+      },
+      "actual": {
+        "pretax_before": "-10000.00",
+        "pretax_after": "-3000.00",
+        "assets": "210000.00",
+        "cash": "88000.00",
+        "adjustments": 3,
+        "cfo": "0.00"
+      },
+      "matches": {
+        "pretax_before": true,
+        "pretax_after": true,
+        "assets": true,
+        "cash": true,
+        "adjustments": true,
+        "cfo": true
+      },
+      "all_match": true
+    },
+    {
+      "company": "Fictional Company 02 — Retail",
+      "expected": {
+        "pretax_before": 20000,
+        "pretax_after": 6000,
+        "assets": 110000,
+        "cash": 74000,
+        "adjustments": 2,
+        "cfo": 14000
+      },
+      "actual": {
+        "pretax_before": "20000.00",
+        "pretax_after": "6000.00",
+        "assets": "110000.00",
+        "cash": "74000.00",
+        "adjustments": 2,
+        "cfo": "14000.00"
+      },
+      "matches": {
+        "pretax_before": true,
+        "pretax_after": true,
+        "assets": true,
+        "cash": true,
+        "adjustments": true,
+        "cfo": true
+      },
+      "all_match": true
+    },
+    {
+      "company": "Fictional Company 03 — Software subscription",
+      "expected": {
+        "pretax_before": 20000,
+        "pretax_after": 7000,
+        "assets": 75000,
+        "cash": 70000,
+        "adjustments": 2,
+        "cfo": 20000
+      },
+      "actual": {
+        "pretax_before": "20000.00",
+        "pretax_after": "7000.00",
+        "assets": "75000.00",
+        "cash": "70000.00",
+        "adjustments": 2,
+        "cfo": "20000.00"
+      },
+      "matches": {
+        "pretax_before": true,
+        "pretax_after": true,
+        "assets": true,
+        "cash": true,
+        "adjustments": true,
+        "cfo": true
+      },
+      "all_match": true
+    },
+    {
+      "company": "Fictional Company 04 — Professional services",
+      "expected": {
+        "pretax_before": 3000,
+        "pretax_after": 10500,
+        "assets": 108500,
+        "cash": 80000,
+        "adjustments": 2,
+        "cfo": 0
+      },
+      "actual": {
+        "pretax_before": "3000.00",
+        "pretax_after": "10500.00",
+        "assets": "108500.00",
+        "cash": "80000.00",
+        "adjustments": 2,
+        "cfo": "0.00"
+      },
+      "matches": {
+        "pretax_before": true,
+        "pretax_after": true,
+        "assets": true,
+        "cash": true,
+        "adjustments": true,
+        "cfo": true
+      },
+      "all_match": true
+    },
+    {
+      "company": "Fictional Company 05 — Restaurant",
+      "expected": {
+        "pretax_before": 13000,
+        "pretax_after": 12800,
+        "assets": 59800,
+        "cash": 44000,
+        "adjustments": 2,
+        "cfo": 14000
+      },
+      "actual": {
+        "pretax_before": "13000.00",
+        "pretax_after": "12800.00",
+        "assets": "59800.00",
+        "cash": "44000.00",
+        "adjustments": 2,
+        "cfo": "14000.00"
+      },
+      "matches": {
+        "pretax_before": true,
+        "pretax_after": true,
+        "assets": true,
+        "cash": true,
+        "adjustments": true,
+        "cfo": true
+      },
+      "all_match": true
+    },
+    {
+      "company": "Fictional Company 06 — Wholesale distribution",
+      "expected": {
+        "pretax_before": 10000,
+        "pretax_after": 10000,
+        "assets": 165000,
+        "cash": 80000,
+        "adjustments": 1,
+        "cfo": -10000
+      },
+      "actual": {
+        "pretax_before": "10000.00",
+        "pretax_after": "10000.00",
+        "assets": "165000.00",
+        "cash": "80000.00",
+        "adjustments": 1,
+        "cfo": "-10000.00"
+      },
+      "matches": {
+        "pretax_before": true,
+        "pretax_after": true,
+        "assets": true,
+        "cash": true,
+        "adjustments": true,
+        "cfo": true
+      },
+      "all_match": true
+    },
+    {
+      "company": "Fictional Company 07 — Construction services — limited completed-contract illustration",
+      "expected": {
+        "pretax_before": 16500,
+        "pretax_after": 16200,
+        "assets": 138000,
+        "cash": 98000,
+        "adjustments": 2,
+        "cfo": null
+      },
+      "actual": {
+        "pretax_before": "16500.00",
+        "pretax_after": "16200.00",
+        "assets": "138000.00",
+        "cash": "98000.00",
+        "adjustments": 2,
+        "cfo": null
+      },
+      "matches": {
+        "pretax_before": true,
+        "pretax_after": true,
+        "assets": true,
+        "cash": true,
+        "adjustments": true,
+        "cfo": true
+      },
+      "all_match": true
+    },
+    {
+      "company": "Fictional Company 08 — E-commerce",
+      "expected": {
+        "pretax_before": 6000,
+        "pretax_after": 5900,
+        "assets": 80900,
+        "cash": 59900,
+        "adjustments": 2,
+        "cfo": 14900
+      },
+      "actual": {
+        "pretax_before": "6000.00",
+        "pretax_after": "5900.00",
+        "assets": "80900.00",
+        "cash": "59900.00",
+        "adjustments": 2,
+        "cfo": "14900.00"
+      },
+      "matches": {
+        "pretax_before": true,
+        "pretax_after": true,
+        "assets": true,
+        "cash": true,
+        "adjustments": true,
+        "cfo": true
+      },
+      "all_match": true
+    },
+    {
+      "company": "Fictional Company 09 — Technology equipment supplier",
+      "expected": {
+        "pretax_before": 14200,
+        "pretax_after": 12000,
+        "assets": 95000,
+        "cash": 65000,
+        "adjustments": 2,
+        "cfo": null
+      },
+      "actual": {
+        "pretax_before": "14200.00",
+        "pretax_after": "12000.00",
+        "assets": "95000.00",
+        "cash": "65000.00",
+        "adjustments": 2,
+        "cfo": null
+      },
+      "matches": {
+        "pretax_before": true,
+        "pretax_after": true,
+        "assets": true,
+        "cash": true,
+        "adjustments": true,
+        "cfo": true
+      },
+      "all_match": true
+    },
+    {
+      "company": "Fictional Company 10 — Transportation — clean ledger",
+      "expected": {
+        "pretax_before": 15000,
+        "pretax_after": 15000,
+        "assets": 163000,
+        "cash": 115000,
+        "adjustments": 0,
+        "cfo": 27000
+      },
+      "actual": {
+        "pretax_before": "15000.00",
+        "pretax_after": "15000.00",
+        "assets": "163000.00",
+        "cash": "115000.00",
+        "adjustments": 0,
+        "cfo": "27000.00"
+      },
+      "matches": {
+        "pretax_before": true,
+        "pretax_after": true,
+        "assets": true,
+        "cash": true,
+        "adjustments": true,
+        "cfo": true
+      },
+      "all_match": true
+    }
+  ]
+}

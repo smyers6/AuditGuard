@@ -1,0 +1,3 @@
+# Security
+
+Synthetic data only. No network integration, payments, ledger posting, or external approval. Treat all document content as untrusted; local parsing is not a security sandbox. Do not open unexpected or macro-enabled files. CSV exports neutralize leading spreadsheet formula markers and Excel strings are literal. Program-generated trial-balance check formulas are separate. Do not include confidential evidence or credentials in bug reports. Report issues privately through a repository owner's available private reporting channel if configured; share a minimal synthetic reproduction only. A formal penetration test and dependency security audit have not been performed.

@@ -1,0 +1,121 @@
+{
+  "company": "Fictional Company 02 — Retail",
+  "synthetic": true,
+  "currency": "USD",
+  "period_start": "2026-01-01",
+  "period_end": "2026-12-31",
+  "opening_balances": {
+    "Cash": 60000,
+    "Inventory": 40000,
+    "Common stock": -75000,
+    "Retained earnings": -25000
+  },
+  "transactions": [
+    {
+      "id": "C02-01",
+      "kind": "inventory_sale",
+      "date": "2026-12-31",
+      "currency": "USD",
+      "source": "FICT-DOC-C02-01",
+      "evidence_confirmed": true,
+      "facts": {
+        "amount": 20000,
+        "cost": 12000,
+        "credit": false,
+        "earned": true
+      },
+      "recorded": [
+        {
+          "account": "Cash",
+          "debit": "20000",
+          "credit": "0"
+        },
+        {
+          "account": "Revenue",
+          "debit": "0",
+          "credit": "20000"
+        }
+      ],
+      "description": "Synthetic documented event",
+      "prepared_by": "Clerk role",
+      "approved_by": "Controller role",
+      "manual": false
+    },
+    {
+      "id": "C02-02",
+      "kind": "inventory_nrv",
+      "date": "2026-12-31",
+      "currency": "USD",
+      "source": "FICT-DOC-C02-02",
+      "evidence_confirmed": true,
+      "facts": {
+        "cost": 8000,
+        "nrv": 6000,
+        "method": "FIFO",
+        "nrv_supported": true
+      },
+      "recorded": [],
+      "description": "Synthetic documented event",
+      "prepared_by": "Clerk role",
+      "approved_by": "Controller role",
+      "manual": false
+    },
+    {
+      "id": "C02-03",
+      "kind": "inventory_credit",
+      "date": "2026-12-31",
+      "currency": "USD",
+      "source": "FICT-DOC-C02-03",
+      "evidence_confirmed": true,
+      "facts": {
+        "amount": 10000,
+        "ownership_confirmed": true
+      },
+      "recorded": [
+        {
+          "account": "Inventory",
+          "debit": "10000",
+          "credit": "0"
+        },
+        {
+          "account": "Payables",
+          "debit": "0",
+          "credit": "10000"
+        }
+      ],
+      "description": "Synthetic documented event",
+      "prepared_by": "Clerk role",
+      "approved_by": "Controller role",
+      "manual": false
+    },
+    {
+      "id": "C02-04",
+      "kind": "supplier_payment",
+      "date": "2026-12-31",
+      "currency": "USD",
+      "source": "FICT-DOC-C02-04",
+      "evidence_confirmed": true,
+      "facts": {
+        "amount": 6000
+      },
+      "recorded": [
+        {
+          "account": "Payables",
+          "debit": "6000",
+          "credit": "0"
+        },
+        {
+          "account": "Cash",
+          "debit": "0",
+          "credit": "6000"
+        }
+      ],
+      "description": "Synthetic documented event",
+      "prepared_by": "Clerk role",
+      "approved_by": "Controller role",
+      "manual": false
+    }
+  ],
+  "materiality_benchmark": 100000,
+  "materiality_rate": ".05"
+}

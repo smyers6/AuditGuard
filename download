@@ -15,3 +15,6 @@ Thumbs.db
 *.pfx
 credentials.json
 secrets.json
+
+private/
+*.log

@@ -18,3 +18,5 @@ jobs:
       - run: python -m unittest discover -v
       - run: python -m evals.software_eval
       - run: python -m auditguard data/synthetic.json --out output/ci
+      - run: python -m evals.financial_eval
+      - run: python -m financial data/financial/companies/company-01.json --mode company --out output/ci-financial
