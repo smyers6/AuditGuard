@@ -1,0 +1,7 @@
+Finding ID,Transaction type,Status,Finding,Topic pointer,Evidence reference,Calculation,Reason / limits,Risk,Assertions,Owner
+C07-01,borrow,NO EXCEPTION,No difference within supported scope,470,FICT-DOC-C07-01,Cash / Long-term debt: 20000.00,,Low,,Controller / accounting reviewer
+C07-02,debt_reclassification,PROPOSED ADJUSTMENT,Potential accounting departure under supplied assumptions,470,FICT-DOC-C07-02,Long-term debt / Current debt: 15000.00,,High,"Classification, Accuracy",Controller / accounting reviewer
+C07-03,interest_calculated,PROPOSED ADJUSTMENT,Potential accounting departure under supplied assumptions,470,FICT-DOC-C07-03,60000.00 × 0.06 × 6/12 = 1800.00; simple interest,,High,"Classification, Accuracy",Controller / accounting reviewer
+C07-04,credit_sale,NO EXCEPTION,No difference within supported scope,606,FICT-DOC-C07-04,Receivables / Revenue: 40000.00,,Low,,Controller / accounting reviewer
+C07-05,cash_operating_expense,NO EXCEPTION,No difference within supported scope,General accrual / double-entry,FICT-DOC-C07-05,Operating expense / Cash: 22000.00,,Low,,Controller / accounting reviewer
+C07-06,multi_obligation,ESCALATE,Unsupported treatment / research required,606,FICT-DOC-C07-06,,Topic requires professional research: ASC 606,High,,Controller / accounting reviewer

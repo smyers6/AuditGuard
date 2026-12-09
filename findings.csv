@@ -1,0 +1,6 @@
+Finding ID,Transaction type,Status,Finding,Topic pointer,Evidence reference,Calculation,Reason / limits,Risk,Assertions,Owner
+C01-01,credit_sale,NO EXCEPTION,No difference within supported scope,606,FICT-DOC-C01-01,Receivables / Revenue: 30000.00,,Low,,Controller / accounting reviewer
+C01-02,cogs,NO EXCEPTION,No difference within supported scope,330,FICT-DOC-C01-02,COGS / Inventory: 18000.00,,Low,,Controller / accounting reviewer
+C01-03,equipment_purchase,PROPOSED ADJUSTMENT,Potential accounting departure under supplied assumptions,360,FICT-DOC-C01-03,Equipment / Cash: 12000.00,,High,"Classification, Accuracy",Controller / accounting reviewer
+C01-04,depreciation,PROPOSED ADJUSTMENT,Potential accounting departure under supplied assumptions,360,FICT-DOC-C01-04,"(80000.00 − 8000.00) × 12/72, capped by remaining depreciable basis = 12000.00",,High,"Valuation and allocation, Accuracy",Controller / accounting reviewer
+C01-05,accrued_utilities,PROPOSED ADJUSTMENT,Potential accounting departure under supplied assumptions,405,FICT-DOC-C01-05,Utilities expense / Accrued expenses: 3000.00,,High,"Completeness, Cutoff",Controller / accounting reviewer

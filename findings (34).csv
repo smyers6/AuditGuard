@@ -1,0 +1,7 @@
+Finding ID,Transaction type,Status,Finding,Topic pointer,Evidence reference,Calculation,Reason / limits,Risk,Assertions,Owner
+C10-01,cash_sale,NO EXCEPTION,No difference within supported scope,606,FICT-DOC-C10-01,Cash / Revenue: 30000.00,,Low,,Controller / accounting reviewer
+C10-02,principal_repayment,NO EXCEPTION,No difference within supported scope,470,FICT-DOC-C10-02,Long-term debt / Cash: 10000.00,,Low,,Controller / accounting reviewer
+C10-03,cash_interest_expense,NO EXCEPTION,No difference within supported scope,General accrual / double-entry,FICT-DOC-C10-03,Interest expense / Cash: 3000.00,,Low,,Controller / accounting reviewer
+C10-04,depreciation,NO EXCEPTION,No difference within supported scope,360,FICT-DOC-C10-04,"(80000.00 − 20000.00) × 12/60, capped by remaining depreciable basis = 12000.00",,Low,,Controller / accounting reviewer
+C10-05,dividend_declaration,NO EXCEPTION,No difference within supported scope,505,FICT-DOC-C10-05,Dividends / Dividends payable: 2000.00,,Low,,Controller / accounting reviewer
+C10-06,dividend_payment,NO EXCEPTION,No difference within supported scope,505,FICT-DOC-C10-06,Dividends payable / Cash: 2000.00,,Low,,Controller / accounting reviewer

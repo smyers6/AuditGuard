@@ -1,0 +1,6 @@
+Finding ID,Transaction type,Status,Finding,Topic pointer,Evidence reference,Calculation,Reason / limits,Risk,Assertions,Owner
+C06-01,inventory_credit,NO EXCEPTION,No difference within supported scope,330,FICT-DOC-C06-01,Inventory / Payables: 20000.00,,Low,,Controller / accounting reviewer
+C06-02,purchase_return,PROPOSED ADJUSTMENT,Potential accounting departure under supplied assumptions,330,FICT-DOC-C06-02,Payables / Inventory: 5000.00,,High,"Classification, Accuracy",Controller / accounting reviewer
+C06-03,supplier_payment,NO EXCEPTION,No difference within supported scope,General accrual / double-entry,FICT-DOC-C06-03,Payables / Cash: 10000.00,,Low,,Controller / accounting reviewer
+C06-04,credit_sale,NO EXCEPTION,No difference within supported scope,606,FICT-DOC-C06-04,Receivables / Revenue: 25000.00,,Low,,Controller / accounting reviewer
+C06-05,cogs,NO EXCEPTION,No difference within supported scope,330,FICT-DOC-C06-05,COGS / Inventory: 15000.00,,Low,,Controller / accounting reviewer

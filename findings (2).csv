@@ -1,0 +1,5 @@
+Finding ID,Transaction type,Status,Finding,Topic pointer,Evidence reference,Calculation,Reason / limits,Risk,Assertions,Owner
+C02-01,inventory_sale,PROPOSED ADJUSTMENT,Potential accounting departure under supplied assumptions,606/330,FICT-DOC-C02-01,Sales 20000.00; supported cost 12000.00,,High,"Occurrence, Cutoff, Accuracy",Controller / accounting reviewer
+C02-02,inventory_nrv,PROPOSED ADJUSTMENT,Potential accounting departure under supplied assumptions,330,FICT-DOC-C02-02,Cost 8000.00; NRV 6000.00; write-down 2000.00,,High,"Valuation and allocation, Accuracy",Controller / accounting reviewer
+C02-03,inventory_credit,NO EXCEPTION,No difference within supported scope,330,FICT-DOC-C02-03,Inventory / Payables: 10000.00,,Low,,Controller / accounting reviewer
+C02-04,supplier_payment,NO EXCEPTION,No difference within supported scope,General accrual / double-entry,FICT-DOC-C02-04,Payables / Cash: 6000.00,,Low,,Controller / accounting reviewer

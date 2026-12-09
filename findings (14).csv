@@ -1,0 +1,6 @@
+Finding ID,Transaction type,Status,Finding,Topic pointer,Evidence reference,Calculation,Reason / limits,Risk,Assertions,Owner
+C05-01,cash_sale,NO EXCEPTION,No difference within supported scope,606,FICT-DOC-C05-01,Cash / Revenue: 18000.00,,Low,,Controller / accounting reviewer
+C05-02,inventory_cash,NO EXCEPTION,No difference within supported scope,330,FICT-DOC-C05-02,Inventory / Cash: 4000.00,,Low,,Controller / accounting reviewer
+C05-03,cogs,NO EXCEPTION,No difference within supported scope,330,FICT-DOC-C05-03,COGS / Inventory: 3000.00,,Low,,Controller / accounting reviewer
+C05-04,accrued_payroll,PROPOSED ADJUSTMENT,Potential accounting departure under supplied assumptions,710,FICT-DOC-C05-04,Payroll expense / Accrued payroll: 2000.00,,High,"Completeness, Cutoff",Controller / accounting reviewer
+C05-05,shrinkage,PROPOSED ADJUSTMENT,Potential accounting departure under supplied assumptions,330,FICT-DOC-C05-05,Inventory loss / Inventory: 200.00,,High,"Valuation and allocation, Accuracy",Controller / accounting reviewer

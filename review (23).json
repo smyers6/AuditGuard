@@ -1,0 +1,825 @@
+{
+  "company": "Fictional Company 07 — Construction services — limited completed-contract illustration",
+  "version": "2.0.0",
+  "period": [
+    "2026-01-01",
+    "2026-12-31"
+  ],
+  "synthetic": true,
+  "chart_of_accounts": {
+    "Cash": "current_asset",
+    "Receivables": "current_asset",
+    "Allowance": "current_asset",
+    "Inventory": "current_asset",
+    "Prepaid insurance": "current_asset",
+    "Prepaid rent": "current_asset",
+    "Equipment": "noncurrent_asset",
+    "Accumulated depreciation": "noncurrent_asset",
+    "Intangible asset": "noncurrent_asset",
+    "Accumulated amortization": "noncurrent_asset",
+    "Payables": "current_liability",
+    "Accrued payroll": "current_liability",
+    "Accrued expenses": "current_liability",
+    "Interest payable": "current_liability",
+    "Deferred revenue": "current_liability",
+    "Current debt": "current_liability",
+    "Dividends payable": "current_liability",
+    "Warranty liability": "current_liability",
+    "Long-term debt": "noncurrent_liability",
+    "Common stock": "equity",
+    "APIC": "equity",
+    "Retained earnings": "equity",
+    "Treasury stock": "equity",
+    "Dividends": "distribution",
+    "Revenue": "revenue",
+    "Sales returns": "revenue",
+    "COGS": "cogs",
+    "Insurance expense": "expense",
+    "Rent expense": "expense",
+    "Payroll expense": "expense",
+    "Utilities expense": "expense",
+    "Operating expense": "expense",
+    "Bad debt expense": "expense",
+    "Depreciation expense": "expense",
+    "Amortization expense": "expense",
+    "Warranty expense": "expense",
+    "Inventory loss": "expense",
+    "Bank fees": "expense",
+    "Interest expense": "other_expense",
+    "Interest income": "other_income",
+    "Disposal gain": "other_income",
+    "Disposal loss": "other_expense",
+    "Income tax expense": "tax"
+  },
+  "opening": [
+    {
+      "account": "Cash",
+      "classification": "current_asset",
+      "debit": "100000",
+      "credit": "0.00",
+      "signed_balance": "100000"
+    },
+    {
+      "account": "Common stock",
+      "classification": "equity",
+      "debit": "0.00",
+      "credit": "60000",
+      "signed_balance": "-60000"
+    },
+    {
+      "account": "Long-term debt",
+      "classification": "noncurrent_liability",
+      "debit": "0.00",
+      "credit": "40000",
+      "signed_balance": "-40000"
+    }
+  ],
+  "ledger": [
+    {
+      "id": "C07-01",
+      "date": "2026-12-31",
+      "account": "Cash",
+      "debit": "20000.00",
+      "credit": "0.00",
+      "source": "FICT-DOC-C07-01"
+    },
+    {
+      "id": "C07-01",
+      "date": "2026-12-31",
+      "account": "Long-term debt",
+      "debit": "0.00",
+      "credit": "20000.00",
+      "source": "FICT-DOC-C07-01"
+    },
+    {
+      "id": "C07-03",
+      "date": "2026-12-31",
+      "account": "Interest expense",
+      "debit": "1500.00",
+      "credit": "0.00",
+      "source": "FICT-DOC-C07-03"
+    },
+    {
+      "id": "C07-03",
+      "date": "2026-12-31",
+      "account": "Interest payable",
+      "debit": "0.00",
+      "credit": "1500.00",
+      "source": "FICT-DOC-C07-03"
+    },
+    {
+      "id": "C07-04",
+      "date": "2026-12-31",
+      "account": "Receivables",
+      "debit": "40000.00",
+      "credit": "0.00",
+      "source": "FICT-DOC-C07-04"
+    },
+    {
+      "id": "C07-04",
+      "date": "2026-12-31",
+      "account": "Revenue",
+      "debit": "0.00",
+      "credit": "40000.00",
+      "source": "FICT-DOC-C07-04"
+    },
+    {
+      "id": "C07-05",
+      "date": "2026-12-31",
+      "account": "Operating expense",
+      "debit": "22000.00",
+      "credit": "0.00",
+      "source": "FICT-DOC-C07-05"
+    },
+    {
+      "id": "C07-05",
+      "date": "2026-12-31",
+      "account": "Cash",
+      "debit": "0.00",
+      "credit": "22000.00",
+      "source": "FICT-DOC-C07-05"
+    }
+  ],
+  "journal_risks": [
+    {
+      "id": "C07-01",
+      "indicators": [
+        "PERIOD_END",
+        "THRESHOLD",
+        "ROUND_AMOUNT"
+      ]
+    },
+    {
+      "id": "C07-03",
+      "indicators": [
+        "PERIOD_END"
+      ]
+    },
+    {
+      "id": "C07-04",
+      "indicators": [
+        "PERIOD_END",
+        "THRESHOLD",
+        "ROUND_AMOUNT"
+      ]
+    },
+    {
+      "id": "C07-05",
+      "indicators": [
+        "PERIOD_END",
+        "THRESHOLD",
+        "ROUND_AMOUNT"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "C07-01",
+      "kind": "borrow",
+      "topic_pointer": "470",
+      "skill_version": "2.0.0",
+      "owner": "Controller / accounting reviewer",
+      "approval_required": true,
+      "recorded": [
+        {
+          "account": "Cash",
+          "debit": "20000.00",
+          "credit": "0.00"
+        },
+        {
+          "account": "Long-term debt",
+          "debit": "0.00",
+          "credit": "20000.00"
+        }
+      ],
+      "expected": [
+        {
+          "account": "Cash",
+          "debit": "20000.00",
+          "credit": "0.00"
+        },
+        {
+          "account": "Long-term debt",
+          "debit": "0.00",
+          "credit": "20000.00"
+        }
+      ],
+      "adjustment": [],
+      "impact": {
+        "assets": "0.00",
+        "liabilities": "0.00",
+        "equity_including_recorded_income": "0.00",
+        "current_assets": "0.00",
+        "noncurrent_assets": "0.00",
+        "current_liabilities": "0.00",
+        "noncurrent_liabilities": "0.00",
+        "revenue": "0.00",
+        "cogs": "0.00",
+        "gross_profit": "0.00",
+        "operating_expenses": "0.00",
+        "operating_income": "0.00",
+        "other_income_net": "0.00",
+        "pretax_income": "0.00",
+        "recorded_tax_expense": "0.00",
+        "income_after_recorded_tax_only": "0.00",
+        "net_income_including_unknown_tax_effect": null,
+        "cash": "0.00",
+        "cash_flow_effect": null,
+        "accounting_equation_difference": "0.00"
+      },
+      "status": "NO EXCEPTION",
+      "finding": "No difference within supported scope",
+      "source": "FICT-DOC-C07-01",
+      "assertions": [],
+      "procedure": "Obtain and inspect supporting evidence; reconcile to ledger.",
+      "management_action": "Resolve outstanding evidence before posting; retain independent approval.",
+      "adjustment_status": "NOT APPLICABLE",
+      "risk": "Low",
+      "finding_type": "No exception within supported scope",
+      "workpaper_id": "WP-C07-01",
+      "date": "2026-12-31",
+      "calculation": "Cash / Long-term debt: 20000.00"
+    },
+    {
+      "id": "C07-02",
+      "kind": "debt_reclassification",
+      "topic_pointer": "470",
+      "skill_version": "2.0.0",
+      "owner": "Controller / accounting reviewer",
+      "approval_required": true,
+      "recorded": [],
+      "expected": [
+        {
+          "account": "Current debt",
+          "debit": "0.00",
+          "credit": "15000.00"
+        },
+        {
+          "account": "Long-term debt",
+          "debit": "15000.00",
+          "credit": "0.00"
+        }
+      ],
+      "adjustment": [
+        {
+          "account": "Current debt",
+          "debit": "0.00",
+          "credit": "15000.00"
+        },
+        {
+          "account": "Long-term debt",
+          "debit": "15000.00",
+          "credit": "0.00"
+        }
+      ],
+      "impact": {
+        "assets": "0.00",
+        "liabilities": "0.00",
+        "equity_including_recorded_income": "0.00",
+        "current_assets": "0.00",
+        "noncurrent_assets": "0.00",
+        "current_liabilities": "15000.00",
+        "noncurrent_liabilities": "-15000.00",
+        "revenue": "0.00",
+        "cogs": "0.00",
+        "gross_profit": "0.00",
+        "operating_expenses": "0.00",
+        "operating_income": "0.00",
+        "other_income_net": "0.00",
+        "pretax_income": "0.00",
+        "recorded_tax_expense": "0.00",
+        "income_after_recorded_tax_only": "0.00",
+        "net_income_including_unknown_tax_effect": null,
+        "cash": "0.00",
+        "cash_flow_effect": null,
+        "accounting_equation_difference": "0.00"
+      },
+      "status": "PROPOSED ADJUSTMENT",
+      "finding": "Potential accounting departure under supplied assumptions",
+      "source": "FICT-DOC-C07-02",
+      "assertions": [
+        "Classification",
+        "Accuracy"
+      ],
+      "procedure": "Inspect source record, verify account mapping and compare recorded versus proposed amounts.",
+      "management_action": "Review conditional accounting treatment and source evidence; independently approve or reject adjustment; add close-review reconciliation.",
+      "adjustment_status": "PENDING — NOT POSTED",
+      "risk": "High",
+      "finding_type": "Classification / recording",
+      "workpaper_id": "WP-C07-02",
+      "date": "2026-12-31",
+      "calculation": "Long-term debt / Current debt: 15000.00"
+    },
+    {
+      "id": "C07-03",
+      "kind": "interest_calculated",
+      "topic_pointer": "470",
+      "skill_version": "2.0.0",
+      "owner": "Controller / accounting reviewer",
+      "approval_required": true,
+      "recorded": [
+        {
+          "account": "Interest expense",
+          "debit": "1500.00",
+          "credit": "0.00"
+        },
+        {
+          "account": "Interest payable",
+          "debit": "0.00",
+          "credit": "1500.00"
+        }
+      ],
+      "expected": [
+        {
+          "account": "Interest expense",
+          "debit": "1800.00",
+          "credit": "0.00"
+        },
+        {
+          "account": "Interest payable",
+          "debit": "0.00",
+          "credit": "1800.00"
+        }
+      ],
+      "adjustment": [
+        {
+          "account": "Interest expense",
+          "debit": "300.00",
+          "credit": "0.00"
+        },
+        {
+          "account": "Interest payable",
+          "debit": "0.00",
+          "credit": "300.00"
+        }
+      ],
+      "impact": {
+        "assets": "0.00",
+        "liabilities": "300.00",
+        "equity_including_recorded_income": "-300.00",
+        "current_assets": "0.00",
+        "noncurrent_assets": "0.00",
+        "current_liabilities": "300.00",
+        "noncurrent_liabilities": "0.00",
+        "revenue": "0.00",
+        "cogs": "0.00",
+        "gross_profit": "0.00",
+        "operating_expenses": "0.00",
+        "operating_income": "0.00",
+        "other_income_net": "-300.00",
+        "pretax_income": "-300.00",
+        "recorded_tax_expense": "0.00",
+        "income_after_recorded_tax_only": "-300.00",
+        "net_income_including_unknown_tax_effect": null,
+        "cash": "0.00",
+        "cash_flow_effect": null,
+        "accounting_equation_difference": "0.00"
+      },
+      "status": "PROPOSED ADJUSTMENT",
+      "finding": "Potential accounting departure under supplied assumptions",
+      "source": "FICT-DOC-C07-03",
+      "assertions": [
+        "Classification",
+        "Accuracy"
+      ],
+      "procedure": "Inspect source record, verify account mapping and compare recorded versus proposed amounts.",
+      "management_action": "Review conditional accounting treatment and source evidence; independently approve or reject adjustment; add close-review reconciliation.",
+      "adjustment_status": "PENDING — NOT POSTED",
+      "risk": "High",
+      "finding_type": "Measurement / calculation",
+      "workpaper_id": "WP-C07-03",
+      "date": "2026-12-31",
+      "calculation": "60000.00 × 0.06 × 6/12 = 1800.00; simple interest"
+    },
+    {
+      "id": "C07-04",
+      "kind": "credit_sale",
+      "topic_pointer": "606",
+      "skill_version": "2.0.0",
+      "owner": "Controller / accounting reviewer",
+      "approval_required": true,
+      "recorded": [
+        {
+          "account": "Receivables",
+          "debit": "40000.00",
+          "credit": "0.00"
+        },
+        {
+          "account": "Revenue",
+          "debit": "0.00",
+          "credit": "40000.00"
+        }
+      ],
+      "expected": [
+        {
+          "account": "Receivables",
+          "debit": "40000.00",
+          "credit": "0.00"
+        },
+        {
+          "account": "Revenue",
+          "debit": "0.00",
+          "credit": "40000.00"
+        }
+      ],
+      "adjustment": [],
+      "impact": {
+        "assets": "0.00",
+        "liabilities": "0.00",
+        "equity_including_recorded_income": "0.00",
+        "current_assets": "0.00",
+        "noncurrent_assets": "0.00",
+        "current_liabilities": "0.00",
+        "noncurrent_liabilities": "0.00",
+        "revenue": "0.00",
+        "cogs": "0.00",
+        "gross_profit": "0.00",
+        "operating_expenses": "0.00",
+        "operating_income": "0.00",
+        "other_income_net": "0.00",
+        "pretax_income": "0.00",
+        "recorded_tax_expense": "0.00",
+        "income_after_recorded_tax_only": "0.00",
+        "net_income_including_unknown_tax_effect": null,
+        "cash": "0.00",
+        "cash_flow_effect": null,
+        "accounting_equation_difference": "0.00"
+      },
+      "status": "NO EXCEPTION",
+      "finding": "No difference within supported scope",
+      "source": "FICT-DOC-C07-04",
+      "assertions": [],
+      "procedure": "Obtain and inspect supporting evidence; reconcile to ledger.",
+      "management_action": "Resolve outstanding evidence before posting; retain independent approval.",
+      "adjustment_status": "NOT APPLICABLE",
+      "risk": "Low",
+      "finding_type": "No exception within supported scope",
+      "workpaper_id": "WP-C07-04",
+      "date": "2026-12-31",
+      "calculation": "Receivables / Revenue: 40000.00"
+    },
+    {
+      "id": "C07-05",
+      "kind": "cash_operating_expense",
+      "topic_pointer": "General accrual / double-entry",
+      "skill_version": "2.0.0",
+      "owner": "Controller / accounting reviewer",
+      "approval_required": true,
+      "recorded": [
+        {
+          "account": "Cash",
+          "debit": "0.00",
+          "credit": "22000.00"
+        },
+        {
+          "account": "Operating expense",
+          "debit": "22000.00",
+          "credit": "0.00"
+        }
+      ],
+      "expected": [
+        {
+          "account": "Cash",
+          "debit": "0.00",
+          "credit": "22000.00"
+        },
+        {
+          "account": "Operating expense",
+          "debit": "22000.00",
+          "credit": "0.00"
+        }
+      ],
+      "adjustment": [],
+      "impact": {
+        "assets": "0.00",
+        "liabilities": "0.00",
+        "equity_including_recorded_income": "0.00",
+        "current_assets": "0.00",
+        "noncurrent_assets": "0.00",
+        "current_liabilities": "0.00",
+        "noncurrent_liabilities": "0.00",
+        "revenue": "0.00",
+        "cogs": "0.00",
+        "gross_profit": "0.00",
+        "operating_expenses": "0.00",
+        "operating_income": "0.00",
+        "other_income_net": "0.00",
+        "pretax_income": "0.00",
+        "recorded_tax_expense": "0.00",
+        "income_after_recorded_tax_only": "0.00",
+        "net_income_including_unknown_tax_effect": null,
+        "cash": "0.00",
+        "cash_flow_effect": null,
+        "accounting_equation_difference": "0.00"
+      },
+      "status": "NO EXCEPTION",
+      "finding": "No difference within supported scope",
+      "source": "FICT-DOC-C07-05",
+      "assertions": [],
+      "procedure": "Obtain and inspect supporting evidence; reconcile to ledger.",
+      "management_action": "Resolve outstanding evidence before posting; retain independent approval.",
+      "adjustment_status": "NOT APPLICABLE",
+      "risk": "Low",
+      "finding_type": "No exception within supported scope",
+      "workpaper_id": "WP-C07-05",
+      "date": "2026-12-31",
+      "calculation": "Operating expense / Cash: 22000.00"
+    },
+    {
+      "id": "C07-06",
+      "kind": "multi_obligation",
+      "topic_pointer": "606",
+      "skill_version": "2.0.0",
+      "owner": "Controller / accounting reviewer",
+      "approval_required": true,
+      "recorded": null,
+      "expected": null,
+      "adjustment": null,
+      "impact": null,
+      "status": "ESCALATE",
+      "finding": "Unsupported treatment / research required",
+      "source": "FICT-DOC-C07-06",
+      "assertions": [],
+      "procedure": "Obtain and inspect supporting evidence; reconcile to ledger.",
+      "management_action": "Resolve outstanding evidence before posting; retain independent approval.",
+      "adjustment_status": "NOT APPLICABLE",
+      "risk": "High",
+      "finding_type": "Unsupported / professional research required",
+      "workpaper_id": "WP-C07-06",
+      "date": "2026-12-31",
+      "reason": "Topic requires professional research: ASC 606"
+    }
+  ],
+  "adjustments": [
+    {
+      "id": "AJE-C07-02",
+      "finding_id": "C07-02",
+      "account": "Current debt",
+      "debit": "0.00",
+      "credit": "15000.00",
+      "status": "PROPOSED — NOT POSTED"
+    },
+    {
+      "id": "AJE-C07-02",
+      "finding_id": "C07-02",
+      "account": "Long-term debt",
+      "debit": "15000.00",
+      "credit": "0.00",
+      "status": "PROPOSED — NOT POSTED"
+    },
+    {
+      "id": "AJE-C07-03",
+      "finding_id": "C07-03",
+      "account": "Interest expense",
+      "debit": "300.00",
+      "credit": "0.00",
+      "status": "PROPOSED — NOT POSTED"
+    },
+    {
+      "id": "AJE-C07-03",
+      "finding_id": "C07-03",
+      "account": "Interest payable",
+      "debit": "0.00",
+      "credit": "300.00",
+      "status": "PROPOSED — NOT POSTED"
+    }
+  ],
+  "unadjusted_tb": [
+    {
+      "account": "Cash",
+      "classification": "current_asset",
+      "debit": "98000.00",
+      "credit": "0.00",
+      "signed_balance": "98000.00"
+    },
+    {
+      "account": "Common stock",
+      "classification": "equity",
+      "debit": "0.00",
+      "credit": "60000",
+      "signed_balance": "-60000"
+    },
+    {
+      "account": "Interest expense",
+      "classification": "other_expense",
+      "debit": "1500.00",
+      "credit": "0.00",
+      "signed_balance": "1500.00"
+    },
+    {
+      "account": "Interest payable",
+      "classification": "current_liability",
+      "debit": "0.00",
+      "credit": "1500.00",
+      "signed_balance": "-1500.00"
+    },
+    {
+      "account": "Long-term debt",
+      "classification": "noncurrent_liability",
+      "debit": "0.00",
+      "credit": "60000.00",
+      "signed_balance": "-60000.00"
+    },
+    {
+      "account": "Operating expense",
+      "classification": "expense",
+      "debit": "22000.00",
+      "credit": "0.00",
+      "signed_balance": "22000.00"
+    },
+    {
+      "account": "Receivables",
+      "classification": "current_asset",
+      "debit": "40000.00",
+      "credit": "0.00",
+      "signed_balance": "40000.00"
+    },
+    {
+      "account": "Revenue",
+      "classification": "revenue",
+      "debit": "0.00",
+      "credit": "40000.00",
+      "signed_balance": "-40000.00"
+    }
+  ],
+  "adjusted_tb": [
+    {
+      "account": "Cash",
+      "classification": "current_asset",
+      "debit": "98000.00",
+      "credit": "0.00",
+      "signed_balance": "98000.00"
+    },
+    {
+      "account": "Common stock",
+      "classification": "equity",
+      "debit": "0.00",
+      "credit": "60000",
+      "signed_balance": "-60000"
+    },
+    {
+      "account": "Current debt",
+      "classification": "current_liability",
+      "debit": "0.00",
+      "credit": "15000.00",
+      "signed_balance": "-15000.00"
+    },
+    {
+      "account": "Interest expense",
+      "classification": "other_expense",
+      "debit": "1800.00",
+      "credit": "0.00",
+      "signed_balance": "1800.00"
+    },
+    {
+      "account": "Interest payable",
+      "classification": "current_liability",
+      "debit": "0.00",
+      "credit": "1800.00",
+      "signed_balance": "-1800.00"
+    },
+    {
+      "account": "Long-term debt",
+      "classification": "noncurrent_liability",
+      "debit": "0.00",
+      "credit": "45000.00",
+      "signed_balance": "-45000.00"
+    },
+    {
+      "account": "Operating expense",
+      "classification": "expense",
+      "debit": "22000.00",
+      "credit": "0.00",
+      "signed_balance": "22000.00"
+    },
+    {
+      "account": "Receivables",
+      "classification": "current_asset",
+      "debit": "40000.00",
+      "credit": "0.00",
+      "signed_balance": "40000.00"
+    },
+    {
+      "account": "Revenue",
+      "classification": "revenue",
+      "debit": "0.00",
+      "credit": "40000.00",
+      "signed_balance": "-40000.00"
+    }
+  ],
+  "before": {
+    "assets": "138000.00",
+    "liabilities": "61500.00",
+    "equity_including_recorded_income": "76500.00",
+    "current_assets": "138000.00",
+    "noncurrent_assets": "0.00",
+    "current_liabilities": "1500.00",
+    "noncurrent_liabilities": "60000.00",
+    "revenue": "40000.00",
+    "cogs": "0.00",
+    "gross_profit": "40000.00",
+    "operating_expenses": "22000.00",
+    "operating_income": "18000.00",
+    "other_income_net": "-1500.00",
+    "pretax_income": "16500.00",
+    "recorded_tax_expense": "0.00",
+    "income_after_recorded_tax_only": "16500.00",
+    "net_income_including_unknown_tax_effect": null,
+    "cash": "98000.00",
+    "cash_flow_effect": null,
+    "accounting_equation_difference": "0.00"
+  },
+  "after": {
+    "assets": "138000.00",
+    "liabilities": "61800.00",
+    "equity_including_recorded_income": "76200.00",
+    "current_assets": "138000.00",
+    "noncurrent_assets": "0.00",
+    "current_liabilities": "16800.00",
+    "noncurrent_liabilities": "45000.00",
+    "revenue": "40000.00",
+    "cogs": "0.00",
+    "gross_profit": "40000.00",
+    "operating_expenses": "22000.00",
+    "operating_income": "18000.00",
+    "other_income_net": "-1800.00",
+    "pretax_income": "16200.00",
+    "recorded_tax_expense": "0.00",
+    "income_after_recorded_tax_only": "16200.00",
+    "net_income_including_unknown_tax_effect": null,
+    "cash": "98000.00",
+    "cash_flow_effect": null,
+    "accounting_equation_difference": "0.00"
+  },
+  "changes": {
+    "assets": "0.00",
+    "liabilities": "300.00",
+    "equity_including_recorded_income": "-300.00",
+    "current_assets": "0.00",
+    "noncurrent_assets": "0.00",
+    "current_liabilities": "15300.00",
+    "noncurrent_liabilities": "-15000.00",
+    "revenue": "0.00",
+    "cogs": "0.00",
+    "gross_profit": "0.00",
+    "operating_expenses": "0.00",
+    "operating_income": "0.00",
+    "other_income_net": "-300.00",
+    "pretax_income": "-300.00",
+    "recorded_tax_expense": "0.00",
+    "income_after_recorded_tax_only": "-300.00",
+    "cash": "0.00",
+    "accounting_equation_difference": "0.00"
+  },
+  "materiality": {
+    "benchmark": "100000",
+    "rate": "0.05",
+    "overall": "5000.00",
+    "performance": "3750.00",
+    "clearly_trivial": "250.00",
+    "disclaimer": "Illustrative only; qualitative considerations and professional judgment required."
+  },
+  "differences": [
+    {
+      "id": "C07-02",
+      "entry": "AJE-C07-02",
+      "gross_entry_debits": "15000.00",
+      "assets": "0.00",
+      "liabilities": "0.00",
+      "pretax_income": "0.00",
+      "equity_before_unknown_tax": "0.00",
+      "threshold_flag": true,
+      "qualitative_review_required": true,
+      "status": "Pending"
+    },
+    {
+      "id": "C07-03",
+      "entry": "AJE-C07-03",
+      "gross_entry_debits": "300.00",
+      "assets": "0.00",
+      "liabilities": "300.00",
+      "pretax_income": "-300.00",
+      "equity_before_unknown_tax": "-300.00",
+      "threshold_flag": false,
+      "qualitative_review_required": true,
+      "status": "Pending"
+    }
+  ],
+  "aggregate_absolute_pretax": "300.00",
+  "aggregate_net_pretax": "-300.00",
+  "retained_earnings_illustration": {
+    "opening": "0.00",
+    "income_after_recorded_tax_only": "16200.00",
+    "dividends": "0.00",
+    "direct_re_movements": "0.00",
+    "illustrative_closing": "16200.00"
+  },
+  "unresolved_count": 1,
+  "adjustment_scope": "Illustrative effect of supported proposals only; unresolved findings are not quantified and may affect all statements.",
+  "cash_flow": {
+    "status": "NOT GENERATED",
+    "reason": "Unresolved or unsupported cash-flow classification / noncash activity"
+  },
+  "cash_flow_status": "NOT GENERATED",
+  "status": "SIMULATED — proposed adjustments not posted; tax effects not calculated"
+}

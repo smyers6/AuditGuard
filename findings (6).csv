@@ -1,0 +1,4 @@
+Finding ID,Transaction type,Status,Finding,Topic pointer,Evidence reference,Calculation,Reason / limits,Risk,Assertions,Owner
+C03-01,service_contract,PROPOSED ADJUSTMENT,Potential accounting departure under supplied assumptions,606,FICT-DOC-C03-01,24000.00 × 3/12 = 6000.00 recognized; remaining 18000.00,,High,"Occurrence, Cutoff, Accuracy",Controller / accounting reviewer
+C03-02,cash_operating_expense,NO EXCEPTION,No difference within supported scope,General accrual / double-entry,FICT-DOC-C03-02,Operating expense / Cash: 4000.00,,Low,,Controller / accounting reviewer
+C03-03,credit_sale,PROPOSED ADJUSTMENT,Potential accounting departure under supplied assumptions,606,FICT-DOC-C03-03,Receivables / Revenue: 5000.00,,High,"Occurrence, Cutoff, Accuracy",Controller / accounting reviewer

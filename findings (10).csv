@@ -1,0 +1,5 @@
+Finding ID,Transaction type,Status,Finding,Topic pointer,Evidence reference,Calculation,Reason / limits,Risk,Assertions,Owner
+C04-01,credit_sale,NO EXCEPTION,No difference within supported scope,606,FICT-DOC-C04-01,Receivables / Revenue: 15000.00,,Low,,Controller / accounting reviewer
+C04-02,collection,NO EXCEPTION,No difference within supported scope,General accrual / double-entry,FICT-DOC-C04-02,Cash / Receivables: 12000.00,,Low,,Controller / accounting reviewer
+C04-03,allowance_update,PROPOSED ADJUSTMENT,Potential accounting departure under supplied assumptions,326,FICT-DOC-C04-03,Externally supported target 3500.00 less existing credit balance 2000.00 = 1500.00,,High,"Valuation and allocation, Accuracy",Controller / accounting reviewer
+C04-04,prepaid_insurance,PROPOSED ADJUSTMENT,Potential accounting departure under supplied assumptions,340,FICT-DOC-C04-04,12000.00 × 3/12 = 3000.00 recognized; remaining 9000.00,,High,"Classification, Accuracy",Controller / accounting reviewer

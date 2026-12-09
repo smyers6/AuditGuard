@@ -1,0 +1,4 @@
+Finding ID,Transaction type,Status,Finding,Topic pointer,Evidence reference,Calculation,Reason / limits,Risk,Assertions,Owner
+C08-01,inventory_sale,NO EXCEPTION,No difference within supported scope,606/330,FICT-DOC-C08-01,Sales 16000.00; supported cost 9000.00,,Low,,Controller / accounting reviewer
+C08-02,cash_refund,PROPOSED ADJUSTMENT,Potential accounting departure under supplied assumptions,606,FICT-DOC-C08-02,Sales returns / Cash: 1000.00,,High,"Classification, Accuracy",Controller / accounting reviewer
+C08-03,bank_fee,PROPOSED ADJUSTMENT,Potential accounting departure under supplied assumptions,General accrual / double-entry,FICT-DOC-C08-03,Bank fees / Cash: 100.00,,High,"Classification, Accuracy",Controller / accounting reviewer
