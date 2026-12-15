@@ -245,7 +245,7 @@ function header() {
   ).replace(
     ">AuditGuard<",
     ">" + brand + "<",
-  )}<div class="actions">${book ? `<select id="switcher" aria-label="Company">${map(books, (b, i) => (b.archived ? "" : `<option value="${i}" ${book === b ? "selected" : ""}>${esc(b.name)}</option>`))}</select>` : ""}${btn("Engagements", library, "link")}${btn(saved ? "Saved locally" : "Temporary session", privacy, "link")}</div></header>`;
+  )}<div class="actions">${book ? `<select id="switcher" aria-label="Company">${map(books, (b, i) => (b.archived ? "" : `<option value="${i}" ${book === b ? "selected" : ""}>${esc(b.name)}</option>`))}</select>` : btn("How it works",()=>$(".walk").scrollIntoView({behavior:reduce()?"instant":"smooth"}),"link how")}${btn("Engagements", library, "link libraryBtn")}${btn(saved ? "Saved locally" : "Temporary session", privacy, "link")}</div></header>`;
 }
 function library() {
   pop(
@@ -350,7 +350,7 @@ async function sample(i, g = false) {
 function create(file) {
   pop(
     "Create an engagement",
-    `<p>Fictional records only · USD · US GAAP screening</p>${field("Company name", "name")}<div class="pair">${select("Chart template", "industry", ["General", "Manufacturing", "Retail", "Services", "Technology"])}${select("Entity", "entity", ["Corporation", "LLC"])}${field("Period start", "start", "2026-01-01", "date")}${field("Period end", "end", "2026-12-31", "date")}</div>${field("Opening cash financed by common stock", "cash", "0")}<p>For other opening accounts, use Opening balances before adding activity.</p>${btn(
+    `<p>Fictional records only · USD · US GAAP screening</p>${field("Company name", "name",file?.name.replace(/\.[^.]+$/, "") || "")}<div class="pair">${select("Chart template", "industry", ["General", "Manufacturing", "Retail", "Services", "Technology"])}${select("Entity", "entity", ["Corporation", "LLC"])}${field("Period start", "start", "2026-01-01", "date")}${field("Period end", "end", "2026-12-31", "date")}</div>${field("Opening cash financed by common stock", "cash", "0")}<p>For other opening accounts, use Opening balances before adding activity.</p>${btn(
       "Create company",
       async () => {
         let industry = val("industry"),
@@ -401,6 +401,7 @@ async function openBook(b, i = b.current, where = "Transactions") {
     compare = 0;
     if (book) guide = false;
   }
+  reviewFilter="All";
   book = b;
   b.current = i;
   v = next;
@@ -870,31 +871,40 @@ function tax() {
     "primary",
   )}`;
 }
+let reviewFilter="All";
+function filters(){
+  const {matched,review}=tally(r.findings);
+  return '<div class="filters" aria-label="Filter transactions">'+map([["All",r.findings.length],["Needs review",review],["Matched",matched]],([name,n])=>
+    `<button aria-pressed="${reviewFilter===name}" data-a="${act(()=>{reviewFilter=name;render();$(".filters [aria-pressed=true]").focus({preventScroll:true})})}">${name} <b>${n}</b></button>`
+  )+"</div>";
+}
 function view() {
   let tx = doc().transactions,
     F = r.findings,
     mat = r.materiality;
   switch (screen) {
-    case "Transactions":
-      return tx.length && matchMedia("(max-width:560px)").matches
-        ? grid("Entry|#Debit USD", tx, (t, i) => [
+    case "Transactions": {
+      const rows=tx.map((t,i)=>({...t,review:F[i]})).filter(t=>reviewFilter==="All"||(t.review.status==="NO EXCEPTION")===(reviewFilter==="Matched"));
+      return (tx.length?filters():"") + (tx.length && matchMedia("(max-width:560px)").matches
+        ? grid("Entry|#Debit USD", rows, (t, i) => [
             ref(t.id) + "<br>" + esc(t.date) + "<br>" + label(t.kind),
-            num(F[i].amount) + '<div class="right">' + status(F[i]) + "</div>",
+            num(t.review.amount) + '<div class="right">' + status(t.review) + "</div>",
           ])
         : tx.length
           ? grid(
               "Reference|Date|Transaction|Source|#USD|Review",
-              tx,
+              rows,
               (t, i) => [
                 ref(t.id),
                 esc(t.date),
                 t.kind === "cogs" ? "Cost of goods sold" : label(t.kind),
                 esc(t.source),
-                num(F[i].amount),
-                status(F[i]),
+                num(t.review.amount),
+                status(t.review),
               ],
             )
-          : `<div class="drop" id="empty">Drop a fictional workbook or add your first transaction. ${btn("Opening balances", opening)}</div>`;
+          : `<div class="drop" id="empty">Drop a fictional workbook or add your first transaction. ${btn("Opening balances", opening)}</div>`);
+    }
     case "General journal":
       return (
         btn("Manual journal entry", () => manual(true)) +
@@ -1116,7 +1126,7 @@ function render() {
   const leaving = !!book && document.body.classList.contains("landing");
   storyContext?.revert();
   storyContext = null;
-  storyTrigger = null;
+
   document.body.classList.toggle("landing", !book);
   if (leaving || !book) window.scrollTo(0, 0);
 

@@ -20,7 +20,7 @@ Use Import records to download the period-specific CSV template. XLSX can contai
 
 Click an income statement or balance sheet amount for the account contributions, then select a journal reference for the original source. A source row, formula, evidence reference or manually attached document is shown when available. The full workbook is not retained. General journal → Edit lines saves revised entries to a new version and records the reason. Adjusted lines must be revised from their parent.
 
-The landing page follows C01-03 in the fictional manufacturing case. Its preview uses the real engine with only the equipment correction applied. Desktop scrolling or the five stage selectors change the document. Mobile, compact screens and reduced-motion mode support direct stage selection. No preview changes post to an engagement.
+The landing page follows C01-03 in the fictional manufacturing case. Its preview uses the real engine with only the equipment correction applied. Select the underlined pretax amount to inspect the accounts, journal lines and original evidence. The five stage buttons and arrows control the document at all screen widths. Use the Needs review filter in Transactions to isolate entries with exceptions. No preview changes post to an engagement.
 
 ## Build and deployment
 
@@ -75,7 +75,7 @@ AuditGuard uses the repository MIT license. The 2025 case and confirmation are f
 
 ## Editorial frontend
 
-GSAP 3.13 and ScrollTrigger are packaged from npm for offline use. See https://gsap.com/standard-license/. No server rendering, frontend framework or external UI service is required. The Python worker supplies the accounting figures. The current interface builds with npm ci and npm run build as above.
+Manrope (SIL OFL 1.1), GSAP 3.13 and ScrollTrigger are packaged from npm for offline use. See https://gsap.com/standard-license/. No server rendering, frontend framework or external UI service is required. The Python worker supplies the accounting figures. The current interface builds with npm ci and npm run build as above.
 
 ## Sparse Excel sheets
 

@@ -250,6 +250,7 @@ def run(a):
         corrected["transactions"][2]["recorded"] = original["findings"][2]["expected"]
         return dict(
             story=dict(
+                checks=[dict(status=f["status"]) for f in original["findings"]],
                 before=original["before"],
                 after=company_review(corrected)["before"],
                 tb=original["unadjusted_tb"],

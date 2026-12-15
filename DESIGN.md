@@ -1,11 +1,17 @@
-An open ledger on warm paper. Deep pine #104C42, ink #182E2A, muted #536762, paper #F6F6F0, white sheets. Four-pixel rhythm. Serif display, plain sans controls, tabular amounts, monospace references. Slim rail, file tabs, filtered worksheets, native dialogs, responsive labeled rows. Keep the active company and version visible. Always label exceptions and proposals in words.
+# AuditGuard design
 
-## Editorial story
+Show the effect of one classification error before asking a student to set up a company. A workbook, a sample and a blank engagement are all reachable from the first screen.
 
-Midnight green #072C26 frames ivory #FAF5E8 document faces. Copper #E7AD7F marks the current stage and the italic call to action. The paper stack contains a factory engraving and exact figures from the fictional source. Soft shadows and off-axis layers establish depth. Only the large-screen story follows scrolling. All five stages remain keyboard selectable. Statement links use dotted underlines, and the journal editor reports its imbalance in text.
+## Visual system
 
-The Unslop snapshot, Taste fintech guidance, UI UX Pro Max design-system search and Impeccable source scan informed the revision. The single grid advisory was reviewed against the brief. Gridlines remain behind the paper stack only. Source checks do not establish accessibility conformance. The 21st.dev key and server were unavailable.
+Use warm ivory #F8F9F2 for the work surface and deep green #092F27 for primary actions and navigation. Lime #D1FA70 marks active choices and the handwritten question. Copper orange #FF9056 identifies exceptions alongside their written labels. The curves behind the sample recall banknote engraving. The chart reflects actual checks, with no composite score.
+
+Manrope at 800 carries the headline and financial totals. Use medium or heavier weights for smaller labels and tabular numbers in tables. Keep input controls upright. Tilt only the sample paper. Use a short entrance, a 320 ms income transition and a grouped scroll reveal with direct controls for all stages. Respect reduced motion.
+
+## Interaction
+
+Preview fix changes only the fictional equipment entry. Select either pretax figure to follow the source without creating a company. Select the purchase to open the sample for review. Keep the original version available when a correction is applied. Use an explicit review filter and a labeled section selector on narrow screens.
 
 ## Cross-project defaults
 
-Follow [Website design defaults](Website-Design-Defaults.md). The AuditGuard palette uses 168° greens, 40° paper tones and 25° copper. Use the compact section selector on smaller screens. Run python website/layout_test.py after building to check layout and sample animation cadence.
+Follow [Website design defaults](Website-Design-Defaults.md). Use the compact section selector on smaller screens. Run python website/layout_test.py after building to check layout and sample animation cadence.

@@ -14,66 +14,123 @@ function engraving() {
  ${map(Array.from({ length: 15 }), (_, i) => `<path fill="#f7f1df" d="M${47 + i * 17} 68h10v12h-10z"/><path d="M${52 + i * 17} 68v12m-5-7h10"/>`)}
  <path d="M22 88H330M32 91H316M205 9H220M235 22H251M40 54H176M178 60H306"/></g></svg>`;
 }
-function home() {
-  let { before, after } = meta.story;
-  return `<main id="story"><div class="sequence"><div class="scene">
- <div class="spread"><div class="lead"><div class="kicker"><i></i> Accounting & audit workspace</div>
- <h1>Every number<br>has a story.<br><em><mark>Follow it.</mark></em></h1>
- <p>Trace a transaction from its source to the financial statements. See what changes when you correct it.</p>
- <div class="actions">${btn("Create an engagement", () => create(), "primary")}${btn("Explore a sample", samples, "secondary")}</div>
- <div class="uploadline">${pick("↑  Import a workbook", (f) => create(f))} <span>XLSX · CSV · JSON</span></div>
- </div>
- <div class="theatre"><div class="stack">
- <div class="paper backsheet"><span>AUDITGUARD &nbsp; / &nbsp; WORKPAPER</span></div>
- <div class="paper mid"><span>GENERAL LEDGER &nbsp; / &nbsp; 2026</span></div>
- <article class="paper front" id="folio"></article></div>
- <div class="caption"><span id="caption"></span><div>${btn("←", () => jump(-1), "prev")}${btn("→", () => jump(1), "next")}</div></div>
- </div></div>
- <div class="timeline">${map(stages, (s, i) => btn("0" + (i + 1) + "   " + s, () => chooseStage(i), "step"))}</div>
- </div></div>
- <section class="impact"><div><div class="kicker"><i></i> Review finding &nbsp; / &nbsp; C01-03</div><h2>The books balance.<br><em>The classification is wrong.</em></h2><p>This fictional manufacturer recorded equipment as an operating expense. The source record supports capitalization. Compare the income statement with just that correction applied.</p>
- ${btn(
-   "Review the finding →",
-   async () => {
-     await sample(0);
-     go("Adjustments");
-     inspect(2);
-   },
-   "primary",
- )}</div>
- <article><small>Income statement &nbsp; / &nbsp; USD</small><div class="row"><h3>Manufacturing</h3>${btn("Show correction", toggleImpact, "switch")}</div>
- ${table(
-   "Measure|#Recorded|#Preview",
-   ["revenue", "cogs", "operating_expenses", "pretax_income"].map((k) => [
-     label(k),
-     num(before[k]),
-     `<span class="num adjusted" data-key="${k}">${fmt(before[k])}</span>`,
-   ]),
- )}
- <div id="impactNote" aria-live="polite">As recorded · No changes posted</div></article></section>
- <section class="begin"><h2>Open your books.</h2><div class="drop" id="landingDrop"><div><h3>Drop a workbook here</h3><p>Use fictional records. Formulas are preserved with their saved results. Files stay in your browser.</p></div>${pick("Choose file", (f) => create(f))}</div>
- <div class="actions">${btn("Start walkthrough →", () => sample(0, true), "primary")}${btn("New engagement", () => create())}</div>
- <footer>${btn("Methodology", method, "link")}${btn("Privacy & limitations", privacy, "link")}${btn("Restore backup", restore, "link")}<a href="https://github.com/smyers6/AuditGuard/tree/website/accounting-workspace" target="_blank" rel="noopener">Source & documentation ↗</a></footer><p>Educational use only · Fictional records · No audit assurance</p></section></main>`;
-}
 let stage = 0,
-  storyTrigger,
   storyContext,
-  corrected = false;
+  preview = false;
 const reduce = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
-function toggleImpact() {
-  corrected = !corrected;
-  let s = meta.story;
-  document.querySelectorAll(".adjusted").forEach((e) => {
-    e.textContent = fmt((corrected ? s.after : s.before)[e.dataset.key]);
-
+const usd = (n) =>
+  Number(n).toLocaleString("en-US", {
+    style: "currency",
+    currency: "USD",
+    minimumFractionDigits: 0,
   });
-  if (!reduce()) gsap.fromTo(".impact .scroll",{opacity:.65,y:4},{opacity:1,y:0,duration:.32,overwrite:true,ease:"power2.out"})
-  $(".switch").textContent = corrected ? "Show original" : "Show correction";
-  $("#impactNote").textContent = corrected
-    ? "Pretax income increases by $" +
-      fmt(delta(s.after.pretax_income, s.before.pretax_income)) +
-      " · Preview only"
-    : "As recorded · No changes posted";
+const icon = (path) =>
+  `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+function waves() {
+  return `<svg class="waves" viewBox="0 0 560 510" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".8">${map(Array.from({ length: 63 }), (_, i) => `<path d="M-20 ${165 + i * 6} C140 ${-180 + i * 12} 330 ${830 - i * 7} 590 ${140 + i * 6}"/>`)}</g></svg>`;
+}
+function tally(findings) {
+  const matched = findings.filter((x) => x.status === "NO EXCEPTION").length;
+  return { matched, review: findings.length - matched };
+}
+function home() {
+  preview = false;
+  const s = meta.story,
+    { matched, review } = tally(s.checks),
+    n = s.checks.length,
+    purchase = s.finding.recorded.find((x) => x.account === "Cash").credit;
+  return `<main id="auditHome">
+ <section id="landingDrop">
+ <div class="pitch">
+ <div class="eyeline">Accounting &amp; audit workspace</div>
+ <h1>Every number<br>has a story.<br><mark>Follow it.</mark></h1>
+ <p>Drop in a workbook to spot potential errors, trace journal entries and see how a correction changes your financial statements.</p>
+ <div class="launch">${pick(icon("M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6") + "Upload workbook", create)}${btn("Explore a sample", samples, "example")}</div>
+ <small>Drop XLSX, CSV or JSON here · Fictional data only</small>
+ ${btn("Create an engagement", () => create(), "link fresh")}
+ </div>
+ <div class="art">${waves()}
+ <div class="report">
+ <div class="reportTitle"><strong>Audit overview</strong><span>Sample</span></div>
+ <div class="stats">
+ <div class="donut" style="--matched:${(100 * matched) / n}%"><div><b>${n}</b>Entries</div></div>
+ <div class="legend"><div>Needs review<b>${review}</b></div><div>Matched<b>${matched}</b></div></div>
+ </div>
+ <button class="finding" data-a="${act(openFinding)}"><span>Equipment purchase</span><strong>${usd(purchase)} ${icon("M5 19 18 6M7 6h11v11")}</strong></button>
+ <div class="result" aria-live="polite"><div>Pretax income<button id="income" title="Trace pretax income" data-a="${act(traceSample)}">${usd(s.before.pretax_income)}</button></div>
+ <button class="toggle" aria-pressed="false" data-a="${act(toggleImpact)}">Preview fix <i></i></button></div>
+ </div>
+ <div class="note">${icon("M5 2v20M5 4c6-6 8 5 15 0v10c-7 5-9-6-15 0")} Expense or asset?
+ <svg viewBox="0 0 108 68" aria-hidden="true"><path d="M95 2 Q114 61 6 55 M25 41 L5 55 26 65" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+ </div></section>
+ <section class="walk"><div class="lesson"><small>Inside the sample audit</small><h2>Where did the ${usd(purchase)} go?</h2>
+ <p>The company recorded a machine as an operating expense. Follow the purchase through the books, then review the proposed entry to move it to equipment.</p>
+ <div class="steps">${map(stages, (s, i) => btn("0" + (i + 1) + "　" + s, () => showStage(i), "step"))}</div>
+ ${btn("Review this entry", openFinding, "primary")}</div>
+ <div class="theatre"><div class="stack"><div class="paper mid"></div><article class="paper front" id="folio"></article></div>
+ <div class="caption"><span id="caption"></span><div>${btn("←", () => showStage((stage + 4) % 5), "prev")}${btn("→", () => showStage((stage + 1) % 5), "next")}</div></div></div></section>
+ <footer>${btn("Start walkthrough →", () => sample(0, true), "primary")}${btn("Methodology", method, "link")}${btn("Privacy & limitations", privacy, "link")}${btn("Restore backup", restore, "link")}<a href="https://github.com/smyers6/AuditGuard/tree/website/accounting-workspace" target="_blank" rel="noopener">Source & documentation</a><div>Educational use only · No audit assurance</div></footer></main>`;
+}
+function traceSample() {
+  const doc = clone(meta.samples[0]),
+    history = [];
+  if (preview) {
+    const entry = doc.transactions.find((t) => t.id === meta.story.finding.id);
+    history.push({ id: "AJE-" + entry.id, original: entry.recorded });
+    entry.recorded = clone(meta.story.finding.expected);
+  }
+  return trace("pretax_income", {
+    doc,
+    history,
+    name: preview ? "Sample with equipment correction" : "Sample as recorded",
+  });
+}
+async function openFinding() {
+  await sample(0);
+  go("Adjustments");
+  inspect(2);
+}
+function toggleImpact() {
+  preview = !preview;
+  $("#income").textContent = usd(
+    meta.story[preview ? "after" : "before"].pretax_income,
+  );
+  $(".toggle").setAttribute("aria-pressed", String(preview));
+  if (!reduce())
+    gsap.fromTo(
+      ".result",
+      { opacity: 0.5, y: 4 },
+      { opacity: 1, y: 0, duration: 0.32, overwrite: true },
+    );
+}
+function storytelling() {
+  showStage(0, true);
+  const zone = $("#landingDrop");
+  zone.ondragenter = () => zone.classList.add("dragging");
+  zone.ondragleave = (e) => {
+    if (!zone.contains(e.relatedTarget)) zone.classList.remove("dragging");
+  };
+  zone.addEventListener("drop", () => zone.classList.remove("dragging"));
+  storyContext = gsap.context(() => {
+    if (reduce()) return;
+    gsap.from(".art", {
+      y: 14,
+      opacity: 0,
+      duration: 0.55,
+      ease: "power3.out",
+    });
+    gsap.from(".theatre", {
+      y: 42,
+      opacity: 0.82,
+      ease: "none",
+      scrollTrigger: {
+        trigger: ".walk",
+        start: "top 95%",
+        end: "top 48%",
+        scrub: true,
+      },
+    });
+  }, $("#auditHome"));
 }
 function showStage(i, instant = false) {
   if (!$("#folio") || (!instant && stage === i)) return;
@@ -109,59 +166,17 @@ function showStage(i, instant = false) {
     .querySelectorAll(".step")
     .forEach((x, k) => x.setAttribute("aria-current", String(k === i)));
   if (!instant && !reduce()) {
-    gsap.fromTo(".stack", {y:9,opacity:.7},
-      {y:0,opacity:1,duration:.36,ease:"power3.out",overwrite:"auto"});
+    gsap.fromTo(
+      ".stack",
+      { y: 9, opacity: 0.7 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.36,
+        ease: "power3.out",
+        overwrite: "auto",
+      },
+    );
     gsap.to(".mid", { rotation: 5 + i * 1.4, duration: 0.5 });
   }
-}
-function chooseStage(i) {
-  if (storyTrigger) {
-    window.scrollTo(
-      0,
-      storyTrigger.start + ((storyTrigger.end - storyTrigger.start) * i) / 4,
-    );
-    ScrollTrigger.update();
-  }
-  showStage(i);
-}
-function jump(d) {
-  chooseStage((stage + d + 5) % 5);
-}
-function storytelling() {
-  corrected = false;
-  showStage(0, true);
-  $(".prev").setAttribute("aria-label", "Previous document");
-  $(".next").setAttribute("aria-label", "Next document");
-  gsap.ticker.fps(60);
-  storyContext = gsap.context(() => {
-    if (reduce()) return;
-    gsap.from(".stack", {
-      opacity: 0,
-      y: 30,
-      duration: 0.65,
-      ease: "power3.out",
-    });
-    gsap.from(".mid", { rotation: 0, duration: 0.9 });
-    gsap.from(".backsheet", { rotation: 0, duration: 0.95 });
-    let mm = gsap.matchMedia();
-    mm.add("(min-width: 881px) and (min-height: 660px)", () => {
-      storyTrigger = ScrollTrigger.create({
-        trigger: ".sequence",
-        start: "top top",
-        end: "bottom bottom",
-        onUpdate: (s) => showStage(Math.round(s.progress * 4)),
-      });
-      return () => {
-        storyTrigger = null;
-      };
-    });
-    ScrollTrigger.create({
-      trigger: ".impact",
-      start: "top 52%",
-      once: true,
-      onEnter: () => {
-        if (!corrected) toggleImpact();
-      },
-    });
-  }, $("#story"));
 }

@@ -67,6 +67,8 @@ html = (
     .read_text()
     .replace(
         "/*CSS*/", (p / "style.css").read_text() + (p / "editorial.css").read_text()
+        + "/*" + Path("node_modules/@fontsource-variable/manrope/LICENSE").read_text() + "*/"
+        + (p / "studio.css").read_text().replace("FONTBASE64", b64(Path("node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2").read_bytes()))
     )
     .replace("/*JS*/", "\n;\n".join(f.read_text() for f in scripts))
     .replace("WORKER_DATA", b64(worker.encode()))
