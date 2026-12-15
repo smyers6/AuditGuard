@@ -80,3 +80,33 @@ Manrope (SIL OFL 1.1), GSAP 3.13 and ScrollTrigger are packaged from npm for off
 ## Sparse Excel sheets
 
 The first nonblank row is the header. The importer skips whitespace, formatting-only cells, blank rows and columns with no data beneath the header. It applies the size limits to retained rows and columns. A zero, a Boolean or a formula with a missing saved result still counts as content. Excel row numbers and column letters stay attached to source records. Column mapping starts collapsed when all required reference fields are matched. Expand it to review or override assignments.
+
+## Financial report preview
+
+For compact XLSX reports up to 500 retained rows with statement headings or standard percentage formats, the import dialog shows original values before mapping. The preview groups recognized statement headings followed by numeric years, shows Excel references, and surfaces descriptions with dollar amounts or rates for manual review. Expand a number for the saved result and available formula. Mixed units, text dashes, and descriptions require human interpretation. The reader does not post a report or infer missing journals. Use the transaction mapper for structured data.
+
+## Statement studio
+
+1. Open the downloaded HTML in desktop Chrome or Edge. Use fictional records and wait for the offline Python runtime. Choose Build statements, enter a company and period, and select the industry and detail level.
+2. Enter incremental signed amounts in Base input. Omitted amounts are blank and partial totals use populated lines. Enter ordinary operating costs as positive and contra balances as negative. Save version before switching screens. Click an account label to change its display name or order. Click a subtotal to hide its immediate input lines. Select a combined number to inspect the contributing amount and journal links.
+3. Enter journal launches the manual editor. Select an account pair, verify the date, source and cash class, fill balanced lines and review the before/after impact. Review entry and Confirm educational posting are separate. A draft does not change any balances. A manually created entry is subject to review. Builder combines the base with posted activity. Statements, GAAP review and Workpapers use the underlying ledger only.
+4. Compare versions includes the base inputs. New period starts a blank monthly, quarterly or annual version on the first of a month. Carry forward verified opening amounts manually. New period retains the chart and settings. The original date fields also support custom periods.
+5. Upload a report and select Validate records. Recognized reports use source checks without ledger IDs. Map a year, verify extracted values and create a separate statement version. Cash and distributions require sign review. The dash convention is called out explicitly. A retained earnings opening balance needs prior-year support. The mapping preserves the original engagement version. Proposed narrative entries are gross event drafts. Avoid posting them on top of amounts the statements already include.
+6. Choose the Journal sheet for grouped entries with ID, Date, Account, Debit and Credit. Use Validate journal groups, check exclusions, then confirm. Use Load template inputs for AuditGuard base-input templates without ledger balances. Choose the matching industry and method. Names in exported Excel files are canonical. Excel formulas link combined amounts and statement totals. The journal and ledger values in that export are snapshots, so re-export from the app after changing a journal.
+7. A text PDF or English scan up to 20 MB is reviewed one page at a time. Check the original beside extracted text, correct split or merged amounts and confirm OCR. Use a statement heading and consecutive four-digit year labels above the amounts for numeric comparisons. Save the source review before moving to a new page. Complex layouts, text mixed with scanned sections and unusual currency formatting can need transcription. Print / PDF uses browser printing for the visible view. Use Workpapers for the Excel audit report.
+8. Sessions start temporary. Choose Save on this device or download an engagement backup before closing. Use a fresh file path for a new build and restore a backup to migrate. See the research notes for assumptions and limitations.
+
+The previous software's transaction field contract still applies to structured event imports. Blank-template exports, the independent builder, and report checks are additional paths. This release does not schedule recurring journals, generate automatic closing journals, offer arbitrary formula overrides or resizable worksheet columns, or infer arbitrary narratives.
+
+## Testing
+
+Run the commands below from the repository root after building. Set CHROME_PATH to a Chromium executable if Playwright browsers are not installed. Set CASE_XLSX to a local private fixture to enable the optional case regression. Do not commit the workbook.
+
+```sh
+python -m unittest discover -s tests
+python -m unittest website.test_bridge website.test_studio
+python website/browser_test.py
+python website/layout_test.py
+python website/formula_browser_test.py
+python website/studio_browser_test.py
+```

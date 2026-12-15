@@ -1,4 +1,5 @@
 async function parseFile(f) {
+  if(/\.pdf$/i.test(f.name))return parsePdf(f);
   const { sheets, audit, positions } = await call("parse", {
     name: f.name,
     raw: await bytes(f),
@@ -7,8 +8,8 @@ async function parseFile(f) {
     edits = new Map();
   if (!titles.length) throw Error("No worksheets");
   pop(
-    "Map columns",
-    select("Worksheet", "sheet", titles) + '<div id="mapping"></div>',
+    "Review import",
+    fromTemplate(sheets,positions,audit,f.name)+select("Worksheet", "sheet", titles) + '<div id="mapping"></div>',
   );
   modal.classList.add("wide");
   $("#sheet").value = titles.find(name=>sheets[name].length>1) || titles[0];
@@ -36,10 +37,14 @@ async function parseFile(f) {
     }
     if (!edits.has(title)) edits.set(title, new Map());
     const changed = edits.get(title);
+    const original=sheets[title],type=scheduleType(original,location)
+    const loc=location.columns?location:{columns:names.map((_,i)=>"C"+(i+1)+" · R"),rows:original.map((_,i)=>i+1)}
+    const report = type ? reportPreview(original, loc, cells)||table("Source|Original values",original.slice(0,100).map((row,i)=>[esc(loc.rows[i]),esc(row.join(" · "))])):"";
+    const action=()=>runSource(f.name,title,original,loc,cells)
     let page = 0;
     const get = (i, j) =>
       changed.has(i + ":" + j) ? changed.get(i + ":" + j) : rows[i][j];
-    mount.innerHTML = `<div class="row"><p>${rows.length} data rows · ${names.length} columns · ${cells.filter((x) => x.formula).length} formulas · ${errors.length} cells to check</p></div>
+    mount.innerHTML = `${report ? `<h3>${type}</h3><div class="tools">${btn("Validate records",action,"primary")}${select("USD per unit if unspecified","sourceScale",["1","1000","1000000"])}</div><p>Checks use original saved values. Transaction mapping edits are separate.</p><div id="findSource"></div>${report}<details class="sourceMapping"><summary>Map as transactions instead</summary>` : ""}<div class="row"><p>${rows.length} data rows · ${names.length} columns · ${cells.filter((x) => x.formula).length} formulas · ${errors.length} cells to check</p></div>
    ${cells.length ? `<aside>Using the last results saved by Excel. They can be stale. Recalculate and save in Excel to refresh them. Rows with missing or erroneous mapped results need a replacement. Editing other cells here does not recalculate formulas.</aside><details ${errors.length ? "open" : ""}><summary>Inspect formulas & errors</summary>${grid("Cell|Formula|Saved value|Status", [...errors, ...cells.filter((c) => !c.problem)], (c) => [esc(c.cell), esc(c.formula), esc(c.value ?? "—"), esc(c.problem || "Saved")])}</details>` : ""}
    <div class="row"><h3>Edit import copy</h3><span id="count"></span></div><div id="sheetgrid"></div><details><summary>Map transaction fields</summary><div class="mapfields">${map(
      columns,
@@ -52,11 +57,15 @@ async function parseFile(f) {
        ),
    )}</div></details>
    ${btn(
-     "Validate records",
+     report?"Validate mapped ledger":"Validate records",
      async () => {
        const mapped = columns
          .map((k) => [k, names.indexOf($("#col" + k).value)])
          .filter((x) => x[1] >= 0);
+       if(!["id","kind","date","source"].every(k=>mapped.some(([a])=>k===a))){
+         if(type)return action()
+         throw Error("Choose ID, date, kind and source in Column mapping, or review this sheet as a report.")
+       }
        const recs = rows.map((row, i) => {
          let t = Object.fromEntries(mapped.map(([k, j]) => [k, get(i, j)]));
          t.batch = f.name + " / " + title;
@@ -90,7 +99,7 @@ async function parseFile(f) {
        await validate(recs);
      },
      "primary",
-   )}`;
+   )}${report?"</details>":""}`;
     const mapping = mount.querySelector(".mapfields").parentElement;
     const required = ["id", "date", "kind", "source"];
     function updateMappingCount() {
@@ -149,6 +158,7 @@ async function parseFile(f) {
         }
       };
     }
+    if(!report)mount.insertAdjacentHTML("afterbegin",'<div id="findSource"></div>'+btn("Review as a report",action,"link"))
     paint();
   }
   $("#sheet").onchange = draw;
@@ -184,6 +194,7 @@ function sourceRecord(t, version) {
        )
      : ""
  }
+ ${origin.lineRows?.length?raw(origin.lineRows):""}
  ${origin.edits.length ? "<h3>Import edits</h3>" + raw(origin.edits) : ""}`
      : raw({
          reference: t.source,

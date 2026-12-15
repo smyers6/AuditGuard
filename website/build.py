@@ -55,9 +55,24 @@ worker = (
     + "\n"
     + (p / "worker.js").read_text().replace("ARCHIVE", b64(buf.getvalue()))
 )
+modules = Path("node_modules")
+pdf_assets = {
+    k: b64((modules / path).read_bytes())
+    for k, path in {
+        "lib": "pdfjs-dist/build/pdf.min.mjs",
+        "worker": "pdfjs-dist/build/pdf.worker.min.mjs",
+        "core": "tesseract.js-core/tesseract-core-lstm.wasm.js",
+        "ocr": "tesseract.js/dist/worker.min.js",
+        "eng": "@tesseract.js-data/eng/4.0.0_best_int/eng.traineddata.gz",
+    }.items()
+}
 scripts = [
+    modules / "tesseract.js/dist/tesseract.min.js",
     Path("node_modules/gsap/dist/gsap.min.js"),
     Path("node_modules/gsap/dist/ScrollTrigger.min.js"),
+    p / "builder.js",
+    p / "source.js",
+    p / "report.js",
     p / "review.js",
     p / "story.js",
     p / "app.js",
@@ -66,11 +81,36 @@ html = (
     (p / "index.html")
     .read_text()
     .replace(
-        "/*CSS*/", (p / "style.css").read_text() + (p / "editorial.css").read_text()
-        + "/*" + Path("node_modules/@fontsource-variable/manrope/LICENSE").read_text() + "*/"
-        + (p / "studio.css").read_text().replace("FONTBASE64", b64(Path("node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2").read_bytes()))
+        "/*CSS*/",
+        (p / "style.css").read_text()
+        + (p / "editorial.css").read_text()
+        + "/*"
+        + Path("node_modules/@fontsource-variable/manrope/LICENSE").read_text()
+        + "*/"
+        + (p / "studio.css")
+        .read_text()
+        .replace(
+            "FONTBASE64",
+            b64(
+                Path(
+                    "node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2"
+                ).read_bytes()
+            ),
+        ),
     )
-    .replace("/*JS*/", "\n;\n".join(f.read_text() for f in scripts))
+    .replace(
+        "/*JS*/",
+        "const pdfFiles="
+        + json.dumps(pdf_assets)
+        + ";\n"
+        + "\n;\n".join(f.read_text() for f in scripts),
+    )
+    .replace(
+        "</head>",
+        "<!-- Third-party notices: PDF.js, Tesseract.js, Tesseract.js Core and English trained data (Apache 2.0).\n"
+        + (modules / "pdfjs-dist/LICENSE").read_text().replace("--", "- -")
+        + "--></head>",
+    )
     .replace("WORKER_DATA", b64(worker.encode()))
 )
 Path("AuditGuard.html").write_text(html)

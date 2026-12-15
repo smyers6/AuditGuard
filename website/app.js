@@ -104,6 +104,9 @@ async function safe(fn) {
 }
 document.onclick = (e) => {
   let b = e.target.closest("button[data-a]");
+  if (b && dirtyPlan() && !modal.open && (!b.closest(".tools,#planGrid")||["Settings","+ Account","Enter journal","Compare versions","New period"].includes(b.textContent))) {
+    tell("Save your statement version before leaving or importing.");return;
+  }
   if (b) safe(handlers[b.dataset.a]);
 };
 function pop(title, body) {
@@ -347,10 +350,10 @@ async function sample(i, g = false) {
   guide = g;
   render();
 }
-function create(file) {
+function create(file,mode="Transactions") {
   pop(
-    "Create an engagement",
-    `<p>Fictional records only · USD · US GAAP screening</p>${field("Company name", "name",file?.name.replace(/\.[^.]+$/, "") || "")}<div class="pair">${select("Chart template", "industry", ["General", "Manufacturing", "Retail", "Services", "Technology"])}${select("Entity", "entity", ["Corporation", "LLC"])}${field("Period start", "start", "2026-01-01", "date")}${field("Period end", "end", "2026-12-31", "date")}</div>${field("Opening cash financed by common stock", "cash", "0")}<p>For other opening accounts, use Opening balances before adding activity.</p>${btn(
+    mode==="Builder"?"Build statements":mode==="Journal"?"Enter journal entries":"Create an engagement",
+    `<p>Fictional records only · USD · US GAAP screening</p>${field("Company name", "name",file?.name.replace(/\.[^.]+$/, "") || "")}<div class="pair">${select("Chart template", "industry", Object.keys(meta.profiles))}${select("Entity", "entity", ["Corporation", "LLC"])}${field("Period start", "start", "2026-01-01", "date")}${field("Period end", "end", "2026-12-31", "date")}</div>${select("Account detail","detail",["Standard","Simplified","Detailed"])}${field("Opening cash financed by common stock", "cash", "0")}<p>For other opening accounts, use Opening balances before adding activity.</p>${btn(
       "Create company",
       async () => {
         let industry = val("industry"),
@@ -371,24 +374,23 @@ function create(file) {
             : {},
           transactions: [],
           materiality_benchmark: "100000",
-          additional_accounts:
-            industry === "General"
-              ? {}
-              : { [industry + " expense"]: "expense" },
-        });
+          additional_accounts:profileData(industry,val("detail")),
+        },{profile:industry,detail:val("detail"),values:{},scale:1,method:"Indirect"});
+        if(mode==="Builder")go("Builder")
+        if(mode==="Journal")manual(true)
         if (file) await parseFile(file);
       },
       "primary",
     )}`,
   );
 }
-async function start(d) {
+async function start(d,plan) {
   await call("review", { doc: d });
   let b = {
     name: d.company,
     current: 0,
     versions: [
-      { name: "Original", doc: d, notes: {}, files: [], ap: [], history: [] },
+      { name: "Original", doc: d, plan, notes: {}, files: [], ap: [], history: [] },
     ],
   };
   books.push(b);
@@ -481,11 +483,12 @@ function opening() {
     )}</p>`,
   );
 }
-function manual(journal = false, reversal) {
+function manual(journal = false, reversal, seed) {
   pop(
     journal ? "Manual journal entry" : "Add transaction",
-    `<div class="pair">${field("Posting date", "date", doc().period_end, "date")}${field("Reference", "id", "TX-" + (doc().transactions.length + 1))}${field("Evidence reference", "source", reversal ? "REV-" + reversal.id : "")}${field("Description", "desc", reversal ? "Reversal of " + reversal.id : "")}</div>
- ${journal ? accountRows(reversal?.lines || [{ account: "Cash" }, { account: "Revenue" }]) : select("Transaction type", "kind", [...Object.keys(meta.kinds), ...meta.special]) + field("Amount · USD", "amount") + '<div id="condition"></div><details><summary>Additional model facts (JSON)</summary><textarea id="facts">{}</textarea></details>'}
+    `<div class="pair">${field("Posting date", "date", doc().period_end, "date")}${field("Reference", "id", "TX-" + (doc().transactions.length + 1))}${field("Evidence reference", "source", reversal ? "REV-" + reversal.id : seed?.ref || "DOC-"+(doc().transactions.length+1))}${field("Description", "desc", reversal ? "Reversal of " + reversal.id : seed?.text||"")}</div>
+ ${journal?select("Entry template","presets",["",...Object.keys(meta.kinds)])+select("Cash classification","cashKind",["","Operating","Investing","Financing"]):""}
+ ${journal ? accountRows(seed?.lines||reversal?.lines || [{ account: "Cash" }, { account: "Revenue" }]) : select("Transaction type", "kind", [...Object.keys(meta.kinds), ...meta.special]) + field("Amount · USD", "amount") + '<div id="condition"></div><details><summary>Additional model facts (JSON)</summary><textarea id="facts">{}</textarea></details>'}
  <p>Use a unique source for each fictional event. Manual journals require separate accounting review.</p>
  ${btn(
    "Review entry",
@@ -497,7 +500,7 @@ function manual(journal = false, reversal) {
        description: val("desc"),
        kind: journal ? "manual" : val("kind"),
      };
-     if (journal) t.recorded = readLines();
+     if (journal) {t.recorded = readLines();t.flow=val("cashKind");}
      else
        Object.assign(t, {
          facts: val("facts"),
@@ -507,8 +510,9 @@ function manual(journal = false, reversal) {
      await validate([t]);
    },
    "primary",
- )} ${btn(journal ? "Use transaction model" : "Enter journal lines", () => manual(!journal), "link")}`,
+ )} ${btn(journal ? "Use transaction model" : "Enter journal lines", () => manual(!journal), "link")}${journal?'<div id="previewJournal" aria-live="polite"></div>':""}`,
   );
+  if (journal) journalPreview();
   if (!journal) {
     let update = () => {
       let k = val("kind"),
@@ -555,7 +559,7 @@ async function validate(rows) {
     )}<p>Confirm the synthetic source evidence and model conditions for valid entries. Posting affects this simulation only.</p>${btn("Confirm educational posting", () => change((n) => n.doc.transactions.push(...valid), "Working", "Transactions"), "primary")}`,
   );
 }
-function pick(title, fn, accept = ".csv,.xlsx,.json") {
+function pick(title, fn, accept = ".csv,.xlsx,.json,.pdf") {
   let id = "pick" + act(fn);
   setTimeout(() => {
     let e = $("#" + id);
@@ -610,7 +614,7 @@ function template() {
 function imports() {
   pop(
     "Import accounting records",
-    `<div class="drop" id="upload">Drop CSV, XLSX or JSON · 4 MB max ${pick("Choose file", parseFile)}</div><p>Saved Excel results are read locally. Formulas are never executed. Use fictional USD records. One row per event. Use account names for debit and credit, or leave both blank to generate a journal. Set condition to true only when supported.</p>${btn("Download template", () => download("transactions.csv", template()))}<h3>Bulk entry</h3><textarea id="bulk" placeholder="${esc(template())}">${columns.slice(0, 7).join(",") + "\n"}</textarea>${btn("Map pasted CSV", () => parseFile(new File([val("bulk")], "bulk.csv")), "primary")}`,
+    `<div class="drop" id="upload">Drop Excel, CSV, JSON (4 MB) or PDF (20 MB) ${pick("Choose file", parseFile)}</div><p>Saved Excel results are read locally. Formulas are never executed. Use fictional USD records. One row per event. Use account names for debit and credit, or leave both blank to generate a journal. Set condition to true only when supported.</p>${btn("Download template", () => download("transactions.csv", template()))}<h3>Bulk entry</h3><textarea id="bulk" placeholder="${esc(template())}">${columns.slice(0, 7).join(",") + "\n"}</textarea>${btn("Map pasted CSV", () => parseFile(new File([val("bulk")], "bulk.csv")), "primary")}`,
   );
   drop("upload", parseFile);
 }
@@ -676,6 +680,8 @@ const nav = [
   "Evidence",
   "TaxGuard",
   "Version history",
+  "Builder",
+  "Source checks",
 ];
 function method() {
   pop(
@@ -883,6 +889,8 @@ function view() {
     F = r.findings,
     mat = r.materiality;
   switch (screen) {
+    case "Builder": return builder();
+    case "Source checks": return sourceView();
     case "Transactions": {
       const rows=tx.map((t,i)=>({...t,review:F[i]})).filter(t=>reviewFilter==="All"||(t.review.status==="NO EXCEPTION")===(reviewFilter==="Matched"));
       return (tx.length?filters():"") + (tx.length && matchMedia("(max-width:560px)").matches
@@ -1120,7 +1128,7 @@ function status(f) {
     : `<span class="warn">${f.status === "PROPOSED ADJUSTMENT" ? "Review before applying" : f.status==="HOLD"?"Hold for evidence":f.status==="ESCALATE"?"Escalate before posting":esc(f.status)}</span>`;
 }
 matchMedia("(max-width:560px)").onchange = () => {
-  if (book && !modal.open) render();
+  if (book && !modal.open && !dirtyPlan()) render();
 };
 function render() {
   const leaving = !!book && document.body.classList.contains("landing");
@@ -1130,6 +1138,7 @@ function render() {
   document.body.classList.toggle("landing", !book);
   if (leaving || !book) window.scrollTo(0, 0);
 
+  document.body.classList.remove("expanded");
   modal.close();
   handlers = [];
   root.innerHTML =
@@ -1150,6 +1159,7 @@ function render() {
      : ""
  }
  <div class="row"><div><small>${esc(doc().period_start)} — ${esc(doc().period_end)} &nbsp; / &nbsp; USD</small><h2>${screen}</h2></div><div class="actions">${btn("Import records", imports)}${btn("+ Add transaction", () => manual(), "primary")}</div></div>
+ ${screen==="Statements"&&Object.keys(planOf().values).length?'<aside>These reports cover posted ledger activity. Open Builder for the combined statements with base inputs.</aside>':""}
  <div class="strip">${map(
    [
      ["Transactions", r.findings.length],
@@ -1167,8 +1177,8 @@ function render() {
  ${view()}<footer>Educational simulation · Fictional records only · No assurance or actual posting</footer></main></div>`
       : home());
   if (book) {
-    $("#jumpPage").onchange=e=>{const target=e.target.value;if(target==="Methodology"){e.target.value=screen;method()}else go(target)}
-    $("#switcher").onchange = (e) =>
+    $("#jumpPage").onchange=e=>{if(dirtyPlan()){e.target.value=screen;tell("Save your version first.");return;}const target=e.target.value;if(target==="Methodology"){e.target.value=screen;method()}else go(target)}
+    $("#switcher").onchange = (e) => dirtyPlan()?(e.target.value=books.indexOf(book),tell("Save your version first.")):
       safe(() => openBook(books[e.target.value]));
     if ($("#baseline"))
       $("#baseline").onchange = (e) =>
@@ -1176,6 +1186,7 @@ function render() {
           compare = +e.target.value;
           return openBook(book, book.current, "Compare");
         });
+    if(screen==="Builder"){paintStudio();window.scrollTo(0,0)}
     drop("empty", parseFile);
     $(".selected")?.scrollIntoView({ block: "nearest", inline: "nearest" });
   } else {
@@ -1208,6 +1219,7 @@ document.addEventListener("dragover", (e) => {
 document.addEventListener("drop", (e) => {
   if (e.defaultPrevented || !e.dataTransfer.files.length) return;
   e.preventDefault();
+  if(dirtyPlan()){tell("Save a version before uploading.");return;}
   if (!modal.open)
     safe(() =>
       book

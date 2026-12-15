@@ -31,57 +31,86 @@ def check(ok, msg):
 def sparse_rows(sheet):
     """Use the pinned openpyxl reader before it pads rows to the saved dimensions."""
     from openpyxl.worksheet._reader import WorkSheetParser
+
     book = sheet.parent
     with sheet._get_source() as source:
         yield from WorkSheetParser(
-            source, sheet._shared_strings, data_only=book.data_only,
-            epoch=book.epoch, date_formats=book._date_formats,
+            source,
+            sheet._shared_strings,
+            data_only=book.data_only,
+            epoch=book.epoch,
+            date_formats=book._date_formats,
             timedelta_formats=book._timedelta_formats,
         ).parse()
 
 
 def compact_sheet(sheet, cached, audit, positions):
     from openpyxl.utils import get_column_letter
+
     data, used, cells = [], set(), []
-    for (ri, row), (saved_ri, saved_row) in zip(sparse_rows(sheet), sparse_rows(cached), strict=True):
+    for (ri, row), (saved_ri, saved_row) in zip(
+        sparse_rows(sheet), sparse_rows(cached), strict=True
+    ):
         check(ri == saved_ri, "Workbook row mismatch")
         values = {}
         for cell, saved in zip(row, saved_row, strict=True):
             col = cell["column"]
             val = saved["value"]
+            if isinstance(val, (float, int)) and not isinstance(val, bool):
+                style = sheet.parent._cell_styles[cell.get("style_id", 0)]
+                if style.numFmtId in (9, 10):
+                    positions.setdefault("percent", []).append(
+                        get_column_letter(col) + str(ri)
+                    )
             formula = cell["data_type"] == "f"
             error = saved["data_type"] == "e"
             if formula or error:
-                expression = getattr(cell["value"], "text", cell["value"]) if formula else ""
-                problem = str(val) if error else ("Missing saved result" if val is None else "")
-                cells.append(dict(cell=get_column_letter(col)+str(ri), row=ri, column=col,
-                                  formula=str(expression), value=val, problem=problem))
+                expression = (
+                    getattr(cell["value"], "text", cell["value"]) if formula else ""
+                )
+                problem = (
+                    str(val)
+                    if error
+                    else ("Missing saved result" if val is None else "")
+                )
+                cells.append(
+                    dict(
+                        cell=get_column_letter(col) + str(ri),
+                        row=ri,
+                        column=col,
+                        formula=str(expression),
+                        value=val,
+                        problem=problem,
+                    )
+                )
                 if problem:
                     val = None
             elif val is None or (isinstance(val, str) and not val.strip()):
                 continue
             values[col] = val.date().isoformat() if hasattr(val, "date") else val
-            if data:
+            if data or formula or error or isinstance(val, (int, float)):
                 used.add(col)
-            if len(used)>40:
+            if len(used) > 40:
                 return []
         if values:
             data.append((ri, values))
-            if len(data)>10001:
+            if len(data) > 10001:
                 return []
     if not data:
         return []
-    if len(data)==1:
+    if len(data) == 1:
         used.update(data[0][1])
-    if len(used)>40:
+    if len(used) > 40:
         return []
     cols = sorted(used)
-    index = {n:i for i,n in enumerate(cols)}
+    index = {n: i for i, n in enumerate(cols)}
     for c in cells:
         if c["column"] in index:
             c["column"] = index[c["column"]]
             audit.append(c)
-    positions.update(rows=[r for r,_ in data], columns=[get_column_letter(n) for n in cols])
+    positions.update(
+        rows=[r for r, _ in data], columns=[get_column_letter(n) for n in cols]
+    )
     return [[row.get(n) for n in cols] for _, row in data]
 
 
@@ -233,7 +262,7 @@ def prepare(d, rows):
             seen.add(t["id"])
             refs.add(t["source"])
         except Exception as e:
-            number = x.get("origin", {}).get("row", i) if isinstance(x,dict) else i
+            number = x.get("origin", {}).get("row", i) if isinstance(x, dict) else i
             errors.append(f"Row {number}: {e}")
     return dict(valid=out, errors=errors)
 
@@ -241,6 +270,54 @@ def prepare(d, rows):
 def run(a):
     op = a["op"]
     d = a.get("doc")
+    from financial import studio
+
+    if op == "sourceReview":
+        from financial.source_review import audit_source
+
+        return audit_source(a["rows"], a["loc"], a["cells"], a.get("scale", 1))
+    if op == "studioCompare":
+        one = studio.model(a["old"], a["prior"])["values"]
+        two = studio.model(d, a["plan"])["values"]
+        out = []
+        for k in dict.fromkeys([*two, *one]):
+            x = one[k] * int(a["prior"]["scale"]) if one.get(k) != None else None
+            y = two[k] * int(a["plan"]["scale"]) if two.get(k) != None else None
+            if x != None or y != None:
+                out.append([k, x, y, y - x if x != None and y != None else None])
+        return out
+    if op == "studioImpact":
+        one = studio.model(d, a["plan"])
+        two = studio.model(
+            dict(d, transactions=d["transactions"] + [a["entry"]]), a["plan"]
+        )
+        return dict(
+            ratios=[
+                [
+                    k,
+                    x,
+                    (
+                        two["ratios"][k] - x
+                        if x != None and two["ratios"][k] != None
+                        else None
+                    ),
+                    two["ratios"][k],
+                ]
+                for k, x in one["ratios"].items()
+                if x != None or two["ratios"][k] != None
+            ],
+            before=one["values"],
+            after=two["values"],
+            changes={
+                k: (v or ZERO) - (one["values"][k] or ZERO)
+                for k, v in two["values"].items()
+            },
+            unknown=two["unknown"],
+        )
+    if op == "studio":
+        return studio.model(d, a["plan"])
+    if op == "studioExcel":
+        return encode(studio.excel(d, a["plan"], a.get("blank", False)))
     if op == "init":
         samples = [
             read(f) for f in sorted(Path("data/financial/companies").glob("*.json"))
@@ -258,6 +335,13 @@ def run(a):
                 opening=original["opening"],
                 ledger=original["ledger"],
             ),
+            profiles={
+                k: {
+                    detail: studio.catalog(k, detail)
+                    for detail in ("Standard", "Detailed")
+                }
+                for k in studio.industry
+            },
             samples=samples,
             coa=COA,
             kinds=KINDS,
@@ -270,7 +354,11 @@ def run(a):
     if op == "parse":
         audit = {}
         positions = {}
-        return dict(sheets=sheets(a["name"], a["raw"], audit, positions), audit=audit, positions=positions)
+        return dict(
+            sheets=sheets(a["name"], a["raw"], audit, positions),
+            audit=audit,
+            positions=positions,
+        )
     if op == "prepare":
         return prepare(d, a["rows"])
     if op == "ap":

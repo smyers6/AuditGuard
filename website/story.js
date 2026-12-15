@@ -45,8 +45,9 @@ function home() {
  <div class="eyeline">Accounting &amp; audit workspace</div>
  <h1>Every number<br>has a story.<br><mark>Follow it.</mark></h1>
  <p>Drop in a workbook to spot potential errors, trace journal entries and see how a correction changes your financial statements.</p>
- <div class="launch">${pick(icon("M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6") + "Upload workbook", create)}${btn("Explore a sample", samples, "example")}</div>
- <small>Drop XLSX, CSV or JSON here · Fictional data only</small>
+ <div class="launch">${pick(icon("M12 16V3m-5 5 5-5 5 5M4 14v6h16v-6") + "Upload file", create)}${btn("Explore a sample", samples, "example")}</div>
+ <small>Drop PDF, XLSX, CSV or JSON here · Fictional data only</small>
+ <div class="launchLinks">${btn("Build statements",()=>create(null,"Builder"),"link fresh")}${btn("Enter journal entries",()=>create(null,"Journal"),"link fresh")}</div>
  ${btn("Create an engagement", () => create(), "link fresh")}
  </div>
  <div class="art">${waves()}

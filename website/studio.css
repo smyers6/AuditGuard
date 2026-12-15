@@ -652,3 +652,302 @@ body.landing header {
     justify-self: center;
   }
 }
+.reportSource h3 {
+  margin: 24px 0 8px;
+}
+.reportSource small {
+  color: var(--pine);
+  font-size: 12px;
+  font-weight: 800;
+}
+.reportSource [data-ref] {
+  display: inline-block;
+  margin: 2px 6px 2px 0;
+}
+.reportSource mark {
+  background: #e4f9b7;
+  padding: 0 2px;
+  font-weight: 800;
+}
+.reportSource td details {
+  display: inline-block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  max-width: 100%;
+}
+.reportSource summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.reportSource td {
+  vertical-align: top;
+}
+.sourceMapping {
+  margin: 20px 0;
+}
+.launchLinks,
+.tools,
+#planFoot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-block: 12px;
+}
+.launchLinks {
+  gap: 16px;
+  margin: 4px 0;
+}
+.tools button,
+.launchLinks button {
+  white-space: nowrap;
+}
+#planGrid {
+  max-height: 64svh;
+  overflow: auto;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+#planGrid table {
+  table-layout: fixed;
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+#planGrid th,
+#planGrid td {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 5px;
+  text-align: right;
+  font-size: 14px;
+}
+#planGrid th:first-child {
+  width: 34%;
+  text-align: left;
+  position: sticky;
+  left: 0;
+}
+#planGrid thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--night);
+  color: white;
+  padding: 12px 6px;
+}
+#planGrid tbody th {
+  background: white;
+  text-transform: none;
+  font-weight: 650;
+}
+#planGrid input {
+  width: 100%;
+  min-width: 0;
+  text-align: right;
+  padding: 6px;
+  background: #f4f9ff;
+  color: #164e75;
+  border: 1px solid #bfd2df;
+  min-height: 34px;
+}
+#planGrid .totalRow > * {
+  background: #e1eee6;
+  font-weight: 800;
+}
+#planGrid .figure {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  padding: 1px;
+}
+#planFoot {
+  justify-content: space-between;
+}
+#planStatus,
+.sourceResults small {
+  font-size: 14px;
+  font-weight: 650;
+}
+.sourceResults {
+  background: #f6f9f3;
+  padding: 14px;
+  margin: 16px 0;
+  overflow-wrap: anywhere;
+}
+.sourceResults details {
+  margin: 10px 0;
+  padding: 12px;
+  background: white;
+}
+.sourceResults summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+#pageImage canvas {
+  width: 100%;
+}
+#pdfText {
+  min-height: 55svh;
+}
+.expanded .workspace {
+  display: block;
+}
+.expanded :is(header, nav, .compactNav, .strip, .tabs) {
+  display: none;
+}
+.expanded #planGrid {
+  max-height: 70svh;
+}
+#previewJournal {
+  margin-top: 18px;
+  background: #f5f8f3;
+  padding: 12px;
+}
+.move {
+  color: var(--pine);
+}
+@media (min-width: 980px) {
+  dialog:has(#previewJournal) {
+    width: min(1240px, 96vw);
+    padding-right: min(47vw, 600px);
+    position: fixed;
+    min-height: 68svh;
+  }
+  #previewJournal {
+    position: absolute;
+    right: 2%;
+    top: 5%;
+    width: 45%;
+    max-height: 80svh;
+    overflow: auto;
+  }
+}
+@media (max-width: 650px) {
+  #planGrid th,
+  #planGrid td,
+  #planGrid input,
+  #planGrid .figure {
+    font-size: 12px;
+    padding: 3px;
+  }
+  #planGrid th:first-child {
+    width: 30%;
+  }
+  .tools button {
+    font-size: 13px;
+    padding: 7px;
+  }
+  .launchLinks {
+    gap: 10px;
+  }
+  .launchLinks button {
+    font-size: 13px;
+  }
+}
+@media print {
+  body:has(dialog[open]) #root,
+  header,
+  nav,
+  .tools,
+  button:not(.figure),
+  .compactNav,
+  .tabs,
+  .strip,
+  footer {
+    display: none !important;
+  }
+  .workspace,
+  dialog[open],
+  #planGrid,
+  .scroll {
+    display: block !important;
+    position: static !important;
+    overflow: visible !important;
+    max-height: none !important;
+    width: 100% !important;
+  }
+}
+@media (min-width: 980px) {
+  #previewJournal .mediumgrid table {
+    display: table;
+  }
+  #previewJournal .mediumgrid thead {
+    position: static;
+    clip-path: none;
+    width: auto;
+    height: auto;
+  }
+  #previewJournal .mediumgrid tbody {
+    display: table-row-group;
+  }
+  #previewJournal .mediumgrid tr {
+    display: table-row;
+  }
+  #previewJournal .mediumgrid td {
+    display: table-cell;
+    padding: 8px 4px;
+  }
+  #previewJournal .mediumgrid td:first-child {
+    text-align: left;
+  }
+  #previewJournal .mediumgrid td:before {
+    content: none;
+  }
+  #previewJournal .mediumgrid th {
+    padding-inline: 4px;
+  }
+  #previewJournal .mediumgrid td,
+  #previewJournal .mediumgrid th {
+    font-size: 13px;
+  }
+}
+.workspace:has(#planGrid) .strip,
+.workspace:has(.sourceResults) .strip {
+  display: none;
+}
+#planGrid .totalRow .figure {
+  font-weight: 800;
+}
+#planGrid thead th:first-child {
+  z-index: 2;
+}
+#planGrid input:focus-visible {
+  outline-offset: -2px;
+}
+#planGrid .totalRow td:nth-child(2) {
+  font-size: 12px;
+  color: var(--mute);
+}
+@media (max-width: 560px) {
+  #planGrid .totalRow td:nth-child(2) {
+    font-size: 0;
+  }
+}
+#planGrid .rowControl {
+  color: inherit;
+  font: inherit;
+  padding: 3px 0;
+  background: none;
+  border: 0;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  min-height: 28px;
+}
+#planGrid .rowControl:hover {
+  text-decoration: underline;
+}
+#planGrid tbody tr[hidden] {
+  display: none;
+}
+#ratios {
+  margin-top: 18px;
+}
+@media print {
+  #planGrid button.rowControl {
+    display: inline !important;
+  }
+}
