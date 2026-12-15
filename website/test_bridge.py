@@ -95,6 +95,22 @@ class BrowserBridge(unittest.TestCase):
                 ):
                     run(dict(op="trace", doc=d, proposed=proposed, measure=key))
 
+    def test_sparse_sheet(self):
+        w = openpyxl.Workbook()
+        sh = w.active
+        sh["B4"], sh["D4"], sh["F4"] = "amount", "flag", "unused"
+        sh["B9"], sh["D9"] = 0, False
+        sh["D10"] = "   "
+        sh["B17"] = "=B9+1"
+        sh["XFD1048576"].number_format = "0.00"
+        b = BytesIO()
+        w.save(b)
+        x = run(dict(op="parse", name="sparse.xlsx", raw=encode(b.getvalue())))
+        self.assertEqual(x["positions"]["Sheet"], dict(rows=[4,9,17],columns=["B","D"]))
+        self.assertEqual(x["sheets"]["Sheet"], [["amount","flag"],[0,False],[None,None]])
+        self.assertEqual(x["audit"]["Sheet"][0]["cell"], "B17")
+        self.assertEqual(x["audit"]["Sheet"][0]["column"], 0)
+
     def test_oversize(self):
         with self.assertRaises(ValueError):
             sheets("big.csv", encode(b" " * 4000001))

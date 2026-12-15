@@ -76,3 +76,7 @@ AuditGuard uses the repository MIT license. The 2025 case and confirmation are f
 ## Editorial frontend
 
 GSAP 3.13 and ScrollTrigger are packaged from npm for offline use. See https://gsap.com/standard-license/. No server rendering, frontend framework or external UI service is required. The Python worker supplies the accounting figures. The current interface builds with npm ci and npm run build as above.
+
+## Sparse Excel sheets
+
+The first nonblank row is the header. The importer skips whitespace, formatting-only cells, blank rows and columns with no data beneath the header. It applies the size limits to retained rows and columns. A zero, a Boolean or a formula with a missing saved result still counts as content. Excel row numbers and column letters stay attached to source records. Column mapping starts collapsed when all required reference fields are matched. Expand it to review or override assignments.

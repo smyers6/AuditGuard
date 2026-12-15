@@ -28,7 +28,66 @@ def check(ok, msg):
         raise ValueError(msg)
 
 
-def sheets(name, raw, audit=None):
+def sparse_rows(sheet):
+    """Use the pinned openpyxl reader before it pads rows to the saved dimensions."""
+    from openpyxl.worksheet._reader import WorkSheetParser
+    book = sheet.parent
+    with sheet._get_source() as source:
+        yield from WorkSheetParser(
+            source, sheet._shared_strings, data_only=book.data_only,
+            epoch=book.epoch, date_formats=book._date_formats,
+            timedelta_formats=book._timedelta_formats,
+        ).parse()
+
+
+def compact_sheet(sheet, cached, audit, positions):
+    from openpyxl.utils import get_column_letter
+    data, used, cells = [], set(), []
+    for (ri, row), (saved_ri, saved_row) in zip(sparse_rows(sheet), sparse_rows(cached), strict=True):
+        check(ri == saved_ri, "Workbook row mismatch")
+        values = {}
+        for cell, saved in zip(row, saved_row, strict=True):
+            col = cell["column"]
+            val = saved["value"]
+            formula = cell["data_type"] == "f"
+            error = saved["data_type"] == "e"
+            if formula or error:
+                expression = getattr(cell["value"], "text", cell["value"]) if formula else ""
+                problem = str(val) if error else ("Missing saved result" if val is None else "")
+                cells.append(dict(cell=get_column_letter(col)+str(ri), row=ri, column=col,
+                                  formula=str(expression), value=val, problem=problem))
+                if problem:
+                    val = None
+            elif val is None or (isinstance(val, str) and not val.strip()):
+                continue
+            values[col] = val.date().isoformat() if hasattr(val, "date") else val
+            if data:
+                used.add(col)
+            if len(used)>40:
+                return []
+        if values:
+            data.append((ri, values))
+            if len(data)>10001:
+                return []
+    if not data:
+        return []
+    if len(data)==1:
+        used.update(data[0][1])
+    if len(used)>40:
+        return []
+    cols = sorted(used)
+    index = {n:i for i,n in enumerate(cols)}
+    for c in cells:
+        if c["column"] in index:
+            c["column"] = index[c["column"]]
+            audit.append(c)
+    positions.update(rows=[r for r,_ in data], columns=[get_column_letter(n) for n in cols])
+    return [[row.get(n) for n in cols] for _, row in data]
+
+
+def sheets(name, raw, audit=None, positions=None):
+    if positions is None:
+        positions = {}
     if audit is None:
         audit = {}
     data = b64decode(raw)
@@ -82,46 +141,16 @@ def sheets(name, raw, audit=None):
         )
         book = openpyxl.load_workbook(BytesIO(data), read_only=True, keep_links=False)
         result = {}
-        for sh in book:
-            cells = audit[sh.title] = []
-            if (sh.max_row or 0) > 10001 or (sh.max_column or 0) > 40:
-                result[sh.title] = []
-                continue
-            rows = []
-            for ri, (original, values) in enumerate(zip(sh, cached[sh.title]), 1):
-                if ri > 10001 or len(original) > 40:
-                    rows = []
-                    break
-                row = []
-                for ci, (cell, saved) in enumerate(zip(original, values)):
-                    val = saved.value
-                    formula = cell.data_type == "f"
-                    if formula or saved.data_type == "e":
-                        expression = (
-                            getattr(cell.value, "text", cell.value) if formula else ""
-                        )
-                        problem = (
-                            str(val)
-                            if saved.data_type == "e"
-                            else ("Missing saved result" if val is None else "")
-                        )
-                        cells.append(
-                            dict(
-                                cell=cell.coordinate,
-                                row=ri,
-                                column=ci,
-                                formula=str(expression),
-                                value=val,
-                                problem=problem,
-                            )
-                        )
-                        if problem:
-                            val = None
-                    row.append(val.date().isoformat() if hasattr(val, "date") else val)
-                rows.append(row)
-            result[sh.title] = rows
-        cached.close()
-        book.close()
+        try:
+            for sh in book:
+                audit[sh.title] = []
+                positions[sh.title] = {}
+                result[sh.title] = compact_sheet(
+                    sh, cached[sh.title], audit[sh.title], positions[sh.title]
+                )
+        finally:
+            cached.close()
+            book.close()
         return result
     s = data.decode("utf-8-sig")
     if ext == "csv":
@@ -204,7 +233,8 @@ def prepare(d, rows):
             seen.add(t["id"])
             refs.add(t["source"])
         except Exception as e:
-            errors.append(f"Row {i}: {e}")
+            number = x.get("origin", {}).get("row", i) if isinstance(x,dict) else i
+            errors.append(f"Row {number}: {e}")
     return dict(valid=out, errors=errors)
 
 
@@ -238,7 +268,8 @@ def run(a):
         )
     if op == "parse":
         audit = {}
-        return dict(sheets=sheets(a["name"], a["raw"], audit), audit=audit)
+        positions = {}
+        return dict(sheets=sheets(a["name"], a["raw"], audit, positions), audit=audit, positions=positions)
     if op == "prepare":
         return prepare(d, a["rows"])
     if op == "ap":

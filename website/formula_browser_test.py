@@ -11,19 +11,20 @@ print(out)
 buf = BytesIO()
 w = xlsxwriter.Workbook(buf, {"in_memory": True})
 s = w.add_worksheet("Summary")
-s.write_formula("A1", "=Entries!D2", None, 350)
+s.write_formula("A1", "=Entries!F5", None, 350)
 s = w.add_worksheet("Entries")
 s.write_row(
-    0, 0, ["id", "date", "kind", "amount", "source", "condition", "units", "price"]
+    3, 1, ["id", "date", "kind", None, "amount", "source", "condition", "units", "price"]
 )
 for i in range(3):
     s.write_row(
-        i + 1,
-        0,
+        4 + i*2,
+        1,
         [
             "X" + str(i),
             "2026-06-30",
             "cash_sale",
+            None,
             None,
             "SOURCE-" + str(i),
             True,
@@ -31,9 +32,11 @@ for i in range(3):
             50,
         ],
     )
-s.write_formula("D2", "=G2*H2", None, 350)
-s.write_formula("D3", "=1/0", None, "#DIV/0!")
-s.write_formula("D4", "=G4*H4", None, 1234567)
+s.write_formula("F5", "=I5*J5", None, 350)
+s.write_formula("F7", "=1/0", None, "#DIV/0!")
+s.write_formula("F9", "=I9*J9", None, 1234567)
+s.write_blank("XFD1048576",None,w.add_format({"bold":True}))
+s.write("K6","  ")
 w.close()
 path = out / "Formula-Example.xlsx"
 with ZipFile(buf) as z, ZipFile(path, "w") as f:
@@ -65,12 +68,15 @@ with sync_playwright() as p:
     )
     t.dispatch_event("#upload", "drop", {"dataTransfer": data})
     t.select_option("#sheet", "Entries")
+    assert t.locator(".sheetcell").count() == 3*8
+    assert t.locator('[aria-label="amount row 5"]').input_value() == "350"
     shot("formulas")
     assert "Missing saved result" in t.inner_text(
         "dialog"
     ) and "#DIV/0!" in t.inner_text("dialog")
-    t.fill('[aria-label="amount row 4"]', "350")
+    t.fill('[aria-label="amount row 9"]', "350")
     click("Validate records")
+    assert "Row 7: F7" in t.inner_text("dialog")
     print(t.inner_text("dialog")[:180])
     assert "2 balanced entries · 1 excluded" in t.inner_text("dialog")
     click("Confirm educational posting")
@@ -81,7 +87,7 @@ with sync_playwright() as p:
     t.wait_for_selector(".trace")
     shot("trace")
     click("X0")
-    assert "=G2*H2" in t.inner_text("dialog")
+    assert "=I5*J5" in t.inner_text("dialog")
     shot("origin")
     click("Close")
     click("General journal")
@@ -95,7 +101,8 @@ with sync_playwright() as p:
         click("Download Excel")
     dd.value.save_as(out / "Test.xlsx")
     tab = openpyxl.load_workbook(out / "Test.xlsx")["Source trace"]
-    assert tab["F2"].value == "=G2*H2" and tab["F2"].data_type == "s"
+    assert str(tab["D2"].value) == "5" and tab["E2"].value == "F5"
+    assert tab["F2"].value == "=I5*J5" and tab["F2"].data_type == "s"
     print(
         "PASS · saved results, edits, exclusions, source trace, live journal, workbook formula safety"
     )

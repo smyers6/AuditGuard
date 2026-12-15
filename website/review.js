@@ -1,5 +1,5 @@
 async function parseFile(f) {
-  const { sheets, audit } = await call("parse", {
+  const { sheets, audit, positions } = await call("parse", {
     name: f.name,
     raw: await bytes(f),
   });
@@ -11,18 +11,21 @@ async function parseFile(f) {
     select("Worksheet", "sheet", titles) + '<div id="mapping"></div>',
   );
   modal.classList.add("wide");
+  $("#sheet").value = titles.find(name=>sheets[name].length>1) || titles[0];
   function draw() {
     const title = $("#sheet").value,
       [h, ...rows] = sheets[title],
       cells = audit[title] || [],
       errors = cells.filter((c) => c.problem);
+    const location = positions[title] || {};
+    const sourceRow = i => location.rows?.[i+1] ?? i+2;
     let mount = $("#mapping");
     if (!h?.length || h.length > 40 || rows.length > 10000) {
       mount.textContent =
         "Empty or oversized sheet. Select a sheet with up to 40 columns and 10,000 data rows.";
       return;
     }
-    const keys = h.map((x, i) => String(x || "Column " + (i + 1)).trim());
+    const keys = h.map((x, i) => String(x ?? ("Column " + (location.columns?.[i] ?? i+1))).trim());
     const names = keys.map((k, i) =>
       keys.indexOf(k) === i ? k : k + " [" + (i + 1) + "]",
     );
@@ -36,9 +39,9 @@ async function parseFile(f) {
     let page = 0;
     const get = (i, j) =>
       changed.has(i + ":" + j) ? changed.get(i + ":" + j) : rows[i][j];
-    mount.innerHTML = `<div class="row"><p>${rows.length} rows · ${cells.filter((x) => x.formula).length} formulas · ${errors.length} cells to check</p></div>
+    mount.innerHTML = `<div class="row"><p>${rows.length} data rows · ${names.length} columns · ${cells.filter((x) => x.formula).length} formulas · ${errors.length} cells to check</p></div>
    ${cells.length ? `<aside>Using the last results saved by Excel. They can be stale. Recalculate and save in Excel to refresh them. Rows with missing or erroneous mapped results need a replacement. Editing other cells here does not recalculate formulas.</aside><details ${errors.length ? "open" : ""}><summary>Inspect formulas & errors</summary>${grid("Cell|Formula|Saved value|Status", [...errors, ...cells.filter((c) => !c.problem)], (c) => [esc(c.cell), esc(c.formula), esc(c.value ?? "—"), esc(c.problem || "Saved")])}</details>` : ""}
-   <div class="row"><h3>Edit import copy</h3><span id="count"></span></div><div id="sheetgrid"></div><details open><summary>Map transaction fields</summary><div class="mapfields">${map(
+   <div class="row"><h3>Edit import copy</h3><span id="count"></span></div><div id="sheetgrid"></div><details><summary>Map transaction fields</summary><div class="mapfields">${map(
      columns,
      (k) =>
        select(
@@ -57,7 +60,7 @@ async function parseFile(f) {
        const recs = rows.map((row, i) => {
          let t = Object.fromEntries(mapped.map(([k, j]) => [k, get(i, j)]));
          t.batch = f.name + " / " + title;
-         let formulas = (byRow.get(i + 2) || []).map((c) =>
+         let formulas = (byRow.get(sourceRow(i)) || []).map((c) =>
            changed.has(i + ":" + c.column)
              ? { ...c, override: get(i, c.column) }
              : c,
@@ -73,7 +76,8 @@ async function parseFile(f) {
              .map((x) => x.cell + " " + x.problem)
              .join(", ");
          t.origin = {
-           row: i + 2,
+           row: sourceRow(i),
+           columns: location.columns,
            headers: h,
            values: row,
            cells: formulas,
@@ -87,10 +91,19 @@ async function parseFile(f) {
      },
      "primary",
    )}`;
+    const mapping = mount.querySelector(".mapfields").parentElement;
+    const required = ["id", "date", "kind", "source"];
+    function updateMappingCount() {
+      const count = columns.filter(k => $("#col" + k).value).length;
+      mapping.querySelector("summary").textContent = "Column mapping · " + count + " matched";
+    }
+    mapping.onchange = updateMappingCount;
+    updateMappingCount();
+    mapping.open = required.some(k=>!$("#col"+k).value);
     function paint() {
       const start = page * 20;
       $("#count").textContent = rows.length
-        ? `Rows ${start + 2}–${Math.min(rows.length + 1, start + 21)}`
+        ? `Rows ${sourceRow(start)}–${sourceRow(Math.min(rows.length-1,start+19))}`
         : "No data rows";
       $("#sheetgrid").innerHTML =
         table(
@@ -98,11 +111,11 @@ async function parseFile(f) {
           rows.slice(start, start + 20).map((row, index) => {
             let i = start + index;
             return [
-              i + 2,
+              sourceRow(i),
               ...names.map((k, j) => {
-                let cell = (byRow.get(i + 2) || []).find((x) => x.column === j),
+                let cell = (byRow.get(sourceRow(i)) || []).find((x) => x.column === j),
                   v = get(i, j);
-                return `<input class="sheetcell ${cell?.problem ? "bad" : cell ? "formula" : ""}" aria-label="${esc(k)} row ${i + 2}" title="${esc(cell?.formula || k)}" data-cell="${i}:${j}" placeholder="${esc(cell?.problem || "")}" value="${esc(typeof v === "object" && v !== null ? JSON.stringify(v) : v)}">`;
+                return `<input class="sheetcell ${cell?.problem ? "bad" : cell ? "formula" : ""}" aria-label="${esc(k)} row ${sourceRow(i)}" title="${esc(cell?.formula || k)}" data-cell="${i}:${j}" placeholder="${esc(cell?.problem || "")}" value="${esc(typeof v === "object" && v !== null ? JSON.stringify(v) : v)}">`;
               }),
             ];
           }),
@@ -150,7 +163,7 @@ function sourceRecord(t, version) {
      ? `<p>${esc(t.batch)} · Row ${esc(origin.row)}</p>${table(
          "Column|Original value",
          origin.headers.map((k, i) => [
-           esc(k),
+           esc(origin.columns?.[i] ? origin.columns[i]+" · "+(k??"") : k),
            esc(
              typeof origin.values[i] === "object"
                ? JSON.stringify(origin.values[i])
