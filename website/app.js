@@ -84,6 +84,10 @@ function tell(t) {
 async function safe(fn) {
   if (busy) return;
   busy = true;
+  const processing = setTimeout(() => {
+    document.body.classList.add("processing");
+    modal.classList.add("processing");
+  }, 400);
   document.body.classList.add("busy");
   try {
     await fn();
@@ -91,6 +95,9 @@ async function safe(fn) {
     console.error(e.message);
     tell(e.message);
   } finally {
+    clearTimeout(processing);
+    document.body.classList.remove("processing");
+    modal.classList.remove("processing");
     busy = false;
     document.body.classList.remove("busy");
   }
@@ -100,9 +107,11 @@ document.onclick = (e) => {
   if (b) safe(handlers[b.dataset.a]);
 };
 function pop(title, body) {
+  modal.classList.remove("wide");
   modal.innerHTML = `<div class="row"><h2>${esc(title)}</h2>${btn("Close", () => modal.close(), "link")}</div>${body}<div role="alert" id="err"></div>`;
   if (!modal.open) modal.showModal();
   modal.scrollTop = 0;
+  journalTotals();
 }
 function download(name, data) {
   let a = document.createElement("a");
@@ -235,12 +244,6 @@ function header() {
     ">AuditGuard<",
     ">" + brand + "<",
   )}<div class="actions">${book ? `<select id="switcher" aria-label="Company">${map(books, (b, i) => (b.archived ? "" : `<option value="${i}" ${book === b ? "selected" : ""}>${esc(b.name)}</option>`))}</select>` : ""}${btn("Engagements", library, "link")}${btn(saved ? "Saved locally" : "Temporary session", privacy, "link")}</div></header>`;
-}
-function home() {
-  return `<main class="home"><div class="hero"><div><small>ACCOUNTING & AUDIT WORKSPACE</small><h1>Every transaction.<br>Every adjustment.<br><em>Every financial statement.</em></h1><p>Enter fictional transactions, check the journal and trace corrections through to your financial statements.</p><div class="actions">${btn("Create an engagement", () => create(), "primary")}${btn("Explore a sample", samples)}</div></div>
- <div class="preview"><small>01 / MANUFACTURING &nbsp; · &nbsp; FY 2026</small><h2>General journal</h2>${lines(meta.preview)}<div class="row"><span>Source · C01-01 / C01-02</span>${btn("Start walkthrough →", () => sample(0, true), "link")}</div></div></div>
- <div class="drop" id="landingDrop"><div><h3>Import accounting records</h3>Drop a fictional CSV, XLSX or JSON file here. Choose the reporting period before posting.</div>${pick("Choose file", (f) => create(f))}</div>
- <footer>${btn("Methodology", method, "link")} ${btn("Privacy & limitations", privacy, "link")} ${btn("Restore backup", restore, "link")} <a href="https://github.com/smyers6/AuditGuard/tree/website/accounting-workspace" target="_blank" rel="noopener">Source & documentation ↗</a></footer><p>Educational use only · USD · Human review required</p></main>`;
 }
 function library() {
   pop(
@@ -604,67 +607,9 @@ function template() {
 function imports() {
   pop(
     "Import accounting records",
-    `<div class="drop" id="upload">Drop CSV, XLSX or JSON · 4 MB max ${pick("Choose file", parseFile)}</div><p>Use fictional USD records. One row per event. Use account names for debit and credit, or leave both blank to generate a journal. Set condition to true only when supported.</p>${btn("Download template", () => download("transactions.csv", template()))}<h3>Bulk entry</h3><textarea id="bulk" placeholder="${esc(template())}">${columns.slice(0, 7).join(",") + "\n"}</textarea>${btn("Map pasted CSV", () => parseFile(new File([val("bulk")], "bulk.csv")), "primary")}`,
+    `<div class="drop" id="upload">Drop CSV, XLSX or JSON · 4 MB max ${pick("Choose file", parseFile)}</div><p>Saved Excel results are read locally. Formulas are never executed. Use fictional USD records. One row per event. Use account names for debit and credit, or leave both blank to generate a journal. Set condition to true only when supported.</p>${btn("Download template", () => download("transactions.csv", template()))}<h3>Bulk entry</h3><textarea id="bulk" placeholder="${esc(template())}">${columns.slice(0, 7).join(",") + "\n"}</textarea>${btn("Map pasted CSV", () => parseFile(new File([val("bulk")], "bulk.csv")), "primary")}`,
   );
   drop("upload", parseFile);
-}
-async function parseFile(f) {
-  let sheets = await call("parse", { name: f.name, raw: await bytes(f) }),
-    names = Object.keys(sheets);
-  if (!names.length) throw Error("No worksheets");
-  pop(
-    "Map columns",
-    select("Worksheet", "sheet", names) + '<div id="mapping"></div>',
-  );
-  function draw() {
-    let [h, ...rows] = sheets[val("sheet")];
-    if (
-      !h?.length ||
-      h.length > 40 ||
-      h.some((x) => !String(x ?? "").trim()) ||
-      new Set(h.map(String)).size !== h.length ||
-      rows.length > 10000
-    ) {
-      $("#mapping").textContent =
-        "Use unique, nonempty headers, up to 40 columns and 10,000 records.";
-      return;
-    }
-    let names = h.map(String);
-    $("#mapping").innerHTML =
-      `<p>${rows.length} rows · First three shown</p>${table(
-        names.map((x) => x.replaceAll("|", " ")).join("|"),
-        rows
-          .slice(0, 3)
-          .map((row) =>
-            row.map((x) => esc(typeof x === "object" ? JSON.stringify(x) : x)),
-          ),
-      )}<div class="pair">${map(columns, (k) =>
-        select(
-          label(k),
-          "col" + k,
-          ["", ...names],
-          names.find((x) => x.toLowerCase() === k),
-        ),
-      )}</div>${btn(
-        "Validate records",
-        async () => {
-          let recs = rows.map((row) =>
-            Object.fromEntries(
-              columns.map((k) => [k, row[names.indexOf(val("col" + k))]]),
-            ),
-          );
-          if (recs.some((t) => !t.id || !t.date || !t.kind || !t.source))
-            tell(
-              "Missing references, dates, types or sources will be excluded",
-            );
-          for (let t of recs) t.batch = f.name + " / " + val("sheet");
-          await validate(recs);
-        },
-        "primary",
-      )}`;
-  }
-  $("#sheet").onchange = draw;
-  draw();
 }
 function inspect(i) {
   let f = r.findings[i],
@@ -672,7 +617,7 @@ function inspect(i) {
     note = v.notes[t.id];
   pop(
     t.id + " · " + label(t.kind),
-    `<p>${esc(t.date)} · ${esc(t.source)} · ${esc(t.description)} ${esc(t.batch)}</p><b>${esc(f.status)}</b><p>${esc(f.finding)} ${esc(f.reason)}</p><h3>Recorded</h3>${lines(t.recorded)}
+    `<p>${esc(t.date)} · ${esc(t.source)} · ${esc(t.description)} ${esc(t.batch)}</p>${sourceRecord(t, v)}<b>${esc(f.status)}</b><p>${esc(f.finding)} ${esc(f.reason)}</p><h3>Recorded</h3>${lines(t.recorded)}
  ${f.expected ? "<h3>Expected</h3>" + lines(f.expected) : ""}
  ${
    f.adjustment?.length
@@ -801,13 +746,29 @@ const income = [
     "equity_including_recorded_income",
     "accounting_equation_difference",
   ];
-function statements(a, b) {
+function statements(a, b, proposal = false) {
   let part = (ks) =>
     table(
       b ? "Measure|#Baseline|#Selected|#Change" : "Measure|#USD",
       ks.map((k) => [
         label(k),
-        ...(b ? [num(b[k]), num(a[k]), num(delta(a[k], b[k]))] : [num(a[k])]),
+        ...(b
+          ? [
+              figure(k, b[k], proposal ? v : book.versions[compare]),
+              figure(k, a[k], v, proposal),
+              btn(
+                fmt(delta(a[k], b[k])),
+                () =>
+                  pop(
+                    label(k) + " · Change",
+                    btn("Trace baseline", () =>
+                      trace(k, proposal ? v : book.versions[compare]),
+                    ) + btn("Trace selected", () => trace(k, v, proposal)),
+                  ),
+                "figure",
+              ),
+            ]
+          : [figure(k, a[k], v)]),
       ]),
     );
   return (
@@ -936,9 +897,9 @@ function view() {
       return (
         btn("Manual journal entry", () => manual(true)) +
         grid(
-          "Reference|Date|Account|#Debit|#Credit",
-          tx.flatMap((t) =>
-            t.recorded.map((l) => ({ ...l, id: t.id, date: t.date })),
+          "Reference|Date|Account|#Debit|#Credit|Revision",
+          tx.flatMap((t, index) =>
+            t.recorded.map((l) => ({ ...l, id: t.id, date: t.date, index })),
           ),
           (l) => [
             ref(l.id),
@@ -946,6 +907,7 @@ function view() {
             esc(l.account),
             num(l.debit || 0),
             num(l.credit || 0),
+            btn("Edit lines", () => editJournal(l.index), "link"),
           ],
         )
       );
@@ -997,7 +959,7 @@ function view() {
         ],
       )}<h3>Confirmed in this simulation</h3>${map(v.history, (h) => "<p>" + esc(h.id) + " · " + esc(h.source) + "</p>" + lines(h.lines)) || "None"}`;
     case "Statements":
-      return `<p>Selected records · Recorded tax only · ${r.unresolved_count} unresolved</p>${btn(
+      return `<p>Select a figure to trace its source · Recorded tax only · ${r.unresolved_count} unresolved</p>${btn(
         "Reconcile reported amount",
         () =>
           pop(
@@ -1013,7 +975,7 @@ function view() {
                 );
               }),
           ),
-      )} ${btn("Preview all proposals", () => pop("Illustration only · includes rejected proposals", statements(r.after, r.before)))}${statements(r.before)}<details><summary>Cash flow & retained earnings · all proposed changes included</summary>${raw(r.cash_flow)}${raw(r.retained_earnings_illustration)}</details>`;
+      )} ${btn("Preview all proposals", () => pop("Illustration only · includes rejected proposals", statements(r.after, r.before, true)))}${statements(r.before)}<details><summary>Cash flow & retained earnings · all proposed changes included</summary>${raw(r.cash_flow)}${raw(r.retained_earnings_illustration)}</details>`;
     case "Compare":
       return compareView();
     case "Controls & risk":
@@ -1149,6 +1111,13 @@ matchMedia("(max-width:560px)").onchange = () => {
   if (book && !modal.open) render();
 };
 function render() {
+  const leaving = !!book && document.body.classList.contains("landing");
+  storyContext?.revert();
+  storyContext = null;
+  storyTrigger = null;
+  document.body.classList.toggle("landing", !book);
+  if (leaving || !book) window.scrollTo(0, 0);
+
   modal.close();
   handlers = [];
   root.innerHTML =
@@ -1196,7 +1165,10 @@ function render() {
         });
     drop("empty", parseFile);
     $(".selected")?.scrollIntoView({ block: "nearest", inline: "nearest" });
-  } else drop("landingDrop", (f) => create(f));
+  } else {
+    storytelling();
+    drop("landingDrop", (f) => create(f));
+  }
 }
 async function init() {
   const result = call("init");
@@ -1217,4 +1189,17 @@ async function init() {
   render();
   if (books.length) library();
 }
+document.addEventListener("dragover", (e) => {
+  if (e.dataTransfer.types.includes("Files")) e.preventDefault();
+});
+document.addEventListener("drop", (e) => {
+  if (e.defaultPrevented || !e.dataTransfer.files.length) return;
+  e.preventDefault();
+  if (!modal.open)
+    safe(() =>
+      book
+        ? parseFile(e.dataTransfer.files[0])
+        : create(e.dataTransfer.files[0]),
+    );
+});
 init().catch((e) => (root.textContent = "Unable to start · " + e.message));

@@ -1,4 +1,4 @@
-"""Build offline app from repository root after npm install pyodide@0.27.7."""
+"""Build offline app from repository root after npm ci."""
 
 from pathlib import Path
 from zipfile import ZipFile, ZIP_DEFLATED
@@ -55,11 +55,20 @@ worker = (
     + "\n"
     + (p / "worker.js").read_text().replace("ARCHIVE", b64(buf.getvalue()))
 )
+scripts = [
+    Path("node_modules/gsap/dist/gsap.min.js"),
+    Path("node_modules/gsap/dist/ScrollTrigger.min.js"),
+    p / "review.js",
+    p / "story.js",
+    p / "app.js",
+]
 html = (
     (p / "index.html")
     .read_text()
-    .replace("/*CSS*/", (p / "style.css").read_text())
-    .replace("/*JS*/", (p / "app.js").read_text())
+    .replace(
+        "/*CSS*/", (p / "style.css").read_text() + (p / "editorial.css").read_text()
+    )
+    .replace("/*JS*/", "\n;\n".join(f.read_text() for f in scripts))
     .replace("WORKER_DATA", b64(worker.encode()))
 )
 Path("AuditGuard.html").write_text(html)

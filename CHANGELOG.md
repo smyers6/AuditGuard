@@ -19,3 +19,7 @@
 ## Website branch preview
 
 Added a standalone browser build with versioned engagements, imports, local Python accounting, invoice testing, comparison worksheets, Excel output and 2025 TaxGuard handoff. Includes browser tests and Figma Make lifecycle configuration.
+
+## Formula review and source tracing
+
+Added cached XLSX result handling, per-cell diagnostics and overrides, statement drill-downs, journal revision history, live totals, the Source trace export and a GSAP document story based on the manufacturing fixture.

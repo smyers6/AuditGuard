@@ -75,8 +75,25 @@ class BrowserBridge(unittest.TestCase):
 
         self.assertEqual(len(parse()), 2)
         w.active.append(["=1+2"])
-        with self.assertRaises(ValueError):
-            parse()
+        self.assertIsNone(parse()["Sheet"][1][0])
+        b = BytesIO()
+        w.save(b)
+        result = run(dict(op="parse", name="a.xlsx", raw=encode(b.getvalue())))
+        self.assertEqual(result["audit"]["Sheet"][0]["problem"], "Missing saved result")
+        self.assertEqual(result["audit"]["Sheet"][0]["formula"], "=1+2")
+
+    def test_traces(self):
+        for d in run(dict(op="init"))["samples"]:
+            for proposed in (False, True):
+                for key in (
+                    "cash",
+                    "assets",
+                    "gross_profit",
+                    "pretax_income",
+                    "equity_including_recorded_income",
+                    "accounting_equation_difference",
+                ):
+                    run(dict(op="trace", doc=d, proposed=proposed, measure=key))
 
     def test_oversize(self):
         with self.assertRaises(ValueError):

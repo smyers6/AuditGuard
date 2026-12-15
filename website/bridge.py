@@ -28,7 +28,9 @@ def check(ok, msg):
         raise ValueError(msg)
 
 
-def sheets(name, raw):
+def sheets(name, raw, audit=None):
+    if audit is None:
+        audit = {}
     data = b64decode(raw)
     check(len(data) <= 4000000, "4 MB maximum")
     ext = name.lower().split(".")[-1]
@@ -41,7 +43,18 @@ def sheets(name, raw):
             )
             for k in z.namelist():
                 check(
-                    "vba" not in k.lower()
+                    not any(
+                        token in k.lower()
+                        for token in (
+                            "vba",
+                            "activex",
+                            "macrosheets",
+                            "embeddings/",
+                            "connections.xml",
+                            "querytables/",
+                            "externallinks/",
+                        )
+                    )
                     and "externalLinks" not in k
                     and ".." not in k
                     and not k.endswith(".bin"),
@@ -51,35 +64,64 @@ def sheets(name, raw):
                 check(
                     b"<!doctype" not in s
                     and b"<!entity" not in s
-                    and b'targetmode="external"' not in s,
+                    and b"macroenabled" not in s
+                    and b"oleobject" not in s
+                    and b"externallink" not in s,
                     "External references or entities blocked",
                 )
+                if k.lower().endswith(".rels"):
+                    from xml.etree.ElementTree import fromstring
+
+                    for rel in fromstring(z.read(k)):
+                        check(
+                            rel.get("TargetMode", "").lower() != "external",
+                            "External references blocked",
+                        )
+        cached = openpyxl.load_workbook(
+            BytesIO(data), read_only=True, data_only=True, keep_links=False
+        )
         book = openpyxl.load_workbook(BytesIO(data), read_only=True, keep_links=False)
         result = {}
         for sh in book:
-            check(
-                (sh.max_row or 0) <= 10001 and (sh.max_column or 0) <= 40,
-                "Sheet exceeds 10,000 records or 40 columns",
-            )
+            cells = audit[sh.title] = []
+            if (sh.max_row or 0) > 10001 or (sh.max_column or 0) > 40:
+                result[sh.title] = []
+                continue
             rows = []
-            for row in sh:
-                check(len(rows) < 10001 and len(row) <= 40, "Sheet too large")
-                check(
-                    all(c.data_type != "f" for c in row),
-                    "Remove formulas before importing",
-                )
-                rows.append(
-                    [
-                        (
-                            c.value.date().isoformat()
-                            if hasattr(c.value, "date")
-                            else c.value
+            for ri, (original, values) in enumerate(zip(sh, cached[sh.title]), 1):
+                if ri > 10001 or len(original) > 40:
+                    rows = []
+                    break
+                row = []
+                for ci, (cell, saved) in enumerate(zip(original, values)):
+                    val = saved.value
+                    formula = cell.data_type == "f"
+                    if formula or saved.data_type == "e":
+                        expression = (
+                            getattr(cell.value, "text", cell.value) if formula else ""
                         )
-                        for c in row
-                    ]
-                )
-            if rows:
-                result[sh.title] = rows
+                        problem = (
+                            str(val)
+                            if saved.data_type == "e"
+                            else ("Missing saved result" if val is None else "")
+                        )
+                        cells.append(
+                            dict(
+                                cell=cell.coordinate,
+                                row=ri,
+                                column=ci,
+                                formula=str(expression),
+                                value=val,
+                                problem=problem,
+                            )
+                        )
+                        if problem:
+                            val = None
+                    row.append(val.date().isoformat() if hasattr(val, "date") else val)
+                rows.append(row)
+            result[sh.title] = rows
+        cached.close()
+        book.close()
         return result
     s = data.decode("utf-8-sig")
     if ext == "csv":
@@ -105,6 +147,7 @@ def prepare(d, rows):
     check(0 < len(rows) <= 10000, "Supply 1–10,000 rows")
     for i, x in enumerate(rows, 2):
         try:
+            check(not x.get("source_error"), x.get("source_error", "Invalid source"))
             t = {k: v for k, v in x.items() if v not in ("", None)}
             for k in ("id", "kind", "date", "source"):
                 check(
@@ -172,7 +215,18 @@ def run(a):
         samples = [
             read(f) for f in sorted(Path("data/financial/companies").glob("*.json"))
         ] + [read("auditguard-source.json")]
+        original = company_review(samples[0])
+        corrected = deepcopy(samples[0])
+        corrected["transactions"][2]["recorded"] = original["findings"][2]["expected"]
         return dict(
+            story=dict(
+                before=original["before"],
+                after=company_review(corrected)["before"],
+                tb=original["unadjusted_tb"],
+                finding=original["findings"][2],
+                opening=original["opening"],
+                ledger=original["ledger"],
+            ),
             samples=samples,
             coa=COA,
             kinds=KINDS,
@@ -183,7 +237,8 @@ def run(a):
             preview=company_review(samples[0])["ledger"][:4],
         )
     if op == "parse":
-        return sheets(a["name"], a["raw"])
+        audit = {}
+        return dict(sheets=sheets(a["name"], a["raw"], audit), audit=audit)
     if op == "prepare":
         return prepare(d, a["rows"])
     if op == "ap":
@@ -208,6 +263,42 @@ def run(a):
             }
         )
     r = company_review(d)
+    if op == "trace":
+        measure = a["measure"]
+        proposed = a.get("proposed", False)
+        coa = r["chart_of_accounts"]
+        balances = r["adjusted_tb" if proposed else "unadjusted_tb"]
+        sources = []
+        for item in balances:
+            account = item["account"]
+            weight = effects({account: Decimal(1)}, coa)[measure]
+            if not weight:
+                continue
+            postings = [
+                dict(l, index=i)
+                for i, t in enumerate(d["transactions"])
+                for l in t["recorded"]
+                if l["account"] == account
+            ]
+            if proposed:
+                postings += [
+                    dict(l, index=i, proposal=True)
+                    for i, f in enumerate(r["findings"])
+                    for l in f["adjustment"] or []
+                    if l["account"] == account
+                ]
+            sources.append(
+                dict(
+                    account=account,
+                    amount=weight * item["signed_balance"],
+                    weight=weight,
+                    opening=d["opening_balances"].get(account, 0),
+                    postings=postings,
+                )
+            )
+        amount = r["after" if proposed else "before"][measure]
+        check(sum(x["amount"] for x in sources) == amount, "Trace does not reconcile")
+        return dict(amount=amount, accounts=sources)
     if op == "xlsx":
         with TemporaryDirectory() as folder:
             write(folder, r, read("config/gaap_register.json"))
@@ -262,6 +353,37 @@ def run(a):
                     for x in a.get("ap", [])
                 ],
                 {4: 65},
+            )
+            write_sheet(
+                wb,
+                "Source trace",
+                [
+                    "Reference",
+                    "Source",
+                    "File and sheet",
+                    "Row",
+                    "Cell",
+                    "Formula (text)",
+                    "Saved value",
+                    "Problem",
+                    "Override",
+                ],
+                [
+                    [
+                        t["id"],
+                        t["source"],
+                        t.get("batch", "Manual or fixture"),
+                        t.get("origin", {}).get("row", ""),
+                        c.get("cell", ""),
+                        c.get("formula", ""),
+                        str(c.get("value", "")),
+                        c.get("problem", ""),
+                        str(c.get("override", "")),
+                    ]
+                    for t in d["transactions"]
+                    for c in (t.get("origin", {}).get("cells") or [{}])
+                ],
+                {3: 40, 6: 48},
             )
             stream = BytesIO()
             wb.save(stream)

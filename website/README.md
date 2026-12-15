@@ -16,7 +16,11 @@ python -m taxguard.integration_demo --report review.json --confirmation confirma
 
 ## Import contract
 
-Use Import records to download the period-specific CSV template. XLSX can contain multiple worksheets. Choose one at a time. JSON accepts an array of transaction objects or a transactions property. Required columns are id, date (ISO), kind and source. Use a positive amount with at most two decimals for simple models. Set condition to true only with support for the displayed condition. For a recorded difference, provide debit and credit account names. For a compound journal use a recorded array of account, debit and credit objects. Special models need a facts object matching financial/engine.py. Nested cells in CSV and XLSX use JSON text. Use a unique id and source. Keep original source files separately. A workbook with formulas or active content can be rejected as a whole.
+Use Import records to download the period-specific CSV template. XLSX can contain multiple worksheets. Choose one at a time. JSON accepts an array of transaction objects or a transactions property. Required columns are id, date (ISO), kind and source. Use a positive amount with at most two decimals for simple models. Set condition to true only with support for the displayed condition. For a recorded difference, provide debit and credit account names. For a compound journal use a recorded array of account, debit and credit objects. Special models need a facts object matching financial/engine.py. Nested cells in CSV and XLSX use JSON text. Use a unique id and source. Keep original source files separately. XLSX formulas are read as text alongside Excel’s last saved values. Recalculate and save in Excel before importing. Cached results can be outdated. A missing result or an Excel error in a mapped data cell excludes that row until you enter a replacement in the import copy. Overrides do not recalculate dependent formulas. Inspect formulas before validating. Active content, macro-enabled workbooks and external relationships are blocked. The Source trace workpaper writes formulas as literal text.
+
+Click an income statement or balance sheet amount for the account contributions, then select a journal reference for the original source. A source row, formula, evidence reference or manually attached document is shown when available. The full workbook is not retained. General journal → Edit lines saves revised entries to a new version and records the reason. Adjusted lines must be revised from their parent.
+
+The landing page follows C01-03 in the fictional manufacturing case. Its preview uses the real engine with only the equipment correction applied. Desktop scrolling or the five stage selectors change the document. Mobile, compact screens and reduced-motion mode support direct stage selection. No preview changes post to an engagement.
 
 ## Build and deployment
 
@@ -37,7 +41,7 @@ The JS interface keeps independent version snapshots and optional IndexedDB stor
 
 Use synthetic data only. Temporary sessions are the default. Saved data is unencrypted and shared inside the same browser profile and origin. Browser storage limits and file origin behavior vary. Download a backup before clearing storage. Restore accepts trusted backups only and requires rerunning AP checks. Attachments are opaque, not scanned or authenticated. There is no live collaboration or cross-device synchronization. There has been no independent security or accessibility audit.
 
-The common chart has simple industry extensions. Fiscal and reporting boundaries share one date range. Opening lines use the editor. Bulk editing uses pasted CSV. Reconciliation compares individual reported measures. The sampling utility is systematic and nonstatistical. Cash-flow and retained earnings illustrations include all remaining proposals. Notes are free text. Evidence does not undergo OCR or document interpretation. There is no full ERP mapping, standalone PDF reporting, arbitrary journal spreadsheet normalization, full accounting-standard coverage or audit opinion. The 2025 TaxGuard adapter requires separate human evidence and can reject unsupported mappings. No real payments, filings or tax advice.
+The common chart has simple industry extensions. Fiscal and reporting boundaries share one date range. Opening lines use the editor. Bulk editing supports an editable import grid and pasted CSV. Reconciliation compares individual reported measures. The sampling utility is systematic and nonstatistical. Cash-flow and retained earnings illustrations include all remaining proposals. Notes are free text. Evidence does not undergo OCR or document interpretation. There is no full ERP mapping, standalone PDF reporting, arbitrary journal spreadsheet normalization, full accounting-standard coverage or audit opinion. The 2025 TaxGuard adapter requires separate human evidence and can reject unsupported mappings. No real payments, filings or tax advice.
 
 ## Verification
 
@@ -47,15 +51,17 @@ python -m unittest website.test_bridge
 python -m pip install playwright
 python -m playwright install chromium
 python website/browser_test.py
+python -m pip install xlsxwriter
+python website/formula_browser_test.py
 ```
 
-A CHROME_PATH override can point at local Chromium. Browser tests write only to a temporary directory. The original regression suite ran before and after integration with 206 passing tests each time. Eight additional bridge tests passed. They cover malformed and oversized inputs, duplicate references, dates, currency, balance, formulas, correction eligibility and sample reconciliation. Local Chromium exercised a two-sheet XLSX import, duplicate exclusion, manual entry, persistence and deletion, AP checks, 12 versions, a second isolated context, adjustment comparison, Excel download and TaxGuard exports. The exported JSON pair passed TaxGuard commit 340a865 for the supplied 2025 fixture. The local workbook reopened with 32 worksheets. Mobile and tablet widths checked were 390, 768, 1024 and 1280 pixels alongside 1440 desktop. These checks do not cover all controls, all browsers, live publication or Agent Skill evaluations.
+A CHROME_PATH override can point at local Chromium. Browser tests write only to a temporary directory. The original regression suite ran before and after integration with 206 passing tests each time. Nine additional bridge tests passed, including reconciliation across statement measures. They cover malformed and oversized inputs, duplicate references, dates, currency, balance, formulas, correction eligibility and sample reconciliation. Local Chromium exercised a two-sheet XLSX import, duplicate exclusion, manual entry, persistence and deletion, AP checks, 12 versions, a second isolated context, adjustment comparison, Excel download and TaxGuard exports. The exported JSON pair passed TaxGuard commit 340a865 for the supplied 2025 fixture. The updated workbook includes an additional Source trace worksheet. Mobile and tablet widths checked were 390, 768, 1024 and 1280 pixels alongside 1440 desktop. These checks do not cover all controls, all browsers, live publication or Agent Skill evaluations.
 
 One native Python run using repeated fictional credit sales with distinct sources took 0.018, 0.154, 0.801 and 2.580 seconds at 100, 1,000, 5,000 and 10,000 records. These are single engine runs, not browser or file processing guarantees. Browser imports are capped at 4 MB, 10,000 rows and 40 columns. Larger copies and exports can use considerable memory. Pagination shows 50 rows at a time.
 
 ## Design review
 
-The editable Figma file contains 13 foundation components plus 17 desktop and 17 mobile frames. It is a prototype. The running HTML is the functional reference.
+The editable Figma file contains 16 foundation components plus 18 desktop and 18 mobile frames. It is a prototype. The running HTML is the functional reference.
 
 - Taste Skill 952435f supplied fintech palette options. Teal on paper fit the brief. Copy lint targeted the template. Visual checks used actual Chromium captures.
 - Impeccable 98f0b42 supplied design guidance. The 4.13.8 detector scanned source with regex checks only. Visual review prompted explicit debit and credit labels, visible focus and mobile improvements.
@@ -66,3 +72,7 @@ The editable Figma file contains 13 foundation components plus 17 desktop and 17
 ## Attribution
 
 AuditGuard uses the repository MIT license. The 2025 case and confirmation are from TaxGuard (see TaxGuard-LICENSE). The offline build bundles Pyodide 0.27.7 (MPL 2.0, https://github.com/pyodide/pyodide/tree/0.27.7), CPython (PSF), openpyxl (MIT) and et_xmlfile (MIT). No design tool source is shipped in this application.
+
+## Editorial frontend
+
+GSAP 3.13 and ScrollTrigger are packaged from npm for offline use. See https://gsap.com/standard-license/. No server rendering, frontend framework or external UI service is required. The Python worker supplies the accounting figures. The current interface builds with npm ci and npm run build as above.
