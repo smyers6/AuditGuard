@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "synthetic": true,
+  "confirmed": true,
+  "accepted_adjustment_ids": [
+    "AJE-C03-01",
+    "AJE-C03-03"
+  ],
+  "entity_id": "FIC-AG-01",
+  "tax_scope_reviewed": true,
+  "payments_documented": true,
+  "estimated_payments": "1000",
+  "special_issues": [],
+  "tax_account_mapping": {
+    "Revenue": {
+      "category": "income",
+      "tax_treatment_verified": true,
+      "evidence": "SYNTHETIC revenue timing independently stipulated for exercise; not inferred from book accounting"
+    },
+    "Operating expense": {
+      "category": "rent",
+      "tax_treatment_verified": true,
+      "evidence": "SYNTHETIC rent expense stipulated current deductible for exercise"
+    }
+  }
+}

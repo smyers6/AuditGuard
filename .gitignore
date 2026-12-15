@@ -18,3 +18,8 @@ secrets.json
 
 private/
 *.log
+
+AuditGuard.html
+node_modules/
+dist/
+.webdeps/

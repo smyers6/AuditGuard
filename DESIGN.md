@@ -1,0 +1,1 @@
+An open ledger on warm paper. Deep pine #104C42, ink #182E2A, muted #536762, paper #F6F6F0, white sheets. Four-pixel rhythm. Serif display, plain sans controls, tabular amounts, monospace references. Slim rail, file tabs, filtered worksheets, native dialogs, horizontal table scrolling. Keep the active company and version visible. Always label exceptions and proposals in words.

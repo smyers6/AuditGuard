@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+PYTHONPATH=.webdeps npm run build
+exec python3 -m http.server "$PORT" --bind "${FIGMA_DEV_SERVER_HOST:-0.0.0.0}" --directory dist

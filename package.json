@@ -1,0 +1,11 @@
+{
+  "name": "auditguard-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "python3 website/build.py && mkdir -p dist && cp AuditGuard.html dist/index.html"
+  },
+  "dependencies": {
+    "pyodide": "0.27.7"
+  }
+}

@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+set -euo pipefail
+PYTHONPATH=.webdeps npm run build
+test -s dist/index.html
+figma make deploy --build-dir dist
