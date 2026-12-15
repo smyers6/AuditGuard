@@ -27,6 +27,10 @@ def shot(name):
 
 
 def click(s):
+    if t.locator("#jumpPage").is_visible() and s in t.evaluate("nav") and not t.locator("dialog[open]").count():
+        t.select_option("#jumpPage",s)
+        t.wait_for_timeout(300)
+        return
     t.get_by_role("button", name=s, exact=True).first.click()
     t.wait_for_timeout(300)
 

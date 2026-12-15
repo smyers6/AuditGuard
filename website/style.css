@@ -3,15 +3,15 @@
 }
 body {
   margin: 0;
-  background: #f6f6f0;
-  color: #182e2a;
+  background: hsl(40 25.0% 95.3%);
+  color: hsl(168 31.4% 13.7%);
   font:
     15px/1.5 Arial,
     sans-serif;
   font-variant-numeric: tabular-nums;
-  --pine: #104c42;
-  --line: #d6ded8;
-  --mute: #536762;
+  --pine: hsl(168 65.2% 18.0%);
+  --line: hsl(168 10.8% 85.5%);
+  --mute: hsl(168 10.8% 36.5%);
 }
 button,
 input,
@@ -21,7 +21,7 @@ select,
   font: inherit;
   color: inherit;
   background: white;
-  border: 1px solid #bccbc4;
+  border: 1px solid hsl(168 12.6% 76.7%);
   border-radius: 5px;
   padding: 9px 13px;
   min-height: 42px;
@@ -36,7 +36,7 @@ button,
 }
 button:hover,
 .file:hover {
-  background: #e3efea;
+  background: hsl(168 27.3% 91.4%);
 }
 .primary {
   color: white;
@@ -44,7 +44,7 @@ button:hover,
   border-color: var(--pine);
 }
 .primary:hover {
-  background: #20685b;
+  background: hsl(168 52.9% 26.7%);
 }
 .link,
 .brandbutton {
@@ -55,7 +55,7 @@ button:hover,
 }
 :focus-visible,
 .file:focus-within {
-  outline: 3px solid #b57826;
+  outline: 3px solid hsl(25 65.3% 42.9%);
   outline-offset: 2px;
 }
 header,
@@ -103,7 +103,7 @@ header {
   grid-template-columns: 1.2fr 1fr;
   gap: 6%;
   align-items: center;
-  padding: 9vh 0 8vh;
+  padding: 9svh 0 8svh;
 }
 h1,
 h2,
@@ -153,7 +153,7 @@ small {
   border: 1px solid var(--line);
   border-top: 5px solid var(--pine);
   padding: 28px;
-  box-shadow: 8px 8px #e2e7df;
+  box-shadow: 8px 8px hsl(168 14.3% 89.0%);
 }
 .preview h2 {
   font-size: 28px;
@@ -166,13 +166,13 @@ small {
 }
 .drop {
   padding: 28px;
-  border: 1px dashed #7e988b;
-  background: #eef3ec;
+  border: 1px dashed hsl(168 11.2% 54.5%);
+  background: hsl(168 22.6% 93.9%);
   gap: 20px;
 }
 .drop h3 {
   margin: 0 0 4px;
-  color: #182e2a;
+  color: hsl(168 31.4% 13.7%);
 }
 .file {
   position: relative;
@@ -200,11 +200,11 @@ a {
 .workspace {
   display: grid;
   grid-template-columns: 212px minmax(0, 1fr);
-  min-height: calc(100vh - 70px);
+  min-height: calc(100svh - 70px);
 }
 nav {
   border-right: 1px solid var(--line);
-  background: #edf0e9;
+  background: hsl(168 18.9% 92.7%);
   padding: 8px 12px 28px;
 }
 nav small {
@@ -221,8 +221,8 @@ nav button {
   padding: 7px 12px;
 }
 nav button.active {
-  background: #d2e3da;
-  color: #0b4639;
+  background: hsl(168 23.3% 85.7%);
+  color: hsl(168 72.8% 15.9%);
   font-weight: bold;
 }
 .workspace main {
@@ -232,7 +232,7 @@ nav button.active {
 .tabs {
   overflow: auto;
   flex-wrap: nowrap;
-  border-bottom: 1px solid #bccbc4;
+  border-bottom: 1px solid hsl(168 12.6% 76.7%);
   margin: 16px 0 32px;
   gap: 0;
 }
@@ -265,12 +265,12 @@ nav button.active {
 .strip strong {
   display: block;
   font-size: 22px;
-  color: #182e2a;
+  color: hsl(168 31.4% 13.7%);
   font-weight: 500;
 }
 .scroll {
   overflow: auto;
-  max-height: 65vh;
+  max-height: 65svh;
   border: 1px solid var(--line);
   margin: 12px 0 16px;
   background: white;
@@ -284,12 +284,12 @@ table {
 th,
 td {
   padding: 12px 16px;
-  border-bottom: 1px solid #e4e9e5;
+  border-bottom: 1px solid hsl(168 10.2% 90.4%);
   white-space: nowrap;
 }
 th {
-  background: #edf1ec;
-  color: #425951;
+  background: hsl(168 15.2% 93.5%);
+  color: hsl(168 14.8% 30.4%);
   font-size: 13px;
   position: sticky;
   top: 0;
@@ -302,7 +302,7 @@ td:first-child .link {
   text-underline-offset: 3px;
 }
 tbody tr:hover {
-  background: #f1f7f2;
+  background: hsl(168 27.3% 95.7%);
 }
 .right,
 .num {
@@ -313,10 +313,10 @@ tbody tr:hover {
 }
 .warn,
 #err {
-  color: #864605;
+  color: hsl(25 92.8% 27.3%);
 }
 .ok {
-  color: #146149;
+  color: hsl(168 65.8% 22.9%);
 }
 section {
   margin: 16px 0;
@@ -324,13 +324,13 @@ section {
 dialog {
   padding: 28px;
   width: min(720px, 96vw);
-  max-height: 90dvh;
+  max-height: 90svh;
   color: inherit;
   border: 1px solid var(--line);
   border-radius: 8px;
 }
 dialog::backdrop {
-  background: #102b265c;
+  background: hsl(168 45.8% 11.6% / 0.361);
 }
 dialog h2 {
   font-size: 30px;
@@ -368,7 +368,7 @@ pre {
 }
 pre,
 aside {
-  background: #e7efe8;
+  background: hsl(168 20.0% 92.2%);
   padding: 16px;
   margin: 12px 0;
 }
@@ -397,7 +397,7 @@ summary {
   bottom: 24px;
   left: 5%;
   max-width: 90%;
-  background: #162c27;
+  background: hsl(168 33.3% 12.9%);
   color: white;
   padding: 16px;
   z-index: 9;
@@ -529,7 +529,7 @@ summary {
 #err:not(:empty) {
   position: sticky;
   bottom: 0;
-  background: #fff4de;
+  background: hsl(40 100.0% 93.5%);
   padding: 12px;
 }
 @media (max-width: 560px) {

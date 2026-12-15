@@ -73,7 +73,7 @@ function act(fn) {
   return handlers.length - 1;
 }
 function btn(t, f, c = "") {
-  return `<button class="${c}" data-a="${act(f)}">${esc(t)}</button>`;
+  return `<button title="${esc(t)}" class="${c}" data-a="${act(f)}">${esc(t)}</button>`;
 }
 function tell(t) {
   let n = modal.open ? $("#err") : $("#notice");
@@ -124,7 +124,9 @@ const json = (name, obj) =>
   download(name + ".json", JSON.stringify(obj, null, 2));
 const raw = (x) => `<pre>${esc(JSON.stringify(x, null, 2))}</pre>`;
 function table(head, rows) {
-  return `<div class="scroll"><table><thead><tr>${map(head.split("|"), (h) => `<th class="${h.startsWith("#") ? "right" : ""}">${esc(h.replace(/^#/, ""))}</th>`)}</tr></thead><tbody>${map(rows, (r) => `<tr>${map(r, (v) => `<td>${v}</td>`)}</tr>`) || `<tr><td colspan="12">No records to show.</td></tr>`}</tbody></table></div>`;
+  const labels=head.split("|").map(h=>h.replace(/^#/,""))
+  const layout=labels.length>7?"many":labels.length>4?"widegrid":labels.length>2?"mediumgrid":"compact"
+  return `<div class="scroll ${layout}"><table><thead><tr>${map(head.split("|"), (h) => `<th class="${h.startsWith("#") ? "right" : ""}">${esc(h.replace(/^#/, ""))}</th>`)}</tr></thead><tbody>${map(rows, (r) => `<tr>${map(r, (v,i) => `<td data-label="${esc(labels[i])}">${v}</td>`)}</tr>`) || `<tr><td colspan="12">No records to show.</td></tr>`}</tbody></table></div>`;
 }
 let grids = 0;
 function grid(head, items, render) {
@@ -531,7 +533,7 @@ async function validate(rows) {
   });
   pop(
     "Review entry batch",
-    `<p>${valid.length} balanced entries · ${errors.length} excluded</p><div class="warn">${map(errors.slice(0, 20), esc)}</div>${grid(
+    `<p>${valid.length} balanced entries · ${errors.length} excluded</p><div class="warn">${map(errors.slice(0,20), x=>"<div>"+esc(x)+"</div>")}</div>${grid(
       "Reference|Source|Account|#Debit|#Credit|Screening",
       valid.flatMap((t, i) =>
         t.recorded.map((l) => ({
@@ -960,7 +962,7 @@ function view() {
       )}<h3>Confirmed in this simulation</h3>${map(v.history, (h) => "<p>" + esc(h.id) + " · " + esc(h.source) + "</p>" + lines(h.lines)) || "None"}`;
     case "Statements":
       return `<p>Select a figure to trace its source · Recorded tax only · ${r.unresolved_count} unresolved</p>${btn(
-        "Reconcile reported amount",
+        "Reconcile",
         () =>
           pop(
             "Reconcile a statement line",
@@ -975,7 +977,7 @@ function view() {
                 );
               }),
           ),
-      )} ${btn("Preview all proposals", () => pop("Illustration only · includes rejected proposals", statements(r.after, r.before, true)))}${statements(r.before)}<details><summary>Cash flow & retained earnings · all proposed changes included</summary>${raw(r.cash_flow)}${raw(r.retained_earnings_illustration)}</details>`;
+      )} ${btn("Preview proposals", () => pop("Illustration only · includes rejected proposals", statements(r.after, r.before, true)))}${statements(r.before)}<details><summary>Cash flow & retained earnings · all proposed changes included</summary>${raw(r.cash_flow)}${raw(r.retained_earnings_illustration)}</details>`;
     case "Compare":
       return compareView();
     case "Controls & risk":
@@ -1105,7 +1107,7 @@ async function ap(f) {
 function status(f) {
   return f.status === "NO EXCEPTION"
     ? '<span class="ok">✓ Matched</span>'
-    : `<span class="warn">${f.status === "PROPOSED ADJUSTMENT" ? "Review entry" : esc(f.status)}</span>`;
+    : `<span class="warn">${f.status === "PROPOSED ADJUSTMENT" ? "Review before applying" : f.status==="HOLD"?"Hold for evidence":f.status==="ESCALATE"?"Escalate before posting":esc(f.status)}</span>`;
 }
 matchMedia("(max-width:560px)").onchange = () => {
   if (book && !modal.open) render();
@@ -1123,7 +1125,7 @@ function render() {
   root.innerHTML =
     header() +
     (book
-      ? `<div class="workspace"><nav>${map(nav, (s, i) => ([0, 5, 9, 14].includes(i) ? "<small>" + { 0: "BOOKS", 5: "REVIEW", 9: "REPORTS", 14: "ENGAGEMENT" }[i] + "</small>" : "") + btn(s, () => go(s), s === screen ? "active" : ""))}${btn("Methodology", method)}</nav><main>
+      ? `<div class="workspace"><nav>${map(nav, (s, i) => ([0, 5, 9, 14].includes(i) ? "<small>" + { 0: "BOOKS", 5: "REVIEW", 9: "REPORTS", 14: "ENGAGEMENT" }[i] + "</small>" : "") + btn(s, () => go(s), s === screen ? "active" : ""))}${btn("Methodology", method)}</nav><div class="compactNav"><select id="jumpPage" aria-label="Workspace section">${opts([...nav,"Methodology"],screen)}</select></div><main>
  <div class="tabs">${map(book.versions, (x, i) => btn(x.name, () => openBook(book, i, screen), x === v ? "selected" : ""))}${btn("+ Version", fork)}</div>
  ${
    guide
@@ -1155,6 +1157,7 @@ function render() {
  ${view()}<footer>Educational simulation · Fictional records only · No assurance or actual posting</footer></main></div>`
       : home());
   if (book) {
+    $("#jumpPage").onchange=e=>{const target=e.target.value;if(target==="Methodology"){e.target.value=screen;method()}else go(target)}
     $("#switcher").onchange = (e) =>
       safe(() => openBook(books[e.target.value]));
     if ($("#baseline"))

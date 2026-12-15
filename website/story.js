@@ -18,12 +18,12 @@ function home() {
   let { before, after } = meta.story;
   return `<main id="story"><div class="sequence"><div class="scene">
  <div class="spread"><div class="lead"><div class="kicker"><i></i> Accounting & audit workspace</div>
- <h1>Every number<br>has a story.<br><em>Follow it.</em></h1>
+ <h1>Every number<br>has a story.<br><em><mark>Follow it.</mark></em></h1>
  <p>Trace a transaction from its source to the financial statements. See what changes when you correct it.</p>
  <div class="actions">${btn("Create an engagement", () => create(), "primary")}${btn("Explore a sample", samples, "secondary")}</div>
  <div class="uploadline">${pick("↑  Import a workbook", (f) => create(f))} <span>XLSX · CSV · JSON</span></div>
  </div>
- <div class="theatre"><div class="rings"></div><div class="stack">
+ <div class="theatre"><div class="stack">
  <div class="paper backsheet"><span>AUDITGUARD &nbsp; / &nbsp; WORKPAPER</span></div>
  <div class="paper mid"><span>GENERAL LEDGER &nbsp; / &nbsp; 2026</span></div>
  <article class="paper front" id="folio"></article></div>
@@ -65,13 +65,9 @@ function toggleImpact() {
   let s = meta.story;
   document.querySelectorAll(".adjusted").forEach((e) => {
     e.textContent = fmt((corrected ? s.after : s.before)[e.dataset.key]);
-    if (!reduce())
-      gsap.fromTo(
-        e,
-        { opacity: 0.25, y: 6 },
-        { opacity: 1, y: 0, duration: 0.4 },
-      );
+
   });
+  if (!reduce()) gsap.fromTo(".impact .scroll",{opacity:.65,y:4},{opacity:1,y:0,duration:.32,overwrite:true,ease:"power2.out"})
   $(".switch").textContent = corrected ? "Show original" : "Show correction";
   $("#impactNote").textContent = corrected
     ? "Pretax income increases by $" +
@@ -113,25 +109,8 @@ function showStage(i, instant = false) {
     .querySelectorAll(".step")
     .forEach((x, k) => x.setAttribute("aria-current", String(k === i)));
   if (!instant && !reduce()) {
-    gsap.fromTo(
-      folio,
-      { x: 20, y: 12, rotationY: -18, opacity: 0.35 },
-      {
-        x: 0,
-        y: 0,
-        rotationY: 0,
-        opacity: 1,
-        duration: 0.48,
-        overwrite: true,
-        ease: "power3.out",
-      },
-    );
-    gsap.from(folio.querySelectorAll(".rule,.grand"), {
-      y: 8,
-      opacity: 0,
-      stagger: 0.045,
-      duration: 0.35,
-    });
+    gsap.fromTo(".stack", {y:9,opacity:.7},
+      {y:0,opacity:1,duration:.36,ease:"power3.out",overwrite:"auto"});
     gsap.to(".mid", { rotation: 5 + i * 1.4, duration: 0.5 });
   }
 }
@@ -153,9 +132,10 @@ function storytelling() {
   showStage(0, true);
   $(".prev").setAttribute("aria-label", "Previous document");
   $(".next").setAttribute("aria-label", "Next document");
+  gsap.ticker.fps(60);
   storyContext = gsap.context(() => {
     if (reduce()) return;
-    gsap.from(".front", {
+    gsap.from(".stack", {
       opacity: 0,
       y: 30,
       duration: 0.65,
