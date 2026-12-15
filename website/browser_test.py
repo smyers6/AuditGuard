@@ -34,7 +34,7 @@ def click(s):
 import openpyxl, json
 from pathlib import Path
 
-t.on("dialog", lambda d: d.accept())
+t.on("dialog", lambda d: d.accept("Working") if d.type=="prompt" else d.accept())
 
 
 def fill(k, v):
@@ -133,6 +133,7 @@ with t.expect_download() as d:
     click("Download confirmation")
 d.value.save_as(out / "confirmation.json")
 print("TAX EXPORTED")
+click("Close")
 t.set_viewport_size({"width": 1440, "height": 940})
 click("AuditGuard")
 click("Explore a sample")

@@ -15,3 +15,7 @@
 - Added 120 reproducible synthetic cases across 30 patterns, unit/regression tests, CI configuration and separate manual Agent evaluations.
 - Agent execution and hosted CI remain unverified.
 - Prepared a publication copy with an MIT license and privacy review.
+
+## Website branch preview
+
+Added a standalone browser build with versioned engagements, imports, local Python accounting, invoice testing, comparison worksheets, Excel output and 2025 TaxGuard handoff. Includes browser tests and Figma Make lifecycle configuration.

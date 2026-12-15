@@ -129,3 +129,7 @@ The default sample uses a December 2026 fictional USD period. The `config/contro
 ## License and publication
 
 The project uses the [MIT License](LICENSE). Third-party dependencies retain their own licenses. See [GitHub publication instructions](docs/publish.md). The original academic prototype was preserved separately and is not included in this publication package. No real financial information or personal details are required.
+
+## Browser workspace
+
+See the [offline build, walkthrough, validation results and limitations](website/README.md). The browser runs the same Python engine in a local worker. The original CLI remains independent.
